@@ -39,3 +39,9 @@ def audit_file(path: Path, ids_path: Path, naming_cfg: dict) -> AuditReport:
     # Capa 2: contenido (IDS)
     report.checks.extend(check_ids(model, ids_path))
     return report
+
+
+def audit_task(task: tuple[Path, Path, dict]) -> AuditReport:
+    """Envoltorio serializable para ejecutar `audit_file` en ProcessPoolExecutor."""
+    path, ids_path, naming_cfg = task
+    return audit_file(path, ids_path, naming_cfg)
