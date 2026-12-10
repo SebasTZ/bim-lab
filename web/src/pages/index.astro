@@ -1,29 +1,153 @@
 ---
 import Base from "../layouts/Base.astro";
-import Laboratorio from "../components/Laboratorio.vue";
+import { ACTIVIDADES, CASO_ESTUDIO, CLASE_INFO, rutaInicialActividad } from "../data/actividades";
 ---
-<Base titulo="Laboratorio de entregables" activo="laboratorio">
-  <section class="intro">
-    <p class="etiqueta">ISO 19650-2 · 5.6 control de calidad del proveedor · 5.7 aceptación de la entidad</p>
-    <h1>¿Tu modelo pasaría la revisión de la entidad?</h1>
-    <p>
-      Sube un archivo <code>.ifc</code> y el laboratorio lo audita en dos capas: el <strong>nombre del archivo</strong> contra la convención del proyecto y el <strong>contenido</strong> contra un IDS (Information Delivery Specification).
-      El veredicto es el mismo que daría la entidad al recibirlo: aprobado o rechazado, con cada incumplimiento explicado.
+<Base
+  titulo="Mapa del flujo ISO 19650-2"
+  descripcion="Laboratorio openBIM paso a paso: las 8 actividades de ISO 19650-2 y el Plan BIM Perú con teoría, práctica y herramientas en el navegador."
+  activo="inicio"
+>
+  <section class="heroe">
+    <p class="etiqueta">ISO 19650-2 · Plan BIM Perú (MEF) · openBIM en el navegador</p>
+    <h1>Gestión de la información BIM, paso a paso y verificable</h1>
+    <p class="bajada">
+      Recorre las <strong>8 actividades de la fase de entrega (5.1 a 5.8)</strong> desde los dos lados del proceso:
+      la <strong>Parte que designa</strong> (entidad pública) y la <strong>Parte designada</strong> (consultor o contratista).
+      Cada actividad combina <strong>teoría con fuentes oficiales</strong>, <strong>práctica interactiva</strong> y un{" "}
+      <strong>laboratorio real</strong> que corre 100 % en tu navegador.
     </p>
-    <ul class="lados">
-      <li><strong>Si eres la entidad</strong>, es tu compuerta de aceptación: decide si el entregable se acepta u observa.</li>
-      <li><strong>Si eres el proveedor</strong>, es tu autoverificación: corriges antes de entregar y evitas observaciones.</li>
-    </ul>
+    <div class="acciones-heroe">
+      <a class="boton primario" href="/actividad/5-1/teoria">Empezar por 5.1 Evaluación y necesidad</a>
+      <a class="boton" href="/actividad/5-6/laboratorio">Ir directo al Validador IFC/IDS (5.6)</a>
+    </div>
   </section>
 
-  <Laboratorio client:load />
+  <section class="panel caso" aria-labelledby="titulo-caso">
+    <div class="caso-cab">
+      <div>
+        <p class="subetiqueta">Caso de estudio transversal</p>
+        <h2 id="titulo-caso">{CASO_ESTUDIO.nombre}</h2>
+      </div>
+      <span class="insignia clase-propuesta">Caso ficticio · Propuesta</span>
+    </div>
+    <p class="caso-meta">
+      <span><strong>Fase:</strong> {CASO_ESTUDIO.fase}</span>
+      <span><strong>Código:</strong> <code>{CASO_ESTUDIO.codigo}</code></span>
+      <span><strong>CUI:</strong> <code>{CASO_ESTUDIO.cui}</code></span>
+      <span><strong>Plazo referencial:</strong> {CASO_ESTUDIO.plazoDias} días</span>
+    </p>
+    <p class="caso-conv">
+      <strong>Convención de contenedores:</strong> <code>{CASO_ESTUDIO.convencionEjemplo}</code>{" "}
+      <span class="nota">({CASO_ESTUDIO.convencionCampos})</span>
+    </p>
+    <p class="nota">{CASO_ESTUDIO.nota}</p>
+  </section>
+
+  <section class="mapa-seccion" aria-labelledby="titulo-mapa">
+    <div class="mapa-cab">
+      <div>
+        <h2 id="titulo-mapa">Mapa de las 8 actividades de ISO 19650-2</h2>
+        <p class="nota">
+          Construcción modular paso a paso: hoy están disponibles el módulo completo de <strong>5.1 Evaluación y necesidad</strong>{" "}
+          y el <strong>Validador IFC/IDS</strong> en <strong>5.6</strong>.
+        </p>
+      </div>
+      <p id="resumen-progreso" class="progreso-local mono" aria-live="polite"></p>
+    </div>
+
+    <ol class="rejilla-actividades">
+      {ACTIVIDADES.map((act) => {
+        const ruta = rutaInicialActividad(act);
+        const completa = act.disponible.teoria && act.disponible.practica && act.disponible.laboratorio;
+        const parcial = !completa && Boolean(ruta);
+        return (
+          <li class:list={["tarjeta", { completa, parcial, pendiente: !ruta }]} data-actividad={act.id}>
+            <div class="tarjeta-top">
+              <span class="codigo mono">{act.codigo}</span>
+              <span class:list={["estado-mod", { activo: completa, parcial }]}>
+                {completa ? "Disponible" : parcial ? "Lab activo" : "Próximamente"}
+              </span>
+            </div>
+
+            <h3>
+              {ruta ? <a href={ruta}>{act.nombreIso}</a> : act.nombreIso}
+            </h3>
+            {act.nombreMef !== act.nombreIso && (
+              <p class="mef-alias">Guía Nacional BIM: {act.nombreMef}</p>
+            )}
+            <p class="desc">{act.resumen}</p>
+
+            <dl class="ficha-min">
+              <div>
+                <dt>Actor principal</dt>
+                <dd>{act.actorPrincipal}</dd>
+              </div>
+              <div>
+                <dt>Laboratorio</dt>
+                <dd>{act.laboratorioObjetivo}</dd>
+              </div>
+            </dl>
+
+            <div class="enlaces-pestanas">
+              {act.disponible.teoria ? (
+                <a class="chip" href={`/actividad/${act.id}/teoria`}>Teoría</a>
+              ) : (
+                <span class="chip off">Teoría</span>
+              )}
+              {act.disponible.practica ? (
+                <a class="chip" href={`/actividad/${act.id}/practica`}>Práctica</a>
+              ) : (
+                <span class="chip off">Práctica</span>
+              )}
+              {act.disponible.laboratorio ? (
+                <a class="chip" href={`/actividad/${act.id}/laboratorio`}>Laboratorio</a>
+              ) : (
+                <span class="chip off">Laboratorio</span>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <section class="panel leyenda" aria-labelledby="titulo-leyenda">
+    <h2 id="titulo-leyenda">Cómo leer las etiquetas de rigor</h2>
+    <p class="nota">
+      Para no mezclar norma oficial con ejemplos del curso, cada sección, regla y ejercicio declara su naturaleza:
+    </p>
+    <ul class="lista-clases">
+      {Object.values(CLASE_INFO).map((c) => (
+        <li>
+          <span class:list={["insignia", c.css]}>{c.etiqueta}</span>
+          <span>{c.descripcion}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
 
+<script>
+  try {
+    const raw = localStorage.getItem("bim-lab:progreso:v1");
+    if (raw) {
+      const data = JSON.parse(raw);
+      const p51 = data?.practica?.["5-1"];
+      const el = document.getElementById("resumen-progreso");
+      if (el && p51 && typeof p51.correctas === "number" && typeof p51.total === "number") {
+        el.textContent = `Progreso guardado · Práctica 5.1: ${p51.correctas}/${p51.total}`;
+      }
+    }
+  } catch {
+    // localStorage deshabilitado o no disponible
+  }
+</script>
+
 <style>
-  .intro { max-width: 70ch; margin-bottom: 2rem; }
+  .heroe { max-width: 76ch; margin-bottom: 1.75rem; }
   .etiqueta {
     display: inline-block;
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.7rem;
     padding: 0.2rem 0.6rem;
     border: 1px solid var(--azul-2);
     border-radius: 3px;
@@ -32,7 +156,92 @@ import Laboratorio from "../components/Laboratorio.vue";
     font-size: 0.78rem;
     background: var(--papel);
   }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 1rem; color: var(--azul); }
-  .lados { padding-left: 1.1rem; color: var(--tinta-2); }
-  .lados li { margin: 0.3rem 0; }
+  h1 { font-size: clamp(1.85rem, 4.2vw, 2.65rem); margin: 0 0 0.85rem; }
+  .bajada { font-size: 1.04rem; margin: 0 0 1.25rem; color: var(--tinta); }
+  .acciones-heroe { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .caso { margin-bottom: 2rem; border-left: 5px solid var(--azul); }
+  .caso-cab { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.6rem; }
+  .subetiqueta { margin: 0; font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); }
+  .caso h2 { margin: 0.15rem 0 0; font-size: 1.25rem; }
+  .caso-meta { display: flex; flex-wrap: wrap; gap: 0.45rem 1.25rem; margin: 0.5rem 0; font-size: 0.93rem; }
+  .caso-conv { margin: 0.5rem 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+  .nota { color: var(--tinta-2); font-size: 0.88rem; margin: 0.3rem 0 0; }
+
+  .mapa-seccion { margin-bottom: 2rem; }
+  .mapa-cab { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+  .mapa-cab h2 { margin: 0; font-size: 1.4rem; }
+  .progreso-local { margin: 0; font-size: 0.82rem; color: var(--ok); font-weight: 600; }
+
+  .rejilla-actividades {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+  .tarjeta {
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    padding: 1.15rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    box-shadow: 0 1px 0 var(--linea);
+  }
+  .tarjeta.completa { border-top: 4px solid var(--azul); background: var(--papel-claro); }
+  .tarjeta.parcial { border-top: 4px solid var(--ok); }
+  .tarjeta.pendiente { opacity: 0.88; }
+
+  .tarjeta-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .codigo {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--azul);
+    background: var(--papel-2);
+    padding: 0.12rem 0.48rem;
+    border-radius: 3px;
+  }
+  .estado-mod {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid var(--linea);
+    color: var(--tinta-2);
+  }
+  .estado-mod.activo { background: var(--azul); color: var(--papel); border-color: var(--azul); }
+  .estado-mod.parcial { background: var(--ok-fondo); color: var(--ok); border-color: #a9d1b9; font-weight: 700; }
+
+  .tarjeta h3 { margin: 0.1rem 0 0; font-size: 1.08rem; }
+  .tarjeta h3 a { color: var(--azul); text-decoration: none; }
+  .tarjeta h3 a:hover { text-decoration: underline; }
+  .mef-alias { margin: -0.25rem 0 0; font-size: 0.8rem; color: var(--tinta-2); font-style: italic; }
+  .desc { margin: 0; font-size: 0.9rem; color: var(--tinta); }
+
+  .ficha-min { margin: 0.2rem 0 0; padding-top: 0.55rem; border-top: 1px dashed var(--linea); font-size: 0.84rem; display: grid; gap: 0.45rem; }
+  .ficha-min dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--tinta-2); }
+  .ficha-min dd { margin: 0.1rem 0 0; color: var(--tinta); }
+
+  .enlaces-pestanas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.55rem; }
+  .chip {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--azul);
+    color: var(--azul);
+    background: var(--papel);
+  }
+  .chip:hover { background: var(--azul); color: var(--papel); }
+  .chip.off { border-color: var(--linea); color: var(--tinta-2); opacity: 0.65; }
+
+  .leyenda h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+  .lista-clases { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.92rem; }
+  .lista-clases li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.55rem; }
 </style>

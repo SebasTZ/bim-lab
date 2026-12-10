@@ -1,0 +1,61 @@
+---
+import ActividadLayout from "../../../layouts/ActividadLayout.astro";
+import LaboratorioPir from "../../../components/LaboratorioPir.vue";
+import Laboratorio from "../../../components/Laboratorio.vue";
+import { obtenerActividad } from "../../../data/actividades";
+
+export async function getStaticPaths() {
+  const ids = ["5-1", "5-6"];
+  return ids
+    .map((id) => {
+      const actividad = obtenerActividad(id);
+      if (!actividad) return null;
+      return { params: { id }, props: { actividad } };
+    })
+    .filter(Boolean);
+}
+
+const { actividad } = Astro.props;
+const clase = actividad.id === "5-1" ? "PROPUESTA" : "DIDACTICO";
+---
+<ActividadLayout
+  actividad={actividad}
+  pestana="laboratorio"
+  tituloPagina={`${actividad.nombreIso} · Laboratorio`}
+  descripcion={actividad.laboratorioObjetivo}
+  clase={clase}
+>
+  {actividad.id === "5-1" && (
+    <>
+      <LaboratorioPir client:load />
+      <div class="siguiente-paso">
+        <a class="boton" href="/actividad/5-1/teoria">← Volver a Teoría</a>
+        <a class="boton" href="/actividad/5-1/practica">← Volver a Práctica</a>
+      </div>
+    </>
+  )}
+
+  {actividad.id === "5-6" && (
+    <>
+      <section class="intro-val">
+        <p>
+          Sube un archivo <code>.ifc</code> y el laboratorio lo audita en dos capas: el <strong>nombre del archivo</strong> contra la convención del proyecto (<code>lab.toml</code>) y el <strong>contenido</strong> contra un IDS (Information Delivery Specification).
+          El motor corre íntegramente en tu navegador con Pyodide e IfcOpenShell: tus archivos no salen de tu computadora.
+        </p>
+        <ul class="lados">
+          <li><strong>Si eres el proveedor (5.6):</strong> autoverificación antes de promover a Compartido.</li>
+          <li><strong>Si eres la entidad (5.7):</strong> compuerta de aceptación para aprobar u observar el entregable.</li>
+        </ul>
+      </section>
+      <Laboratorio client:load />
+    </>
+  )}
+</ActividadLayout>
+
+<style>
+  .intro-val { max-width: 74ch; margin-bottom: 1.5rem; }
+  .intro-val p { margin: 0 0 0.65rem; }
+  .lados { margin: 0; padding-left: 1.15rem; color: var(--tinta-2); }
+  .lados li { margin: 0.25rem 0; }
+  .siguiente-paso { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+</style>

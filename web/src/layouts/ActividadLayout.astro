@@ -1,0 +1,173 @@
+---
+import Base from "./Base.astro";
+import { ACTIVIDADES, CLASE_INFO, type Actividad, type ClaseContenido, rutaInicialActividad } from "../data/actividades";
+
+interface Props {
+  actividad: Actividad;
+  pestana: "teoria" | "practica" | "laboratorio";
+  tituloPagina: string;
+  descripcion?: string;
+  clase?: ClaseContenido;
+}
+
+const { actividad, pestana, tituloPagina, descripcion, clase } = Astro.props;
+const idx = ACTIVIDADES.findIndex((a) => a.id === actividad.id);
+const anterior = idx > 0 ? ACTIVIDADES[idx - 1] : null;
+const siguiente = idx >= 0 && idx < ACTIVIDADES.length - 1 ? ACTIVIDADES[idx + 1] : null;
+
+const pestanas = [
+  { id: "teoria" as const, texto: "1. Teoría", disponible: actividad.disponible.teoria },
+  { id: "practica" as const, texto: "2. Práctica", disponible: actividad.disponible.practica },
+  { id: "laboratorio" as const, texto: "3. Laboratorio", disponible: actividad.disponible.laboratorio },
+];
+---
+<Base
+  titulo={`${actividad.codigo} · ${tituloPagina}`}
+  descripcion={descripcion ?? actividad.resumen}
+  activo={actividad.id === "5-6" ? "5-6" : actividad.id === "5-1" ? "5-1" : undefined}
+>
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a href="/">Mapa ISO 19650-2</a>
+    <span aria-hidden="true">/</span>
+    <span>Actividad {actividad.codigo} · {actividad.nombreIso}</span>
+  </nav>
+
+  <header class="encabezado-act">
+    <div class="meta-fila">
+      <span class="etiqueta-iso">ISO 19650-2 · Actividad {actividad.codigo}</span>
+      {actividad.nombreMef !== actividad.nombreIso && (
+        <span class="etiqueta-mef">Guía Nacional BIM (MEF): {actividad.nombreMef}</span>
+      )}
+      {clase && (
+        <span class:list={["insignia", CLASE_INFO[clase].css]} title={CLASE_INFO[clase].descripcion}>
+          {CLASE_INFO[clase].etiqueta}
+        </span>
+      )}
+    </div>
+    <h1>{actividad.codigo} · {actividad.nombreIso}</h1>
+    <p class="resumen">{actividad.resumen}</p>
+  </header>
+
+  <nav class="pestanas" aria-label="Secciones de la actividad">
+    {pestanas.map((p) =>
+      p.disponible ? (
+        <a
+          href={`/actividad/${actividad.id}/${p.id}`}
+          class:list={["pestana", { activa: pestana === p.id }]}
+          aria-current={pestana === p.id ? "page" : undefined}
+        >
+          {p.texto}
+        </a>
+      ) : (
+        <span class="pestana inactiva" aria-disabled="true">
+          {p.texto} <small>pronto</small>
+        </span>
+      ),
+    )}
+  </nav>
+
+  <div class="contenido-pestana">
+    <slot />
+  </div>
+
+  <nav class="pie-actividades" aria-label="Otras actividades">
+    <div>
+      {anterior && rutaInicialActividad(anterior) ? (
+        <a href={rutaInicialActividad(anterior)!}>← {anterior.codigo} {anterior.nombreIso}</a>
+      ) : anterior ? (
+        <span class="pendiente">← {anterior.codigo} {anterior.nombreIso} (pronto)</span>
+      ) : (
+        <a href="/">← Volver al mapa ISO 19650-2</a>
+      )}
+    </div>
+    <div class="der">
+      {siguiente && rutaInicialActividad(siguiente) ? (
+        <a href={rutaInicialActividad(siguiente)!}>{siguiente.codigo} {siguiente.nombreIso} →</a>
+      ) : siguiente ? (
+        <span class="pendiente">{siguiente.codigo} {siguiente.nombreIso} (pronto) →</span>
+      ) : (
+        <a href="/">Volver al mapa →</a>
+      )}
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .migas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--tinta-2);
+    margin-bottom: 1rem;
+  }
+  .migas a { text-decoration: none; }
+  .migas a:hover { text-decoration: underline; }
+
+  .encabezado-act { max-width: 78ch; margin-bottom: 1.5rem; }
+  .meta-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+  .etiqueta-iso, .etiqueta-mef {
+    display: inline-block;
+    padding: 0.16rem 0.55rem;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    background: var(--papel);
+  }
+  .etiqueta-iso { border: 1px solid var(--azul-2); color: var(--azul-2); font-weight: 700; }
+  .etiqueta-mef { border: 1px solid var(--linea); color: var(--tinta-2); }
+  h1 { font-size: clamp(1.65rem, 3.6vw, 2.35rem); margin: 0 0 0.65rem; }
+  .resumen { margin: 0; color: var(--tinta-2); font-size: 1.02rem; }
+
+  .pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    border-bottom: 2px solid var(--linea);
+    margin-bottom: 1.75rem;
+  }
+  .pestana {
+    padding: 0.6rem 1.05rem;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--azul);
+    background: transparent;
+    margin-bottom: -2px;
+  }
+  .pestana:hover:not(.inactiva) { background: var(--papel-2); }
+  .pestana.activa {
+    background: var(--papel);
+    border-color: var(--linea);
+    border-top: 3px solid var(--azul);
+    color: var(--azul);
+  }
+  .pestana.inactiva { color: var(--tinta-2); opacity: 0.75; cursor: default; }
+  .pestana small {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    margin-left: 0.25rem;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--linea);
+    border-radius: 3px;
+  }
+
+  .contenido-pestana { min-width: 0; }
+
+  .pie-actividades {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+  }
+  .pie-actividades .der { margin-left: auto; }
+  .pendiente { color: var(--tinta-2); }
+</style>

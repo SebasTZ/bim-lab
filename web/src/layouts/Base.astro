@@ -2,13 +2,18 @@
 interface Props {
   titulo: string;
   descripcion?: string;
-  activo?: "teoria" | "practica" | "laboratorio";
+  activo?: "inicio" | "5-1" | "5-6";
 }
-const { titulo, descripcion = "Laboratorio openBIM: teoría, práctica y un validador de entregables que corre en tu navegador.", activo } = Astro.props;
+const {
+  titulo,
+  descripcion = "Laboratorio openBIM de ISO 19650-2 y Plan BIM Perú: teoría, práctica y herramientas que corren en tu navegador.",
+  activo,
+} = Astro.props;
+
 const nav = [
-  { id: "teoria", texto: "Teoría", href: null },
-  { id: "practica", texto: "Práctica", href: null },
-  { id: "laboratorio", texto: "Laboratorio", href: "/" },
+  { id: "inicio", texto: "Mapa ISO 19650-2", href: "/" },
+  { id: "5-1", texto: "5.1 Evaluación y necesidad", href: "/actividad/5-1/teoria" },
+  { id: "5-6", texto: "Validador IFC/IDS (5.6)", href: "/actividad/5-6/laboratorio" },
 ];
 ---
 <!doctype html>
@@ -21,25 +26,32 @@ const nav = [
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23173a5e'/><path d='M8 22V10h6l4 6 4-6h2v12' fill='none' stroke='%23f4efe6' stroke-width='2.4'/></svg>" />
   </head>
   <body>
+    <a class="saltar" href="#contenido-principal">Saltar al contenido principal</a>
     <header class="cabecera">
       <a class="marca" href="/">bim<span>-lab</span></a>
-      <nav>
-        {nav.map((item) =>
-          item.href ? (
-            <a href={item.href} class:list={[{ activo: activo === item.id }]}>{item.texto}</a>
-          ) : (
-            <span class="pronto" title="Próximamente">{item.texto}<small>pronto</small></span>
-          )
-        )}
+      <nav aria-label="Navegación principal">
+        {nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[{ activo: activo === item.id }]}
+            aria-current={activo === item.id ? "page" : undefined}
+          >
+            {item.texto}
+          </a>
+        ))}
       </nav>
     </header>
-    <main><slot /></main>
+    <main id="contenido-principal"><slot /></main>
     <footer class="pie">
       <p>
-        Contenido <strong>didáctico</strong>. Las reglas y casos son ejemplos del laboratorio, no requisitos oficiales del MEF
-        ni de ninguna entidad. Basado en ISO 19650 e IDS de buildingSMART.
+        Contenido formativo con clasificación explícita (<strong>Normativo</strong>, <strong>Didáctico</strong> o <strong>Propuesta</strong>).
+        El caso de estudio del Centro de Salud I-4 Tingo María utiliza un CUI ficticio y no contiene plantillas ni datos internos de ninguna entidad pública.
+        Basado en ISO 19650, Plan BIM Perú (MEF) e IDS 1.0 de buildingSMART.
       </p>
-      <p><a href="https://github.com/SebasTZ/bim-lab">Código en GitHub</a> · Juan Sebastian Trujillo Zevallos</p>
+      <p>
+        <a href="https://github.com/SebasTZ/bim-lab" rel="noopener noreferrer">Código en GitHub</a>
+        · Juan Sebastian Trujillo Zevallos
+      </p>
     </footer>
   </body>
 </html>
@@ -48,16 +60,19 @@ const nav = [
   :root {
     --papel: #f4efe6;
     --papel-2: #ebe4d6;
+    --papel-claro: #faf7f1;
     --tinta: #16222e;
-    --tinta-2: #4a5866;
-    --linea: #d6ccba;
+    --tinta-2: #445361;
+    --linea: #cfc3ae;
     --azul: #173a5e;
-    --azul-2: #24557f;
-    --ok: #1f7a4d;
-    --ok-fondo: #e1efe4;
-    --mal: #b23a2b;
+    --azul-2: #1f4f78;
+    --azul-suave: #e2ebf2;
+    --ok: #196840;
+    --ok-fondo: #dff0e5;
+    --mal: #9e2f22;
     --mal-fondo: #f6e1dc;
-    --aviso: #8a5a00;
+    --aviso: #7a4d00;
+    --aviso-fondo: #f5ebd2;
     --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
@@ -74,11 +89,69 @@ const nav = [
     background-size: 32px 32px;
     background-position: -1px -1px;
   }
-  main { flex: 1; width: min(1040px, 100% - 2.5rem); margin: 0 auto; padding: 2.5rem 0 4rem; }
+  main { flex: 1; width: min(1060px, 100% - 2rem); margin: 0 auto; padding: 2rem 0 4rem; }
   a { color: var(--azul-2); }
-  code, .mono { font-family: var(--mono); font-size: 0.92em; }
-  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
-  :focus-visible { outline: 2px solid var(--azul-2); outline-offset: 2px; }
+  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+  h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; color: var(--azul); }
+  :focus-visible { outline: 3px solid var(--azul-2); outline-offset: 2px; }
+
+  .saltar {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--azul);
+    color: var(--papel);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+  }
+  .saltar:focus { left: 0.5rem; top: 0.5rem; }
+
+  .panel {
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    padding: 1.35rem 1.5rem;
+    box-shadow: 0 1px 0 var(--linea);
+    min-width: 0;
+  }
+
+  .insignia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.14rem 0.5rem;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 1px solid transparent;
+  }
+  .clase-normativo { background: var(--azul-suave); color: var(--azul); border-color: #aac0d4; }
+  .clase-didactico { background: var(--ok-fondo); color: var(--ok); border-color: #a9d1b9; }
+  .clase-propuesta { background: var(--aviso-fondo); color: var(--aviso); border-color: #dcc38c; }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.05rem;
+    border: 1px solid var(--azul);
+    border-radius: 4px;
+    background: var(--papel);
+    color: var(--azul);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .boton:hover:not(:disabled) { background: var(--papel-2); }
+  .boton.primario { background: var(--azul); color: var(--papel); }
+  .boton.primario:hover:not(:disabled) { background: var(--azul-2); }
+  .boton:disabled { opacity: 0.55; cursor: not-allowed; }
+  .boton.chico { padding: 0.35rem 0.75rem; font-size: 0.88rem; }
 </style>
 
 <style>
@@ -86,31 +159,35 @@ const nav = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 0.9rem clamp(1.25rem, 4vw, 2.5rem);
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
     background: var(--azul);
     color: var(--papel);
   }
   .marca { color: var(--papel); text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
-  .marca span { opacity: 0.6; }
+  .marca span { opacity: 0.75; }
   nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
-  nav a, nav .pronto {
-    padding: 0.35rem 0.8rem;
+  nav a {
+    padding: 0.38rem 0.78rem;
     border-radius: 4px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     color: var(--papel);
     text-decoration: none;
   }
-  nav a.activo { background: rgba(244, 239, 230, 0.16); }
-  nav a:hover { background: rgba(244, 239, 230, 0.1); }
-  nav .pronto { opacity: 0.55; cursor: default; }
-  nav .pronto small { margin-left: 0.35rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  nav a.activo { background: rgba(244, 239, 230, 0.2); font-weight: 600; }
+  nav a:hover { background: rgba(244, 239, 230, 0.12); }
+  nav a:focus-visible { outline-color: var(--papel); }
   .pie {
     border-top: 1px solid var(--linea);
     background: var(--papel);
     color: var(--tinta-2);
     font-size: 0.85rem;
-    padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
+    padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
   }
-  .pie p { margin: 0.25rem 0; max-width: 72ch; }
+  .pie p { margin: 0.3rem 0; max-width: 78ch; }
+  @media (max-width: 600px) {
+    main { width: calc(100% - 1.25rem); padding: 1.35rem 0 3rem; }
+    .panel { padding: 1.05rem 1rem; }
+  }
 </style>
