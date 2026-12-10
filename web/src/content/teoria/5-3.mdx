@@ -1,0 +1,120 @@
+---
+actividad: "5-3"
+titulo: "Respuesta a la licitación"
+resumen: "El postor demuestra cómo cumplirá el EIR mediante su Plan de Ejecución BIM previo a la designación (Pre-BEP), su evaluación de capacidades y competencias (CCA), su plan de movilización y su matriz de riesgos."
+clase: "NORMATIVO"
+actor:
+  iso: "Posible Parte designada principal (Prospective Lead Appointed Party)"
+  mef: "Postor / Consultor o contratista ofertante"
+estadoCde:
+  nombre: "Propuesta técnica (previa a la designación)"
+  detalle: "La documentación de respuesta forma parte de la oferta del postor; aún no se producen contenedores de diseño dentro del CDE/EDC de producción del proyecto."
+documentos:
+  - codigo: "Pre-BEP"
+    nombreIso: "Pre-appointment BIM Execution Plan (BEP)"
+    nombreMef: "Plan de Ejecución BIM previo a la designación (BEP de oferta)"
+    descripcion: "Propuesta metodológica del postor: cómo gestionará, producirá, coordinará y verificará la información para responder al EIR."
+    clase: "NORMATIVO"
+  - codigo: "CCA"
+    nombreIso: "Capability and capacity assessment"
+    nombreMef: "Evaluación de Capacidades y Competencias (CCA)"
+    descripcion: "Evidencia objetiva de experiencia, roles BIM, capacitación, software y capacidad tecnológica del equipo ofertado."
+    clase: "NORMATIVO"
+  - codigo: "Movilización"
+    nombreIso: "Proposed mobilization plan"
+    nombreMef: "Plan de movilización propuesto"
+    descripcion: "Secuencia de actividades iniciales (configuración del EDC, pruebas IFC/IDS y capacitación) previstas tras la firma del contrato."
+    clase: "NORMATIVO"
+  - codigo: "Riesgos"
+    nombreIso: "Information delivery risk register"
+    nombreMef: "Registro de riesgos de entrega de información"
+    descripcion: "Riesgos específicos de interoperabilidad, plazos o competencias BIM con sus acciones de mitigación."
+    clase: "NORMATIVO"
+perspectivas:
+  entidad:
+    rolIso: "Parte que designa (Appointing Party)"
+    rolMef: "Comité de selección y Líder BIM de la entidad"
+    objetivo: "Evaluar objetivamente si el postor realmente tiene capacidad técnica, equipo y método para cumplir el EIR sin improvisar."
+    acciones:
+      - "Contrastas cada punto del Pre-BEP contra las exigencias del EIR y los criterios de evaluación definidos en 5.2."
+      - "Verificar la Evaluación de Capacidades y Competencias (CCA): experiencia demostrable, roles clave y recursos de software/hardware."
+      - "Revisar si el postor identificó riesgos reales de entrega (p. ej., exportación IFC o coordinación de gases medicinales)."
+      - "Detectar propuestas genéricas de 'copiar y pegar' que no responden al caso específico del proyecto."
+    documentos:
+      - "Matriz de evaluación de ofertas BIM."
+      - "Acta de evaluación técnica de propuestas."
+    riesgos:
+      - "Adjudicar únicamente por menor precio sin verificar la capacidad BIM real del equipo."
+      - "Aceptar un Pre-BEP ambiguo que omite cómo se controlará la calidad antes de cada hito."
+  proveedor:
+    rolIso: "Posible Parte designada principal"
+    rolMef: "Consultor o contratista postor"
+    objetivo: "Demostrar solvencia técnica con un Pre-BEP honesto, trazable a cada requisito del EIR y respaldado por la CCA del equipo."
+    acciones:
+      - "Designar internamente al responsable de la gestión de la información (Gestor BIM) para preparar la oferta (5.3.1)."
+      - "Elaborar el Pre-BEP respondiendo punto por punto a los usos BIM, formatos abiertos (IFC), LOIN y estrategia de federación (5.3.2)."
+      - "Evaluar las capacidades y competencias (CCA) de cada equipo de tarea y consolidar el resumen del equipo de entrega (5.3.3–5.3.4)."
+      - "Elaborar el plan de movilización y el registro de riesgos de entrega e integrarlos a la oferta (5.3.5–5.3.7)."
+    documentos:
+      - "Pre-BEP (BEP de oferta)."
+      - "Evaluación de Capacidades y Competencias (CCA)."
+      - "Plan de movilización propuesto y matriz de riesgos BIM."
+    riesgos:
+      - "Prometer software, automatizaciones o alcances que el equipo no domina ni ha costeado."
+      - "Dejar sin respuesta requisitos específicos del EIR o del .ids adjunto a la licitación."
+fuentes:
+  - titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01"
+    nota: "Define el BEP de oferta (previo a la designación) y la evaluación de capacidades y competencias."
+    fechaConsulta: "2026-12-10"
+  - titulo: "Recursos BIM: plantillas oficiales de BEP y evaluación de capacidades"
+    emisor: "MEF · Plan BIM Perú"
+    url: "https://mef.gob.pe/planbimperu/recursosbim.html"
+    nota: "Modelos referenciales de Plan de Ejecución BIM publicados por el MEF."
+    fechaConsulta: "2026-12-10"
+  - titulo: "ISO 19650-2:2018 — Cláusula 5.3 Tender response (catálogo oficial)"
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)"
+    url: "https://www.iso.org/standard/68080.html"
+    nota: "Establece las subactividades 5.3.1 a 5.3.7 que ejecuta el postor al responder la licitación."
+    fechaConsulta: "2026-12-10"
+---
+
+## Qué ocurre en 5.3 Respuesta a la licitación
+
+<span class="insignia clase-normativo">Normativo · ISO 19650-2 (5.3) / Plan BIM Perú</span>
+
+Aquí el protagonismo pasa a la **posible Parte designada principal** (el postor). Con el EIR y los TDR en mano, el postor prepara una respuesta estructurada que responda al *cómo* cumplirá lo pedido por la entidad (5.3.1 a 5.3.7):
+
+1. **Designar responsables de gestión de información de la oferta (5.3.1):** definir quién liderará la estrategia BIM (Gestor BIM).
+2. **Elaborar el Pre-BEP (5.3.2):** declarar la estrategia de entrega, usos BIM, métodos de federación, estándares de intercambio abierto (IFC) y control de calidad propuestos.
+3. **Evaluar capacidades y competencias — CCA (5.3.3–5.3.4):** medir objetivamente la preparación de cada especialidad (equipo de tarea) en gestión de información, tecnología y experiencia, y resumir la capacidad del equipo completo.
+4. **Proponer el plan de movilización (5.3.5):** explicar cómo se pondrán a punto el EDC, el software, las pruebas IFC/IDS y la inducción del equipo al arrancar el contrato.
+5. **Identificar riesgos de entrega (5.3.6):** documentar riesgos técnicos (p. ej. pérdida de propiedades al exportar IFC, cruces en instalaciones hospitalarias, brechas de capacitación) y su mitigación.
+6. **Compilar la respuesta a la licitación (5.3.7):** integrar todos los documentos en la propuesta técnica.
+
+---
+
+## Pre-BEP vs. BEP contractual: por qué no son lo mismo
+
+<span class="insignia clase-didactico">Didáctico · Diferencia documental clave</span>
+
+| Aspecto | Pre-BEP (Actividad 5.3 · Oferta) | BEP contractual (Actividad 5.4 · Nombramiento) |
+|---|---|---|
+| Momento | Durante la licitación (antes de adjudicar) | Tras la adjudicación / firma de contrato |
+| Propósito | Demostrar enfoque y capacidad frente al EIR | Fijar compromisos definitivos, responsables y fechas |
+| Programación | Estrategia general e hitos propuestos | Confirmado con matriz de responsabilidades, TIDP y MIDP |
+| Estado | Propuesta sujeta a evaluación y negociación | Línea base contractual aprobada por la entidad |
+
+---
+
+## Aplicación al Centro de Salud I-4 Tingo María (`CSTM`)
+
+<span class="insignia clase-propuesta">Propuesta · Caso ficticio (CUI 2550234)</span>
+
+Para responder al EIR del expediente técnico `CSTM`, el consultor postor declara:
+- Qué software de autoría/openBIM usará cada especialidad y en qué versión **IFC** entregará (`IFC4` o `IFC2X3` según EIR).
+- Qué nivel de competencia **CCA** tiene cada rol (Gestor BIM, Coordinador BIM, Autores de Arquitectura, Estructuras, Sanitarias, Eléctricas, Mecánicas y Equipamiento).
+- Cómo ejecutará el control de calidad automático (validación de nombres + IDS) antes de compartir cada entrega.
+
+En **3. Laboratorio** podrás armar el Pre-BEP respondiendo a cada requisito EIR generado en 5.2, evaluar la matriz CCA y exportar la respuesta de licitación lista para confirmarse en **5.4**.

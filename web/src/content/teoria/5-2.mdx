@@ -1,0 +1,135 @@
+---
+actividad: "5-2"
+titulo: "Invitación a licitar"
+resumen: "La entidad convierte las PIR en Requisitos de Intercambio de Información (EIR), fija criterios de evaluación técnica, compila la información de referencia y emite el paquete de licitación."
+clase: "NORMATIVO"
+actor:
+  iso: "Parte que designa (Appointing Party)"
+  mef: "Entidad o empresa pública contratante (Parte que designa)"
+estadoCde:
+  nombre: "Información de referencia compartida para postores"
+  detalle: "La entidad publica los documentos base (EIR, estándar de información, estudios previos) para que los postores puedan preparar una propuesta realista sin iniciar todavía producción."
+documentos:
+  - codigo: "EIR"
+    nombreIso: "Exchange Information Requirements"
+    nombreMef: "Requisitos de Intercambio de Información (EIR)"
+    descripcion: "Traduce cada PIR en requisitos técnicos, de gestión y comerciales verificables por hito (formatos, LOIN, criterios de aceptación)."
+    clase: "NORMATIVO"
+  - codigo: "IDS"
+    nombreIso: "Information Delivery Specification (buildingSMART)"
+    nombreMef: "Especificación de entrega verificable por máquina (.ids)"
+    descripcion: "Derivado XML oficial de buildingSMART que expresa parte del EIR como reglas automáticas sobre modelos IFC."
+    clase: "NORMATIVO"
+  - codigo: "Ref. Info"
+    nombreIso: "Reference information and shared resources"
+    nombreMef: "Información de referencia y recursos compartidos"
+    descripcion: "Estudios previos, perfil viable, topografía base o plantillas que la entidad pone a disposición de todos los postores."
+    clase: "NORMATIVO"
+  - codigo: "Criterios"
+    nombreIso: "Tender response requirements and evaluation criteria"
+    nombreMef: "Requisitos de respuesta y criterios de evaluación (TDR / Bases)"
+    descripcion: "Define qué debe presentar el postor en su Pre-BEP y cómo se evaluará su capacidad BIM."
+    clase: "NORMATIVO"
+perspectivas:
+  entidad:
+    rolIso: "Parte que designa (Appointing Party)"
+    rolMef: "Entidad pública · Área usuaria y Líder BIM"
+    objetivo: "Transformar las necesidades (PIR) en requisitos claros, medibles y no ambiguos dentro de los Términos de Referencia (TDR) y del EIR."
+    acciones:
+      - "Establecer los Requisitos de Intercambio de Información (EIR) definiendo nivel de información necesaria (LOIN), fechas y criterios de aceptación (5.2.1)."
+      - "Compilar la información de referencia y recursos compartidos para evitar suposiciones dispares entre postores (5.2.2)."
+      - "Definir qué debe incluir la respuesta a licitación (Pre-BEP, CCA, riesgos) y sus criterios de evaluación (5.2.3)."
+      - "Integrar el EIR, el estándar de información y el protocolo dentro del paquete oficial de licitación (5.2.4)."
+    documentos:
+      - "EIR (y matriz trazable PIR → EIR → IDS)."
+      - "Paquete de información de referencia para postores."
+      - "Criterios de evaluación técnica de propuestas BIM."
+    riesgos:
+      - "Copiar un EIR genérico de otro tipo de obra: exige propiedades irrelevantes y omite las críticas para salud I-4."
+      - "Editar el archivo .ids a mano sin actualizar la matriz maestra: rompe la trazabilidad hacia la PIR."
+      - "Omitir criterios objetivos de aceptación: genera controversias al recibir el primer entregable."
+  proveedor:
+    rolIso: "Postor (futura Parte designada principal)"
+    rolMef: "Consultor o contratista participante en el proceso de selección"
+    objetivo: "Auditar la claridad del EIR recibido, estimar esfuerzo real y formular consultas u observaciones técnicas antes de presentar oferta."
+    acciones:
+      - "Revisar cada requisito del EIR y verificar si está alineado a los hitos y al plazo contractual."
+      - "Inspeccionar el archivo .ids (si la entidad lo adjunta) para identificar qué clases IFC y PropertySets serán exigidos."
+      - "Formular consultas en la etapa de absolución si existen vacíos de formato, versión IFC o criterios de aceptación."
+      - "Costear los recursos de gestión BIM, coordinación y control de calidad necesarios para cumplir el EIR."
+    documentos:
+      - "Pliego de consultas y observaciones técnicas al EIR."
+      - "Análisis interno de viabilidad técnica y costo de cumplimiento."
+    riesgos:
+      - "No revisar el EIR o el .ids antes de ofertar y descubrir el esfuerzo de propiedades recién al entregar."
+      - "Aceptar en silencio contradicciones entre el TDR textual y los anexos BIM."
+fuentes:
+  - titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01"
+    nota: "Describe la formulación del EIR y su incorporación en el proceso de contratación pública."
+    fechaConsulta: "2026-12-10"
+  - titulo: "Recursos BIM: plantillas oficiales de EIR, BEP, MIDP y TIDP"
+    emisor: "MEF · Plan BIM Perú"
+    url: "https://mef.gob.pe/planbimperu/recursosbim.html"
+    nota: "Plantilla oficial de Requisitos de Intercambio de Información (EIR) para inversiones públicas."
+    fechaConsulta: "2026-12-10"
+  - titulo: "IDS 1.0 — Information Delivery Specification (repositorio oficial)"
+    emisor: "buildingSMART International"
+    url: "https://github.com/buildingSMART/IDS"
+    nota: "Estándar XML oficial y esquema XSD (ids.xsd) para definir especificaciones ejecutables sobre modelos IFC."
+    fechaConsulta: "2026-12-10"
+  - titulo: "ISO 19650-2:2018 — Cláusula 5.2 Invitation to tender (catálogo oficial)"
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)"
+    url: "https://www.iso.org/standard/68080.html"
+    nota: "Establece las subactividades 5.2.1 a 5.2.4 para compilar la invitación a licitar."
+    fechaConsulta: "2026-12-10"
+---
+
+## Qué ocurre en 5.2 Invitación a licitar
+
+<span class="insignia clase-normativo">Normativo · ISO 19650-2 (5.2) / Plan BIM Perú</span>
+
+Una vez que la entidad definió sus necesidades de proyecto (PIR) y reglas base en 5.1, llega el momento de **invitar a licitar** (5.2). Aquí se arma el paquete contractual de información que recibirán los postores (5.2.1 a 5.2.4):
+
+1. **Establecer el EIR (5.2.1):** traducir las PIR en requisitos concretos de intercambio por cada hito, especificando el **Nivel de Información Necesaria (LOIN)** (geometría, información alfanumérica y documentación) y los criterios de aceptación.
+2. **Reunir la información de referencia (5.2.2):** recopilar los insumos disponibles (estudios previos, levantamientos, plantillas) para que todos los postores coticen sobre la misma base.
+3. **Establecer requisitos de respuesta y criterios de evaluación (5.2.3):** precisar qué debe responder el postor en 5.3 (Pre-BEP, evaluación de capacidades, plan de movilización, riesgos) y cómo se evaluará.
+4. **Compilar la invitación a licitar (5.2.4):** consolidar el EIR, el estándar de información, los hitos y el protocolo dentro de los Términos de Referencia (TDR) y bases del proceso.
+
+---
+
+## De PIR a EIR y a un `.ids` ejecutable
+
+<span class="insignia clase-normativo">Normativo · buildingSMART IDS 1.0 + Arquitectura bim-lab</span>
+
+Un EIR en texto suele admitir interpretaciones distintas. El estándar **IDS 1.0** (*Information Delivery Specification*, buildingSMART) permite expresar la parte estructurada del EIR como un archivo XML validable contra su esquema oficial (`ids.xsd`):
+
+```text
+  PIR (5.1)                        EIR (5.2)                             IDS 1.0 (Regla ejecutable)
+  "¿Cada ambiente declara su   →   Todo IfcSpace lleva Name y        →   <entity name="IFCSPACE"/>
+   código, UPSS y área?"           Pset_SpaceCommon / atributos          <attribute name="Name"/>
+```
+
+> **Principio de fuente única (Didáctico):** en `bim-lab`, el archivo `.ids` **nunca se edita a mano**. Se compila automáticamente desde la matriz TOML (`requisitos/*.toml`) usando el mismo código Python (`validator/ids_builder.py`) tanto en la terminal (`scripts/generar_ids.py`) como en el laboratorio web (Pyodide).
+
+---
+
+## Equivalencias: ISO 19650-2 vs. Guía Nacional BIM (MEF)
+
+<span class="insignia clase-normativo">Normativo · Terminología</span>
+
+| Concepto | ISO 19650-2 | Guía Nacional BIM (MEF) |
+|---|---|---|
+| Actividad 5.2 | Invitación a licitar (*Invitation to tender*) | Licitación / Invitación a licitar (TDR y bases) |
+| Requisitos de intercambio | EIR (*Exchange Information Requirements*) | EIR (*Requisitos de Intercambio de Información*) |
+| Nivel de detalle | Level of Information Need (LOIN) | Nivel de Información Necesaria (LOIN) |
+| Regla verificable IFC | IDS 1.0 (buildingSMART) | Estándares abiertos openBIM (RD N.° 019-2025-EF/63.01) |
+
+---
+
+## Caso de estudio: Centro de Salud I-4 Tingo María (`CSTM`)
+
+<span class="insignia clase-propuesta">Propuesta · Caso ficticio (CUI 2550234)</span>
+
+En el laboratorio de 5.2 tomarás las PIR redactadas en 5.1 (o la plantilla `CSTM` / `LAB01`), las vincularás a reglas EIR (clase IFC aplicable, atributo o `PropertySet` requerido y patrón de nomenclatura) y compilarás un **archivo `.ids` real validado contra `ids.xsd` directamente en tu navegador** usando el motor Python compartido en Pyodide.
