@@ -72,9 +72,18 @@ python -m validator samples/
 python -m validator samples/ --json reports/auditoria.json
 ```
 
-## Versión web: el laboratorio en el navegador
+## Versión web: teoría, práctica y laboratorio en el navegador
 
-La carpeta `web/` publica el mismo validador como una página (Astro + Vue). El código Python de `validator/` corre **dentro del navegador de cada usuario** con [Pyodide](https://pyodide.org) y la compilación WebAssembly de IfcOpenShell: no hay servidor y los modelos que se suben nunca salen del equipo de quien los audita.
+La carpeta `web/` publica **bim-lab** como un sitio estático (Astro + Vue + MDX) organizado alrededor de las **8 actividades de ISO 19650-2 (5.1 a 5.8)**, usando como caso de estudio transversal el expediente técnico ficticio del *Centro de Salud nivel I-4, Tingo María* (`CUI 2550234`, ficticio). El código Python de `validator/` corre **dentro del navegador de cada usuario** con [Pyodide](https://pyodide.org) y la compilación WebAssembly de IfcOpenShell: no hay servidor y los modelos que se suben nunca salen del equipo de quien los audita.
+
+### Módulos disponibles en la web
+
+- **Portada (`/`):** mapa de las 8 actividades de ISO 19650-2 (con equivalencias de la Guía Nacional BIM del MEF), ficha del caso de estudio y etiquetas de rigor (`Normativo` / `Didáctico` / `Propuesta`).
+- **5.1 Evaluación y necesidad** (`/actividad/5-1/teoria`, `/practica`, `/laboratorio`):
+  - **Teoría:** cadena documental OIR → AIR → PIR → EIR, documentos de salida, estado previo del CDE/EDC, interruptor **Entidad / Proveedor** y fuentes oficiales verificadas (MEF / Plan BIM Perú, MINSA, ISO 19650-2 y buildingSMART).
+  - **Práctica:** 5 ejercicios interactivos (elegir, ordenar, detectar el error y completar) con corrección inmediata y progreso local (`localStorage`).
+  - **Laboratorio:** editor interactivo de la matriz PIR con validación en vivo y salida en formato TOML compatible con `requisitos/*.toml`.
+- **5.6 Producción colaborativa — Validador IFC/IDS** (`/actividad/5-6/laboratorio`): auditoría de contenedor (`lab.toml`) y contenido (`.ids`) corriendo en el navegador con Pyodide (se carga únicamente al abrir y encender este laboratorio).
 
 ```
 web/
@@ -82,7 +91,12 @@ web/
 ├── motor/motor_web.py         puente: llama a validator.audit.audit_file, igual que la CLI
 ├── scripts/preparar-motor.mjs descarga y verifica las ruedas, empaqueta validator/ + lab.toml + ids/ + samples/
 ├── public/motor/worker.mjs    carga Pyodide en un hilo aparte y ejecuta las auditorías
-└── src/                       páginas (Astro) y el laboratorio interactivo (Vue)
+└── src/
+    ├── content/teoria/        fichas teóricas en MDX por actividad (content collections)
+    ├── data/                  mapa de las 8 actividades y ejercicios de práctica
+    ├── components/            interruptor Entidad/Proveedor, motor de práctica y laboratorios (Vue)
+    ├── layouts/               layout base y plantilla de 3 pestañas por actividad
+    └── pages/                 portada (`/`) y rutas `/actividad/[id]/(teoria|practica|laboratorio)`
 ```
 
 Las ruedas y el paquete `lab.zip` se generan al construir; no se versionan en Git.
