@@ -1,21 +1,24 @@
-"""Puente entre la web y el validador.
+"""Puente entre la web y el paquete `validator`.
 
 Corre dentro de Pyodide, en el navegador del usuario. No reimplementa nada:
-llama al mismo `validator.audit.audit_file` que usa la CLI, con el mismo lab.toml
-y los mismos .ids del repositorio.
+llama al mismo código Python que usa la CLI (`validator.audit.audit_file`,
+`validator.ids_builder.generar_ids_desde_toml` y `validator.naming.check_filename`).
 """
 from __future__ import annotations
 
 import json
 import tomllib
-from importlib.metadata import version
+from dataclasses import asdict
 from datetime import datetime
+from importlib.metadata import version
 from pathlib import Path
 
 import ifcopenshell
 import ifctester
 
 from validator.audit import audit_file
+from validator.ids_builder import generar_ids_desde_toml
+from validator.naming import check_filename
 
 BASE = Path("/lab")
 
@@ -52,3 +55,14 @@ def auditar(rutas: list[str], ids: str | None = None) -> str:
         },
         ensure_ascii=False,
     )
+
+
+def generar_ids(toml_texto: str) -> str:
+    resultado = generar_ids_desde_toml(toml_texto, validar_xsd=True)
+    return json.dumps(resultado, ensure_ascii=False)
+
+
+def verificar_nombre(nombre_archivo: str, naming_json: str | None = None) -> str:
+    cfg = json.loads(naming_json) if naming_json else _config()["naming"]
+    res = check_filename(Path(nombre_archivo), cfg)
+    return json.dumps(asdict(res), ensure_ascii=False)
