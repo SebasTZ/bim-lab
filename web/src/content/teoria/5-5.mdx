@@ -1,0 +1,112 @@
+---
+actividad: "5-5"
+titulo: "Movilización"
+resumen: "Antes de iniciar la producción a escala, el equipo verifica recursos humanos, tecnología, accesos al CDE/EDC, convención de nombres y prueba de interoperabilidad IFC/IDS con un archivo piloto."
+clase: "NORMATIVO"
+actor:
+  iso: "Parte designada principal y equipos de tarea"
+  mef: "Proveedor contratado (Gestor BIM, Coordinador y especialistas)"
+estadoCde:
+  nombre: "Entorno de pruebas del CDE/EDC verificado"
+  detalle: "Se prueban permisos, carga, nomenclatura de contenedores y exportación IFC/IDS con modelos piloto para corregir fallos antes de comprometer los entregables contractuales."
+documentos:
+  - codigo: "Movilización"
+    nombreIso: "Mobilized resources & training log"
+    nombreMef: "Acta de movilización de recursos y capacitación"
+    descripcion: "Confirma disponibilidad del equipo, inducción al BEP y al uso del EDC."
+    clase: "NORMATIVO"
+  - codigo: "Prueba TI"
+    nombreIso: "Information technology & CDE test"
+    nombreMef: "Prueba de interoperabilidad IFC, nomenclatura y EDC"
+    descripcion: "Evidencia de que los archivos exportados cumplen la convención de nombres y las reglas mínimas del IDS sin pérdida de datos."
+    clase: "NORMATIVO"
+  - codigo: "lab.toml"
+    nombreIso: "Machine-readable naming configuration"
+    nombreMef: "Configuración ejecutable de convención de nombres"
+    descripcion: "Archivo de datos que refleja la convención del estándar de información y el BEP para validar automáticamente cada contenedor."
+    clase: "DIDACTICO"
+perspectivas:
+  entidad:
+    rolIso: "Parte que designa (Appointing Party)"
+    rolMef: "Entidad pública · Líder BIM y administrador del EDC"
+    objetivo: "Confirmar que el consultor tiene accesos operativos al EDC y que sus primeras exportaciones IFC se leen correctamente antes de que avance el plazo."
+    acciones:
+      - "Habilitar cuentas, permisos por rol y estructura de estados en el CDE/EDC institucional."
+      - "Participar en la prueba piloto de intercambio recibiendo un modelo de prueba y corriendo la validación."
+      - "Verificar que las reglas de nomenclatura y coordenadas coincidan con el estándar de información."
+    documentos:
+      - "Confirmación de accesos y pruebas del EDC."
+      - "Reporte de prueba piloto (nomenclatura + IDS)."
+    riesgos:
+      - "Descubrir recién en el primer hito contractual que el equipo no tenía permisos en el EDC o usaba otra versión de IFC."
+      - "Asumir que exportar a IFC 'funciona por defecto' sin probar propiedades obligatorias."
+  proveedor:
+    rolIso: "Parte designada principal (Lead Appointed Party)"
+    rolMef: "Gestor BIM, Coordinador BIM y especialistas"
+    objetivo: "Poner en marcha recursos, software, plantillas y pruebas de intercambio para eliminar sorpresas durante la producción colaborativa (5.6)."
+    acciones:
+      - "Movilizar recursos: confirmar disponibilidad del equipo y ejecutar la capacitación en BEP y EDC (5.5.1)."
+      - "Movilizar tecnología: instalar software, plantillas de exportación IFC, configurar el EDC y ejecutar pruebas de intercambio (5.5.2)."
+      - "Probar los métodos y procedimientos de producción: validar la convención de nombres y el IDS sobre un modelo de prueba (5.5.3)."
+    documentos:
+      - "Checklist de movilización completado."
+      - "Reporte de prueba de interoperabilidad IFC + IDS."
+    riesgos:
+      - "Saltarse la movilización por 'falta de tiempo' y acumular semanas de modelado con PropertySets mal mapeados."
+      - "Exportar muros como IfcWallStandardCase o sin Pset_WallCommon y descubrir el error al entregar."
+fuentes:
+  - titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01"
+    nota: "Establece la fase de Movilización: verificación de recursos, tecnología y pruebas previas a la producción."
+    fechaConsulta: "2026-12-10"
+  - titulo: "Resolución Directoral N.° 019-2025-EF/63.01 — Guía para la aplicación de estándares abiertos (openBIM)"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/7528229-019-2025-ef-63-01"
+    nota: "Lineamientos para pruebas de interoperabilidad openBIM en inversiones públicas."
+    fechaConsulta: "2026-12-10"
+  - titulo: "ISO 19650-2:2018 — Cláusula 5.5 Mobilization (catálogo oficial)"
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)"
+    url: "https://www.iso.org/standard/68080.html"
+    nota: "Subactividades 5.5.1 a 5.5.3: movilización de recursos, tecnología y prueba de métodos."
+    fechaConsulta: "2026-12-10"
+---
+
+## Qué ocurre en 5.5 Movilización
+
+<span class="insignia clase-normativo">Normativo · ISO 19650-2 (5.5) / Plan BIM Perú</span>
+
+La **Movilización** es el ensayo general antes de producir. Su propósito es comprobar en la práctica —no solo en papel— que las personas, las herramientas y las reglas de intercambio funcionan sin fricción (5.5.1 a 5.5.3):
+
+1. **Movilizar recursos (5.5.1):** confirmar la disponibilidad del equipo designado y ejecutar la inducción en el BEP, la Matriz de Responsabilidades y el uso del EDC.
+2. **Movilizar tecnología de la información (5.5.2):** habilitar licencias o software openBIM, plantillas de exportación IFC, accesos al EDC y probar la transferencia real de archivos.
+3. **Probar métodos y procedimientos de producción (5.5.3):** generar un archivo piloto, verificar su **convención de nombres** y correr las reglas **IDS** para detectar fallos de mapeo (como `IfcWallStandardCase` o propiedades vacías) antes de modelar todo el proyecto.
+
+---
+
+## Por qué fallan tantas entregas si se omite 5.5
+
+<span class="insignia clase-didactico">Didáctico · Lección de ingeniería de sistemas</span>
+
+En proyectos reales, la mayoría de rechazos en 5.6 y 5.7 no ocurren por mala voluntad, sino por problemas de configuración no probados en la semana 1:
+- **Nombre de archivo fuera de patrón:** campos de más o de menos, códigos no autorizados (`final_v2.ifc`) o separadores distintos.
+- **Esquema IFC distinto al pactado:** exportar en `IFC2X3` cuando el EIR exigía `IFC4` (o viceversa).
+- **Mapeo de propiedades incompleto:** `Pset_WallCommon` o atributos de nivel (`Elevation`) omitidos en el perfil de exportación.
+
+---
+
+## Convención de nombres del caso `CSTM` vs. `LAB01`
+
+<span class="insignia clase-propuesta">Propuesta · Convención derivada del PDP</span>
+
+| Campo | Ejemplo `CSTM` (CS I-4 Tingo María) | Códigos definidos en el caso `CSTM` |
+|---|---|---|
+| 1. Proyecto | `CSTM` | `CSTM` |
+| 2. Originador | `CONS` | `CONS` (Consultor), `ENT` (Entidad), `SUP` (Supervisión) |
+| 3. Volumen | `B01` | `ZZ` (Todo), `B01` (Bloque asistencial), `B02` (Bloque servicios) |
+| 4. Nivel | `ZZ` | `ZZ` (Varios), `00` (1.er piso), `01` (2.do piso), `RF` (Techo) |
+| 5. Tipo | `M3` | `M3` (Modelo 3D), `DR` (Plano), `RP` (Informe), `SH` (Planilla), `SP` (Especificación) |
+| 6. Disciplina | `A` | `A`, `S`, `P`, `E`, `M`, `Y`, `Q`, `G`, `Z` |
+| 7. Número | `0001` | 4 dígitos (`0001`–`9999`) |
+
+En **3. Laboratorio** podrás probar nombres contra `validator.naming` (el mismo código Python de la CLI corriendo en Pyodide) y ejecutar una prueba piloto con un `.ifc` y tu `.ids` antes de pasar a producción colaborativa (5.6).

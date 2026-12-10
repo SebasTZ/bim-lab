@@ -1,0 +1,123 @@
+---
+actividad: "5-4"
+titulo: "Nombramiento"
+resumen: "Una vez adjudicado el contrato, se confirma el BEP contractual, se asigna la Matriz de Responsabilidades y se programan todos los entregables mediante los TIDP (por especialidad) consolidados en el MIDP."
+clase: "NORMATIVO"
+actor:
+  iso: "Parte designada principal y Parte que designa"
+  mef: "Proveedor contratado (Gestor BIM) y Entidad pública (Líder BIM)"
+estadoCde:
+  nombre: "Línea base documental aprobada (antes de modelar)"
+  detalle: "El BEP contractual, la Matriz de Responsabilidades, los TIDP y el MIDP se aprueban y registran como referencia oficial antes de iniciar la producción masiva en el CDE/EDC."
+documentos:
+  - codigo: "BEP"
+    nombreIso: "Confirmed BIM Execution Plan (BEP)"
+    nombreMef: "Plan de Ejecución BIM contractual (BEP confirmado)"
+    descripcion: "Versión definitiva y acordada del Pre-BEP con nombres reales del equipo, reglas de colaboración, LOIN y estrategia de federación."
+    clase: "NORMATIVO"
+  - codigo: "MR"
+    nombreIso: "Detailed responsibility matrix"
+    nombreMef: "Matriz de Responsabilidades (MR / RACI)"
+    descripcion: "Asigna qué especialidad o rol produce, revisa y entrega cada contenedor de información en cada hito."
+    clase: "NORMATIVO"
+  - codigo: "TIDP"
+    nombreIso: "Task Information Delivery Plan"
+    nombreMef: "Programa de Desarrollo de Información por Tarea (TIDP)"
+    descripcion: "Lista de entregables de una especialidad concreta (código de contenedor, formato, LOIN, responsable y fecha)."
+    clase: "NORMATIVO"
+  - codigo: "MIDP"
+    nombreIso: "Master Information Delivery Plan"
+    nombreMef: "Programa General de Desarrollo de la Información (MIDP)"
+    descripcion: "Consolidado maestro de todos los TIDP del equipo de entrega, alineado con los hitos contractuales de la entidad."
+    clase: "NORMATIVO"
+perspectivas:
+  entidad:
+    rolIso: "Parte que designa (Appointing Party)"
+    rolMef: "Entidad pública · Líder BIM y Supervisión"
+    objetivo: "Revisar y aprobar el BEP contractual y el MIDP para asegurar cobertura completa del alcance y fechas realistas antes de iniciar el modelado."
+    acciones:
+      - "Confirmar que el BEP definitivo incorpore todos los requisitos del EIR y los acuerdos de la adjudicación."
+      - "Verificar que cada paquete del alcance (EDT) tenga al menos un contenedor programado en el MIDP con fecha y responsable."
+      - "Aprobar la Matriz de Responsabilidades y los hitos de revisión de la entidad."
+      - "Completar los documentos de nombramiento (contrato/anexos) con el equipo ganador (5.4.6)."
+    documentos:
+      - "Conformidad del BEP contractual y del MIDP inicial."
+      - "Documentos de designación/nombramiento firmados."
+    riesgos:
+      - "Permitir que el consultor modele durante semanas sin BEP ni MIDP aprobados: luego surgen entregables faltantes o duplicados."
+      - "Aprobar un MIDP desconectado del cronograma contractual de pagos e hitos."
+  proveedor:
+    rolIso: "Parte designada principal (Lead Appointed Party)"
+    rolMef: "Consultor / Gestor BIM y jefes de especialidad"
+    objetivo: "Convertir la propuesta (Pre-BEP) en un plan operativo ejecutable y coordinar los TIDP de cada especialidad en un MIDP coherente."
+    acciones:
+      - "Confirmar el BEP con la entidad: roles nominales, estrategia de federación, LOIN por hito y convención de nombres (5.4.1)."
+      - "Elaborar la Matriz de Responsabilidades detallada indicando quién entrega cada información y cuándo (5.4.2)."
+      - "Definir los EIR hacia subcontratistas/especialistas internos si aplica (5.4.3)."
+      - "Armar cada TIDP por especialidad (5.4.4) y consolidarlos en el MIDP maestro alineado a la EDT (5.4.5)."
+      - "Formalizar los documentos de nombramiento con el equipo de entrega (5.4.6–5.4.7)."
+    documentos:
+      - "BEP contractual confirmado."
+      - "Matriz de Responsabilidades (MR)."
+      - "TIDP por especialidad y MIDP maestro."
+    riesgos:
+      - "Tener códigos de contenedor duplicados entre dos especialidades."
+      - "Olvidar incluir en el MIDP entregables no 3D (informes geotécnicos, planillas de metrados, especificaciones, reportes BCF)."
+fuentes:
+  - titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01"
+    nota: "Detalla la etapa de Designación/Contratación y los contenidos mínimos de BEP, MR, TIDP y MIDP."
+    fechaConsulta: "2026-12-10"
+  - titulo: "Recursos BIM: plantillas oficiales de BEP, MIDP y TIDP"
+    emisor: "MEF · Plan BIM Perú"
+    url: "https://mef.gob.pe/planbimperu/recursosbim.html"
+    nota: "Plantillas descargables oficiales para estructurar el MIDP y los TIDP en inversiones públicas."
+    fechaConsulta: "2026-12-10"
+  - titulo: "ISO 19650-2:2018 — Cláusula 5.4 Appointment (catálogo oficial)"
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)"
+    url: "https://www.iso.org/standard/68080.html"
+    nota: "Establece las subactividades 5.4.1 a 5.4.7 de confirmación del BEP y consolidación del MIDP."
+    fechaConsulta: "2026-12-10"
+---
+
+## Qué ocurre en 5.4 Nombramiento (Designación)
+
+<span class="insignia clase-normativo">Normativo · ISO 19650-2 (5.4) / Plan BIM Perú</span>
+
+En **5.4** (llamada *Nombramiento* en ISO 19650-2 y *Designación / Contratación* en la Guía Nacional BIM) se pasa de la propuesta a la **línea base contractual**. Antes de empezar a modelar masivamente, el equipo deja cerrado *qué* se entrega, *quién* lo produce, en *qué formato* y *cuándo*:
+
+1. **Confirmar el BEP (5.4.1):** actualizar el Pre-BEP con los nombres definitivos del equipo, matriz de competencias confirmada, estrategia de federación y reglas de colaboración.
+2. **Establecer la Matriz de Responsabilidades (5.4.2):** mapear cada contenedor o paquete de información con su responsable y momento de entrega.
+3. **Establecer EIR para equipos de tarea (5.4.3):** bajar requisitos claros a cada especialidad o subcontratista (p. ej. estudio de suelos, equipamiento biomédico).
+4. **Elaborar los TIDP (5.4.4):** cada equipo de tarea (Arquitectura, Estructuras, Sanitarias, Eléctricas, Mecánicas, Equipamiento, Costos, etc.) arma su lista de entregables.
+5. **Consolidar el MIDP (5.4.5):** el Gestor BIM integra todos los TIDP en un único **Programa General de Desarrollo de la Información**, verificando que no haya vacíos ni fechas incompatibles con los hitos del proyecto.
+6. **Completar documentos de nombramiento (5.4.6–5.4.7):** formalizar los documentos tanto con la entidad como con cada equipo de tarea.
+
+---
+
+## Cómo se conecta la EDT con los TIDP y el MIDP
+
+<span class="insignia clase-didactico">Didáctico · Trazabilidad alcance → contenedores</span>
+
+En un expediente técnico bien gestionado, la **Estructura de Desglose del Trabajo (EDT)** no vive aislada del mundo BIM: cada paquete de trabajo genera uno o más **contenedores de información** con código normalizado en el EDC:
+
+```text
+  EDT (Alcance del proyecto: 11 componentes, 29 paquetes)
+        │
+        ├── Disciplina A (Arquitectura)   → TIDP-A  (3 paquetes → modelos y planos A)
+        ├── Disciplina S (Estructuras)    → TIDP-S  (2 paquetes → memoria y modelo S)
+        ├── Disciplinas P, E, M, Y        → TIDP-P/E/M/Y (modelos e inventarios)
+        └── Gestión, Estudios, Costos     → TIDP-G/Q/Z (topografía, federado, metrados)
+                                                │
+                                                ▼
+                                     MIDP (Consolidado maestro por hito H-01 a H-08)
+```
+
+---
+
+## Caso de estudio: EDT de 29 paquetes del CS I-4 Tingo María (`CSTM`)
+
+<span class="insignia clase-propuesta">Propuesta · Caso ficticio (CUI 2550234)</span>
+
+En **3. Laboratorio** trabajarás directamente sobre los **29 paquetes de trabajo de la EDT** (11 componentes, de `1.1.1` a `1.11.3`) del expediente técnico ficticio `CSTM`: confirmarás el BEP a partir de tu Pre-BEP de 5.3, filtrarás los **TIDP por especialidad**, ajustarás hitos y contenedores en el **MIDP consolidado**, detectarás inconsistencias y exportarás el MIDP en CSV/JSON.
