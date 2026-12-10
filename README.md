@@ -72,6 +72,32 @@ python -m validator samples/
 python -m validator samples/ --json reports/auditoria.json
 ```
 
+## Versión web: el laboratorio en el navegador
+
+La carpeta `web/` publica el mismo validador como una página (Astro + Vue). El código Python de `validator/` corre **dentro del navegador de cada usuario** con [Pyodide](https://pyodide.org) y la compilación WebAssembly de IfcOpenShell: no hay servidor y los modelos que se suben nunca salen del equipo de quien los audita.
+
+```
+web/
+├── motor.lock.json            versiones fijadas del motor (URL + sha256 de cada rueda)
+├── motor/motor_web.py         puente: llama a validator.audit.audit_file, igual que la CLI
+├── scripts/preparar-motor.mjs descarga y verifica las ruedas, empaqueta validator/ + lab.toml + ids/ + samples/
+├── public/motor/worker.mjs    carga Pyodide en un hilo aparte y ejecuta las auditorías
+└── src/                       páginas (Astro) y el laboratorio interactivo (Vue)
+```
+
+Las ruedas y el paquete `lab.zip` se generan al construir; no se versionan en Git.
+
+```bash
+cd web
+pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # sitio estático en web/dist
+```
+
+**Despliegue en Vercel:** importar el repositorio, fijar *Root Directory* en `web` (framework Astro, comando `pnpm build`). El build necesita leer `../validator`, `../ids` y `../samples`, que Vercel incluye por defecto.
+
+**Versiones:** la web usa IfcOpenShell e ifctester 0.8.5, la última compilación para el navegador publicada por IfcOpenShell. La CLI puede usar una versión más nueva; ante una diferencia de veredicto, manda la versión fijada en `web/motor.lock.json`.
+
 ## Ejemplo de salida
 
 ```

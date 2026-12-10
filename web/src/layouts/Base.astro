@@ -1,0 +1,116 @@
+---
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  activo?: "teoria" | "practica" | "laboratorio";
+}
+const { titulo, descripcion = "Laboratorio openBIM: teoría, práctica y un validador de entregables que corre en tu navegador.", activo } = Astro.props;
+const nav = [
+  { id: "teoria", texto: "Teoría", href: null },
+  { id: "practica", texto: "Práctica", href: null },
+  { id: "laboratorio", texto: "Laboratorio", href: "/" },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} · bim-lab</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23173a5e'/><path d='M8 22V10h6l4 6 4-6h2v12' fill='none' stroke='%23f4efe6' stroke-width='2.4'/></svg>" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <a class="marca" href="/">bim<span>-lab</span></a>
+      <nav>
+        {nav.map((item) =>
+          item.href ? (
+            <a href={item.href} class:list={[{ activo: activo === item.id }]}>{item.texto}</a>
+          ) : (
+            <span class="pronto" title="Próximamente">{item.texto}<small>pronto</small></span>
+          )
+        )}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="pie">
+      <p>
+        Contenido <strong>didáctico</strong>. Las reglas y casos son ejemplos del laboratorio, no requisitos oficiales del MEF
+        ni de ninguna entidad. Basado en ISO 19650 e IDS de buildingSMART.
+      </p>
+      <p><a href="https://github.com/SebasTZ/bim-lab">Código en GitHub</a> · Juan Sebastian Trujillo Zevallos</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --papel: #f4efe6;
+    --papel-2: #ebe4d6;
+    --tinta: #16222e;
+    --tinta-2: #4a5866;
+    --linea: #d6ccba;
+    --azul: #173a5e;
+    --azul-2: #24557f;
+    --ok: #1f7a4d;
+    --ok-fondo: #e1efe4;
+    --mal: #b23a2b;
+    --mal-fondo: #f6e1dc;
+    --aviso: #8a5a00;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--papel); color: var(--tinta); font-family: var(--sans); line-height: 1.55; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image:
+      linear-gradient(var(--papel-2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--papel-2) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+  main { flex: 1; width: min(1040px, 100% - 2.5rem); margin: 0 auto; padding: 2.5rem 0 4rem; }
+  a { color: var(--azul-2); }
+  code, .mono { font-family: var(--mono); font-size: 0.92em; }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--azul-2); outline-offset: 2px; }
+</style>
+
+<style>
+  .cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem clamp(1.25rem, 4vw, 2.5rem);
+    background: var(--azul);
+    color: var(--papel);
+  }
+  .marca { color: var(--papel); text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
+  .marca span { opacity: 0.6; }
+  nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  nav a, nav .pronto {
+    padding: 0.35rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    color: var(--papel);
+    text-decoration: none;
+  }
+  nav a.activo { background: rgba(244, 239, 230, 0.16); }
+  nav a:hover { background: rgba(244, 239, 230, 0.1); }
+  nav .pronto { opacity: 0.55; cursor: default; }
+  nav .pronto small { margin-left: 0.35rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .pie {
+    border-top: 1px solid var(--linea);
+    background: var(--papel);
+    color: var(--tinta-2);
+    font-size: 0.85rem;
+    padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .pie p { margin: 0.25rem 0; max-width: 72ch; }
+</style>
