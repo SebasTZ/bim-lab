@@ -2,7 +2,7 @@
 interface Props {
   titulo: string;
   descripcion?: string;
-  activo?: "inicio" | "5-1" | "5-6";
+  activo?: "inicio" | "5-1" | "5-2" | "5-6";
 }
 const {
   titulo,
@@ -12,8 +12,9 @@ const {
 
 const nav = [
   { id: "inicio", texto: "Mapa ISO 19650-2", href: "/" },
-  { id: "5-1", texto: "5.1 Evaluación y necesidad", href: "/actividad/5-1/teoria" },
-  { id: "5-6", texto: "Validador IFC/IDS (5.6)", href: "/actividad/5-6/laboratorio" },
+  { id: "5-1", texto: "5.1 PIR", href: "/actividad/5-1/teoria" },
+  { id: "5-2", texto: "5.2 Compilador IDS", href: "/actividad/5-2/laboratorio" },
+  { id: "5-6", texto: "5.6 Validador IFC", href: "/actividad/5-6/laboratorio" },
 ];
 ---
 <!doctype html>
@@ -91,7 +92,7 @@ const nav = [
   }
   main { flex: 1; width: min(1060px, 100% - 2rem); margin: 0 auto; padding: 2rem 0 4rem; }
   a { color: var(--azul-2); }
-  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+  code, .mono { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
   h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; color: var(--azul); }
   :focus-visible { outline: 3px solid var(--azul-2); outline-offset: 2px; }
 

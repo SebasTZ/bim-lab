@@ -82,7 +82,7 @@ export const ACTIVIDADES: Actividad[] = [
     documentosClave: ["EIR", "Información de referencia", "Criterios de evaluación"],
     estadoCde: "Información de referencia compartida para postores",
     laboratorioObjetivo: "De PIR a EIR: compilar el archivo .ids en vivo en el navegador reutilizando generar_ids.py en Pyodide.",
-    disponible: { teoria: false, practica: false, laboratorio: false },
+    disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
     id: "5-3",
@@ -94,7 +94,7 @@ export const ACTIVIDADES: Actividad[] = [
     documentosClave: ["Pre-BEP (BEP de oferta)", "Evaluación de capacidades (CCA)", "Plan de movilización"],
     estadoCde: "Propuesta técnica (aún fuera del flujo de producción del proyecto)",
     laboratorioObjetivo: "Constructor de Pre-BEP: declarar cómo el proveedor responderá a cada requisito del EIR.",
-    disponible: { teoria: false, practica: false, laboratorio: false },
+    disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
     id: "5-4",
@@ -106,7 +106,7 @@ export const ACTIVIDADES: Actividad[] = [
     documentosClave: ["BEP contractual", "Matriz de responsabilidades", "TIDP", "MIDP"],
     estadoCde: "Línea base documental aprobada antes de producir modelos",
     laboratorioObjetivo: "BEP confirmado + programación MIDP/TIDP armada desde la estructura de desglose del trabajo (EDT).",
-    disponible: { teoria: false, practica: false, laboratorio: false },
+    disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
     id: "5-5",
@@ -118,7 +118,7 @@ export const ACTIVIDADES: Actividad[] = [
     documentosClave: ["Prueba de interoperabilidad", "Validación del EDC", "Capacitación"],
     estadoCde: "Entorno de pruebas del CDE/EDC verificado",
     laboratorioObjetivo: "Probar la convención de nombres y el IDS con un archivo de prueba antes del primer entregable.",
-    disponible: { teoria: false, practica: false, laboratorio: false },
+    disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
     id: "5-6",
@@ -130,7 +130,7 @@ export const ACTIVIDADES: Actividad[] = [
     documentosClave: ["Modelos IFC", "Reportes QA / IDS", "Incidencias BCF"],
     estadoCde: "Trabajo en progreso (WIP) → Compartido",
     laboratorioObjetivo: "Validador automático de entregables (nomenclatura + IDS en Pyodide) + simulador de estados del CDE.",
-    disponible: { teoria: false, practica: false, laboratorio: true },
+    disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
     id: "5-7",
@@ -142,7 +142,7 @@ export const ACTIVIDADES: Actividad[] = [
     documentosClave: ["Acta de revisión / conformidad", "Modelo autorizado"],
     estadoCde: "Compartido → Publicado (o devuelto con observaciones)",
     laboratorioObjetivo: "Compuerta de aceptación de la entidad: el contenedor pasa a Publicado únicamente si aprueba el IDS.",
-    disponible: { teoria: false, practica: false, laboratorio: false },
+    disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
     id: "5-8",
@@ -154,7 +154,7 @@ export const ACTIVIDADES: Actividad[] = [
     documentosClave: ["PIM archivado", "Lecciones aprendidas", "Tablero de KPIs"],
     estadoCde: "Publicado → Archivado",
     laboratorioObjetivo: "Archivo del modelo, registro de lecciones aprendidas y tablero de KPIs de calidad de información.",
-    disponible: { teoria: false, practica: false, laboratorio: false },
+    disponible: { teoria: true, practica: true, laboratorio: true },
   },
 ];
 

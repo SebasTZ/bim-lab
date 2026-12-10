@@ -2,16 +2,10 @@
 import ActividadLayout from "../../../layouts/ActividadLayout.astro";
 import PracticaQuiz from "../../../components/PracticaQuiz.vue";
 import { obtenerActividad } from "../../../data/actividades";
-import { PRACTICA_5_1 } from "../../../data/practica/5-1";
-import type { Ejercicio } from "../../../data/practica/tipos";
-
-const EJERCICIOS_POR_ACTIVIDAD: Record<string, Ejercicio[]> = {
-  "5-1": PRACTICA_5_1,
-};
+import { PRACTICA_POR_ACTIVIDAD } from "../../../data/practica";
 
 export async function getStaticPaths() {
-  const ids = ["5-1"];
-  return ids
+  return Object.keys(PRACTICA_POR_ACTIVIDAD)
     .map((id) => {
       const actividad = obtenerActividad(id);
       if (!actividad) return null;
@@ -21,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { actividad } = Astro.props;
-const ejercicios = EJERCICIOS_POR_ACTIVIDAD[actividad.id] ?? [];
+const ejercicios = PRACTICA_POR_ACTIVIDAD[actividad.id] ?? [];
 ---
 <ActividadLayout
   actividad={actividad}

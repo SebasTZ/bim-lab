@@ -48,8 +48,7 @@ import { ACTIVIDADES, CASO_ESTUDIO, CLASE_INFO, rutaInicialActividad } from "../
       <div>
         <h2 id="titulo-mapa">Mapa de las 8 actividades de ISO 19650-2</h2>
         <p class="nota">
-          Construcción modular paso a paso: hoy están disponibles el módulo completo de <strong>5.1 Evaluación y necesidad</strong>{" "}
-          y el <strong>Validador IFC/IDS</strong> en <strong>5.6</strong>.
+          Las <strong>8 actividades (5.1 a 5.8)</strong> están completas con teoría (Entidad / Proveedor), práctica interactiva y laboratorio en el navegador.
         </p>
       </div>
       <p id="resumen-progreso" class="progreso-local mono" aria-live="polite"></p>
@@ -132,10 +131,20 @@ import { ACTIVIDADES, CASO_ESTUDIO, CLASE_INFO, rutaInicialActividad } from "../
     const raw = localStorage.getItem("bim-lab:progreso:v1");
     if (raw) {
       const data = JSON.parse(raw);
-      const p51 = data?.practica?.["5-1"];
+      const prac = data?.practica || {};
+      let correctas = 0;
+      let total = 0;
+      let mods = 0;
+      for (const v of Object.values(prac)) {
+        if (v && typeof v.correctas === "number" && typeof v.total === "number") {
+          correctas += v.correctas;
+          total += v.total;
+          if (v.revisados > 0) mods += 1;
+        }
+      }
       const el = document.getElementById("resumen-progreso");
-      if (el && p51 && typeof p51.correctas === "number" && typeof p51.total === "number") {
-        el.textContent = `Progreso guardado · Práctica 5.1: ${p51.correctas}/${p51.total}`;
+      if (el && mods > 0) {
+        el.textContent = `Progreso guardado · ${correctas}/${total} aciertos en ${mods} actividad(es)`;
       }
     }
   } catch {

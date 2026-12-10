@@ -1,22 +1,35 @@
 ---
 import ActividadLayout from "../../../layouts/ActividadLayout.astro";
 import LaboratorioPir from "../../../components/LaboratorioPir.vue";
+import LaboratorioEirIds from "../../../components/LaboratorioEirIds.vue";
+import LaboratorioPreBep from "../../../components/LaboratorioPreBep.vue";
+import LaboratorioMidp from "../../../components/LaboratorioMidp.vue";
+import LaboratorioMovilizacion from "../../../components/LaboratorioMovilizacion.vue";
 import Laboratorio from "../../../components/Laboratorio.vue";
-import { obtenerActividad } from "../../../data/actividades";
+import SimuladorCde56 from "../../../components/SimuladorCde56.vue";
+import LaboratorioAceptacion from "../../../components/LaboratorioAceptacion.vue";
+import LaboratorioCierre from "../../../components/LaboratorioCierre.vue";
+import { ACTIVIDADES, obtenerActividad, type ClaseContenido } from "../../../data/actividades";
 
 export async function getStaticPaths() {
-  const ids = ["5-1", "5-6"];
-  return ids
-    .map((id) => {
-      const actividad = obtenerActividad(id);
-      if (!actividad) return null;
-      return { params: { id }, props: { actividad } };
-    })
-    .filter(Boolean);
+  return ACTIVIDADES.filter((a) => a.disponible.laboratorio).map((actividad) => ({
+    params: { id: actividad.id },
+    props: { actividad },
+  }));
 }
 
 const { actividad } = Astro.props;
-const clase = actividad.id === "5-1" ? "PROPUESTA" : "DIDACTICO";
+const CLASES_LAB: Record<string, ClaseContenido> = {
+  "5-1": "PROPUESTA",
+  "5-2": "PROPUESTA",
+  "5-3": "PROPUESTA",
+  "5-4": "PROPUESTA",
+  "5-5": "DIDACTICO",
+  "5-6": "DIDACTICO",
+  "5-7": "DIDACTICO",
+  "5-8": "DIDACTICO",
+};
+const clase = CLASES_LAB[actividad.id] ?? "DIDACTICO";
 ---
 <ActividadLayout
   actividad={actividad}
@@ -25,15 +38,11 @@ const clase = actividad.id === "5-1" ? "PROPUESTA" : "DIDACTICO";
   descripcion={actividad.laboratorioObjetivo}
   clase={clase}
 >
-  {actividad.id === "5-1" && (
-    <>
-      <LaboratorioPir client:load />
-      <div class="siguiente-paso">
-        <a class="boton" href="/actividad/5-1/teoria">← Volver a Teoría</a>
-        <a class="boton" href="/actividad/5-1/practica">← Volver a Práctica</a>
-      </div>
-    </>
-  )}
+  {actividad.id === "5-1" && <LaboratorioPir client:load />}
+  {actividad.id === "5-2" && <LaboratorioEirIds client:load />}
+  {actividad.id === "5-3" && <LaboratorioPreBep client:load />}
+  {actividad.id === "5-4" && <LaboratorioMidp client:load />}
+  {actividad.id === "5-5" && <LaboratorioMovilizacion client:load />}
 
   {actividad.id === "5-6" && (
     <>
@@ -43,13 +52,22 @@ const clase = actividad.id === "5-1" ? "PROPUESTA" : "DIDACTICO";
           El motor corre íntegramente en tu navegador con Pyodide e IfcOpenShell: tus archivos no salen de tu computadora.
         </p>
         <ul class="lados">
-          <li><strong>Si eres el proveedor (5.6):</strong> autoverificación antes de promover a Compartido.</li>
-          <li><strong>Si eres la entidad (5.7):</strong> compuerta de aceptación para aprobar u observar el entregable.</li>
+          <li><strong>Control de calidad del proveedor (5.6):</strong> autoverifica tu modelo antes de promoverlo de Trabajo en progreso a Compartido.</li>
+          <li><strong>Simulador de estados del CDE:</strong> abajo puedes promover a Compartido solo los entregables que aprueban el validador.</li>
         </ul>
       </section>
       <Laboratorio client:load />
+      <SimuladorCde56 client:load />
     </>
   )}
+
+  {actividad.id === "5-7" && <LaboratorioAceptacion client:load />}
+  {actividad.id === "5-8" && <LaboratorioCierre client:load />}
+
+  <div class="siguiente-paso">
+    <a class="boton" href={`/actividad/${actividad.id}/teoria`}>← Volver a Teoría</a>
+    <a class="boton" href={`/actividad/${actividad.id}/practica`}>← Volver a Práctica</a>
+  </div>
 </ActividadLayout>
 
 <style>

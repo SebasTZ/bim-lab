@@ -76,14 +76,21 @@ python -m validator samples/ --json reports/auditoria.json
 
 La carpeta `web/` publica **bim-lab** como un sitio estático (Astro + Vue + MDX) organizado alrededor de las **8 actividades de ISO 19650-2 (5.1 a 5.8)**, usando como caso de estudio transversal el expediente técnico ficticio del *Centro de Salud nivel I-4, Tingo María* (`CUI 2550234`, ficticio). El código Python de `validator/` corre **dentro del navegador de cada usuario** con [Pyodide](https://pyodide.org) y la compilación WebAssembly de IfcOpenShell: no hay servidor y los modelos que se suben nunca salen del equipo de quien los audita.
 
-### Módulos disponibles en la web
+### Módulos disponibles en la web (flujo completo 5.1 a 5.8)
 
-- **Portada (`/`):** mapa de las 8 actividades de ISO 19650-2 (con equivalencias de la Guía Nacional BIM del MEF), ficha del caso de estudio y etiquetas de rigor (`Normativo` / `Didáctico` / `Propuesta`).
-- **5.1 Evaluación y necesidad** (`/actividad/5-1/teoria`, `/practica`, `/laboratorio`):
-  - **Teoría:** cadena documental OIR → AIR → PIR → EIR, documentos de salida, estado previo del CDE/EDC, interruptor **Entidad / Proveedor** y fuentes oficiales verificadas (MEF / Plan BIM Perú, MINSA, ISO 19650-2 y buildingSMART).
-  - **Práctica:** 5 ejercicios interactivos (elegir, ordenar, detectar el error y completar) con corrección inmediata y progreso local (`localStorage`).
-  - **Laboratorio:** editor interactivo de la matriz PIR con validación en vivo y salida en formato TOML compatible con `requisitos/*.toml`.
-- **5.6 Producción colaborativa — Validador IFC/IDS** (`/actividad/5-6/laboratorio`): auditoría de contenedor (`lab.toml`) y contenido (`.ids`) corriendo en el navegador con Pyodide (se carga únicamente al abrir y encender este laboratorio).
+- **Portada (`/`):** mapa de las 8 actividades de ISO 19650-2 (con equivalencias de la Guía Nacional BIM del MEF), ficha del caso de estudio transversal (*Centro de Salud nivel I-4, Tingo María · CUI ficticio 2550234*), etiquetas de rigor (`Normativo` / `Didáctico` / `Propuesta`) y progreso guardado en `localStorage`.
+- Cada actividad (`/actividad/5-1` a `/actividad/5-8`) incluye **Teoría** (MDX con interruptor **Entidad / Proveedor** y fuentes oficiales), **Práctica** (ejercicios interactivos con corrección inmediata) y **Laboratorio**:
+
+| Actividad ISO 19650-2 | Laboratorio en el navegador |
+|---|---|
+| **5.1 Evaluación y necesidad** | Editor de matriz PIR (necesidades como preguntas trazables a hitos y UPSS) con salida TOML |
+| **5.2 Invitación a licitar** | Compilador en vivo PIR → EIR → `.ids` 1.0 validado contra XSD usando `validator/ids_builder.py` en Pyodide |
+| **5.3 Respuesta a la licitación** | Constructor de Pre-BEP (respuesta punto por punto al EIR), matriz CCA y registro de riesgos |
+| **5.4 Nombramiento** | Confirmación de BEP contractual + vistas TIDP/MIDP armadas desde los 29 paquetes de la EDT |
+| **5.5 Movilización** | Probador de convención de nombres (`validator/naming.py`) y prueba piloto IFC + IDS en Pyodide |
+| **5.6 Producción colaborativa** | Validador IFC/IDS en dos capas (`validator/audit.py` en Pyodide) + simulador de estados del CDE (WIP → Compartido) |
+| **5.7 Entrega del modelo** | Compuerta de aceptación de la entidad: pasa a Publicado solo si aprueba el IDS; actas JSON de conformidad u observaciones |
+| **5.8 Cierre del proyecto** | Archivo del PIM (Publicado → Archivado) y transferencia AIM, tablero editable de KPIs de calidad y lecciones aprendidas |
 
 ```
 web/
