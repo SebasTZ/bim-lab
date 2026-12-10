@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 reports/
+
+# Modelos IFC de terceros: se descargan con scripts/descargar_modelos.py
+externos/

@@ -43,6 +43,9 @@ def _validar(matriz: dict) -> None:
         for campo in ("nombre", "responde_a", "clase", "fuente", "aplica_a", "exige"):
             if not req.get(campo):
                 errores.append(f"{rid}: falta el campo '{campo}'")
+        aplica = req.get("aplica_a")
+        if aplica and not (isinstance(aplica, str) or all(isinstance(x, str) for x in aplica)):
+            errores.append(f"{rid}: aplica_a debe ser una clase IFC o una lista de clases")
         if req.get("responde_a") and req["responde_a"] not in necesidades:
             errores.append(f"{rid}: responde_a '{req['responde_a']}' no existe en [[necesidad]]")
         if req.get("clase") and req["clase"] not in CLASES:
@@ -79,6 +82,15 @@ def _facet(ex: dict):
     )
 
 
+def _entidad(aplica_a: str | list[str]) -> ids.Entity:
+    """Una clase IFC, o varias como enumeración (IDS no incluye subclases por sí solo)."""
+    if isinstance(aplica_a, str):
+        return ids.Entity(name=aplica_a)
+    if len(aplica_a) == 1:
+        return ids.Entity(name=aplica_a[0])
+    return ids.Entity(name=ids.Restriction(options={"enumeration": list(aplica_a)}, base="string"))
+
+
 def construir(matriz: dict) -> ids.Ids:
     meta = matriz["meta"]
     necesidades = {n["id"]: n for n in matriz["necesidad"]}
@@ -113,7 +125,7 @@ def construir(matriz: dict) -> ids.Ids:
             ),
             instructions=req.get("instrucciones"),
         )
-        spec.applicability.append(ids.Entity(name=req["aplica_a"]))
+        spec.applicability.append(_entidad(req["aplica_a"]))
         for ex in req["exige"]:
             spec.requirements.append(_facet(ex))
         documento.specifications.append(spec)

@@ -1,0 +1,37 @@
+# Registro de modelos IFC externos
+#
+# Este archivo SÍ se versiona. Los modelos NO: se descargan a externos/ (ignorada por Git)
+# con  python scripts/descargar_modelos.py  y se verifican contra su SHA-256.
+# Si un hash no coincide, el archivo no se acepta: la fuente cambió o la descarga se dañó.
+#
+# Todos los modelos son de terceros. Se usan sin modificar y se cita su atribución.
+
+[[modelo]]
+id             = "EXT-001"
+archivo        = "Duplex_A_20110907.ifc"
+descripcion    = "Dúplex de dos pisos, modelo de arquitectura. Ejemplo clásico de modelos por especialidad."
+software       = "Autodesk Revit Architecture 2011"
+esquema        = "IFC2X3"
+vista          = "CoordinationView"
+url            = "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/main/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment/Duplex_A_20110907.ifc"
+pagina         = "https://github.com/buildingsmart-community/Community-Sample-Test-Files/tree/main/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment"
+sha256         = "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed"
+bytes          = 2380763
+licencia       = "CC BY 4.0"
+atribucion     = "BSI (2020) \"Duplex Apartment Test Files,\" buildingSMART International"
+fecha_consulta = "2026-11-06"
+
+[[modelo]]
+id             = "EXT-002"
+archivo        = "Building-Architecture.ifc"
+descripcion    = "Escena de muestra oficial de buildingSMART, modelo de arquitectura."
+software       = "SketchUp 2026 + IFC manager 5.6.0"
+esquema        = "IFC4"
+vista          = "ReferenceView_V1.2"
+url            = "https://raw.githubusercontent.com/buildingSMART/Sample-Test-Files/main/IFC%204.0.2.1%20(IFC%204%20ADD2%20TC1)/Simple-Scene/Building-Architecture.ifc"
+pagina         = "https://github.com/buildingSMART/Sample-Test-Files"
+sha256         = "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80"
+bytes          = 142325
+licencia       = "CC BY 4.0"
+atribucion     = "© buildingSMART International Ltd., Sample-Test-Files"
+fecha_consulta = "2026-11-06"

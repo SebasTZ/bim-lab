@@ -14,12 +14,14 @@
 [meta]
 proyecto    = "LAB01"
 titulo      = "LAB01 - Requisitos mínimos de entrega (arquitectura)"
-version     = "1.1.0"
+version     = "1.2.0"
 autor       = "sebastz3120@gmail.com"
 fecha       = "2026-11-06"                    # fija, para que el .ids generado sea reproducible
 hito        = "Diseño - Entrega 01"
 proposito   = "Aprendizaje: control de calidad de entregables según ISO 19650"
-ifc_version = ["IFC4"]
+# Decisión DIDACTICA: se aceptan IFC2X3 e IFC4 porque el mercado aún entrega ambos.
+# En un proyecto real, el esquema lo fija la entidad en el EIR.
+ifc_version = ["IFC2X3", "IFC4"]
 clase       = "DIDACTICO"
 salida      = "ids/LAB01-requisitos-minimos.ids"
 
@@ -98,7 +100,8 @@ nombre          = "Nomenclatura de muros"
 responde_a      = "PIR-03"
 clase           = "DIDACTICO"
 fuente          = "Ejemplo del laboratorio"
-aplica_a        = "IFCWALL"
+# IDS compara la clase exacta: Revit exporta la mayoría de muros como IfcWallStandardCase
+aplica_a        = ["IFCWALL", "IFCWALLSTANDARDCASE"]
 min_ocurrencias = 1
 descripcion     = "Debe haber muros, y cada IfcWall debe nombrarse MUR-### (ej. MUR-001)."
 instrucciones   = "Nombre cada muro con el prefijo MUR- seguido de tres dígitos."
@@ -114,7 +117,8 @@ nombre          = "Propiedades obligatorias de muros"
 responde_a      = "PIR-04"
 clase           = "DIDACTICO"
 fuente          = "Ejemplo del laboratorio"
-aplica_a        = "IFCWALL"
+# IDS compara la clase exacta: Revit exporta la mayoría de muros como IfcWallStandardCase
+aplica_a        = ["IFCWALL", "IFCWALLSTANDARDCASE"]
 min_ocurrencias = 0
 descripcion     = "Todo IfcWall debe declarar si es exterior y si es portante."
 instrucciones   = "Complete IsExternal y LoadBearing en Pset_WallCommon antes de exportar."
