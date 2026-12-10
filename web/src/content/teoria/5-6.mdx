@@ -1,0 +1,118 @@
+---
+actividad: "5-6"
+titulo: "Producción colaborativa de información"
+resumen: "Cada equipo de tarea produce sus contenedores en Trabajo en progreso (WIP), ejecuta su control de calidad interno (nomenclatura + IDS) y promueve únicamente la información verificada al estado Compartido para coordinación."
+clase: "NORMATIVO"
+actor:
+  iso: "Equipos de tarea y Parte designada principal"
+  mef: "Especialistas, Coordinador BIM y Gestor BIM (Parte designada)"
+estadoCde:
+  nombre: "Trabajo en progreso (WIP) → Compartido"
+  detalle: "Cada autor trabaja de forma aislada en Trabajo en progreso; solo tras pasar la verificación de calidad (QA) y aprobación del jefe de especialidad el contenedor pasa a Compartido."
+documentos:
+  - codigo: "IFC / PDF"
+    nombreIso: "Information containers (models, drawings, schedules)"
+    nombreMef: "Contenedores de información por disciplina"
+    descripcion: "Modelos IFC, planos y planillas producidos conforme al TIDP y al LOIN del hito."
+    clase: "NORMATIVO"
+  - codigo: "QA / IDS"
+    nombreIso: "Quality assurance check (container & content)"
+    nombreMef: "Reporte de control de calidad previo a compartir"
+    descripcion: "Verificación automática de nomenclatura (capa 1) y reglas IDS sobre el contenido IFC (capa 2)."
+    clase: "DIDACTICO"
+  - codigo: "BCF"
+    nombreIso: "BIM Collaboration Format (buildingSMART)"
+    nombreMef: "Reporte de incidencias y detección de interferencias (BCF)"
+    descripcion: "Registro abierto y trazable de observaciones e interferencias entre especialidades durante la coordinación."
+    clase: "NORMATIVO"
+perspectivas:
+  entidad:
+    rolIso: "Parte que designa (Appointing Party)"
+    rolMef: "Entidad pública · Líder BIM y Supervisión (seguimiento)"
+    objetivo: "Monitorear el avance contra el MIDP y los estados del EDC sin interferir en el espacio de Trabajo en progreso de cada especialista."
+    acciones:
+      - "Hacer seguimiento del cumplimiento de fechas del MIDP y del cierre de interferencias críticas."
+      - "Revisar información únicamente cuando ha pasado al estado Compartido o entregado formalmente (5.7), evitando revisar borradores WIP."
+      - "Participar en validaciones con usuarios (p. ej. recorrido virtual del anteproyecto con el área de salud en H-03)."
+    documentos:
+      - "Actas de validación de avances y seguimiento del MIDP."
+    riesgos:
+      - "Pedir 'archivos por correo o WhatsApp' saltándose el EDC: rompe la trazabilidad y genera versiones contradictorias."
+      - "Exigir revisión formal sobre modelos que todavía están en Trabajo en progreso."
+  proveedor:
+    rolIso: "Equipos de tarea y Parte designada principal"
+    rolMef: "Autores por especialidad, Coordinador BIM y Gestor BIM"
+    objetivo: "Producir información conforme al BEP/EIR, verificar automáticamente cada contenedor antes de compartir y resolver interferencias de forma colaborativa."
+    acciones:
+      - "Comprobar disponibilidad de información de referencia en Compartido antes de modelar (5.6.1)."
+      - "Generar contenedores en Trabajo en progreso respetando coordenadas, LOIN y estándar de información (5.6.2)."
+      - "Ejecutar el control de calidad (QA): nomenclatura ISO 19650 + verificación IDS del contenido IFC (5.6.3)."
+      - "Revisar y aprobar el paso de Trabajo en progreso a Compartido dentro del CDE/EDC (5.6.4)."
+      - "Revisar el modelo federado y resolver interferencias mediante incidencias BCF (5.6.5)."
+    documentos:
+      - "Modelos IFC por disciplina y modelo federado."
+      - "Reportes JSON de autoverificación (validador contenedor + IDS)."
+      - "Reportes semanales BCF de coordinación."
+    riesgos:
+      - "Subir a Compartido modelos con errores de nomenclatura o sin propiedades obligatorias: contamina el trabajo de las demás especialidades."
+      - "Corregir interferencias de palabra sin cerrar la incidencia BCF ni emitir nueva revisión."
+fuentes:
+  - titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01"
+    nota: "Describe la producción colaborativa y el flujo de estados del Entorno de Datos Comunes (EDC)."
+    fechaConsulta: "2026-12-10"
+  - titulo: "IDS 1.0 — Information Delivery Specification (repositorio oficial)"
+    emisor: "buildingSMART International"
+    url: "https://github.com/buildingSMART/IDS"
+    nota: "Estándar abierto usado para la autoverificación automática de contenido IFC en la capa 2."
+    fechaConsulta: "2026-12-10"
+  - titulo: "BCF-XML — BIM Collaboration Format (repositorio oficial)"
+    emisor: "buildingSMART International"
+    url: "https://github.com/buildingSMART/BCF-XML"
+    nota: "Estándar openBIM para registrar, asignar y cerrar incidencias e interferencias entre especialidades."
+    fechaConsulta: "2026-12-10"
+  - titulo: "ISO 19650-2:2018 — Cláusula 5.6 Collaborative production of information (catálogo oficial)"
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)"
+    url: "https://www.iso.org/standard/68080.html"
+    nota: "Subactividades 5.6.1 a 5.6.5 para generación, aseguramiento de calidad, compartición y revisión de coordinación."
+    fechaConsulta: "2026-12-10"
+---
+
+## Qué ocurre en 5.6 Producción colaborativa de información
+
+<span class="insignia clase-normativo">Normativo · ISO 19650-2 (5.6) / Plan BIM Perú</span>
+
+En **5.6** el equipo designado produce realmente los modelos, planos, memorias y planillas del proyecto. La colaboración ordenada depende de respetar la **compuerta de calidad antes de compartir** (5.6.1 a 5.6.5):
+
+1. **Comprobar disponibilidad de información (5.6.1):** cada especialista verifica que tiene los insumos previos en estado *Compartido* (por ejemplo, topografía y arquitectura antes de detallar estructuras e instalaciones).
+2. **Generar información (5.6.2):** producir el contenedor dentro del espacio *Trabajo en progreso* (*WIP*), conforme al TIDP, las coordenadas y el LOIN del hito.
+3. **Aseguramiento de calidad — QA (5.6.3):** antes de exponer el archivo a otras especialidades, el equipo comprueba que cumple la **convención de nombres** (capa 1) y las **reglas de contenido del EIR/IDS** (capa 2).
+4. **Revisar y aprobar para compartir (5.6.4):** el jefe de especialidad autoriza el paso de *Trabajo en progreso* a *Compartido* asignando el código de idoneidad y revisión correspondiente.
+5. **Revisión del modelo de información (5.6.5):** el Coordinador BIM federa las disciplinas compartidas, detecta cruces (p. ej., gases medicinales contra vigas estructurales) y registra incidencias en **BCF** para corregirlas en un nuevo ciclo *WIP*.
+
+---
+
+## El flujo del CDE/EDC en 5.6 (simulado como concepto)
+
+<span class="insignia clase-normativo">Normativo · Estados ISO 19650-1 / Guía Nacional BIM</span>
+
+```text
+  ┌─────────────────────────┐    QA (Nomenclatura + IDS)    ┌─────────────────────────┐
+  │  TRABAJO EN PROGRESO    │ ────────────────────────────▶ │       COMPARTIDO        │
+  │  (WIP · solo el autor)  │ ◀──────────────────────────── │  (Coordinación / BCF)   │
+  └─────────────────────────┘    Observación / Revisión     └─────────────────────────┘
+```
+
+> **Recordatorio (Didáctico):** en `bim-lab` el flujo del CDE se **simula en el navegador** para aprender las compuertas de transición. **Git no es el CDE**: Git versiona el código del validador y las reglas (`lab.toml`, `requisitos/*.toml`).
+
+---
+
+## Validación en dos capas en el laboratorio 5.6
+
+<span class="insignia clase-didactico">Didáctico · Validador openBIM (Pyodide)</span>
+
+En **3. Laboratorio** ejecutas exactamente el mismo validador Python de la CLI (`validator/audit.py`) dentro de tu navegador y pruebas el **simulador de estados del CDE**:
+- **Capa 1 (Contenedor):** `N01` nomenclatura ISO 19650 (`lab.toml`) y `E01` legibilidad IFC.
+- **Capa 2 (Contenido):** reglas `R01…Rn` ejecutadas con `ifctester` contra un archivo `.ids` (el del repo, el generado en 5.2 o uno propio).
+- **Compuerta WIP → Compartido:** solo los entregables aprobados pueden promoverse a *Compartido* en el simulador.

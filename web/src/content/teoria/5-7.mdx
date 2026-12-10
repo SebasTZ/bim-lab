@@ -1,0 +1,107 @@
+---
+actividad: "5-7"
+titulo: "Entrega del modelo de información"
+resumen: "La Parte designada principal somete el modelo de información a autorización y la Parte que designa (entidad) lo revisa contra el EIR; solo el entregable conforme pasa a estado Publicado."
+clase: "NORMATIVO"
+actor:
+  iso: "Parte que designa (autoriza aceptación) y Parte designada principal (somete entrega)"
+  mef: "Entidad pública / Líder BIM / Supervisión y Gestor BIM del proveedor"
+estadoCde:
+  nombre: "Compartido → Publicado (o devuelto a Trabajo en progreso)"
+  detalle: "Ningún contenedor pasa a Publicado sin verificación contra el EIR y autorización explícita de la Parte que designa. Si falla, se rechaza con observaciones y vuelve a WIP."
+documentos:
+  - codigo: "Entrega"
+    nombreIso: "Information model submitted for authorization"
+    nombreMef: "Paquete de entrega de hito (contenedores + reporte QA)"
+    descripcion: "Conjunto de contenedores verificados que el Gestor BIM somete a revisión formal de la entidad en el hito del MIDP."
+    clase: "NORMATIVO"
+  - codigo: "Conformidad"
+    nombreIso: "Appointing party acceptance / authorization"
+    nombreMef: "Acta de revisión / conformidad de entrega BIM"
+    descripcion: "Decisión trazable de la entidad: Aceptado (pasa a Publicado) u Observado (regresa a Trabajo en progreso)."
+    clase: "NORMATIVO"
+  - codigo: "Observaciones"
+    nombreIso: "Rejection feedback traceable to EIR"
+    nombreMef: "Pliego de observaciones trazado a PIR/EIR"
+    descripcion: "Listado objetivo de reglas incumplidas (nomenclatura, propiedades, clases IFC) para subsanación verificable."
+    clase: "DIDACTICO"
+perspectivas:
+  entidad:
+    rolIso: "Parte que designa (Appointing Party)"
+    rolMef: "Entidad pública · Líder BIM y Supervisión del estudio"
+    objetivo: "Actuar como compuerta objetiva de aceptación: revisar el modelo contra el EIR/IDS y autorizar el paso a Publicado solo cuando cumple 100 % los criterios."
+    acciones:
+      - "Revisar la entrega recibida en el EDC contra los requisitos del EIR, el MIDP y los criterios de aceptación (5.7.3)."
+      - "Ejecutar la auditoría automática (nomenclatura + archivo .ids) sobre los contenedores IFC entregados."
+      - "Si el modelo aprueba: autorizar el cambio de estado a Publicado y emitir conformidad (5.7.4)."
+      - "Si el modelo falla: rechazar formalmente con observaciones objetivas trazadas a cada PIR/EIR y devolver a Trabajo en progreso."
+    documentos:
+      - "Reporte de auditoría de aceptación (JSON)."
+      - "Acta de conformidad (si aprueba) o pliego de observaciones (si rechaza)."
+    riesgos:
+      - "Aprobar entregas 'a ojo' sin auditar el IFC: se acumulan errores de metrados y propiedades que estallan en obra."
+      - "Emitir observaciones subjetivas sin indicar qué regla del EIR se incumplió ni cómo corregirla."
+  proveedor:
+    rolIso: "Parte designada principal (Lead Appointed Party)"
+    rolMef: "Consultor · Gestor BIM y Director del proyecto"
+    objetivo: "Someter únicamente contenedores previamente aprobados en 5.6 para lograr aceptación en primera revisión y evitar penalidades o retrabajo."
+    acciones:
+      - "Verificar que todos los contenedores del hito estén en Compartido y cumplan el MIDP (5.7.1)."
+      - "Ejecutar una revisión integral previa y someter formalmente el modelo a autorización de la entidad (5.7.2)."
+      - "Si la entidad observa algún contenedor, recibir el reporte trazable, corregir en WIP con nueva revisión y volver a someter."
+    documentos:
+      - "Carta/registro de entrega del hito en el EDC."
+      - "Matriz de absolución de observaciones (cuando corresponde)."
+    riesgos:
+      - "Entregar modelos sin correr el mismo IDS que usará la entidad."
+      - "Sobrescribir el archivo anterior en vez de emitir una nueva revisión trazable tras levantar observaciones."
+fuentes:
+  - titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01"
+    nota: "Establece el proceso de entrega, revisión y aceptación del modelo de información hacia el estado Publicado."
+    fechaConsulta: "2026-12-10"
+  - titulo: "IDS 1.0 — Information Delivery Specification (repositorio oficial)"
+    emisor: "buildingSMART International"
+    url: "https://github.com/buildingSMART/IDS"
+    nota: "Permite que entidad y proveedor evalúen exactamente las mismas reglas verificables sobre un archivo IFC."
+    fechaConsulta: "2026-12-10"
+  - titulo: "ISO 19650-2:2018 — Cláusula 5.7 Information model delivery (catálogo oficial)"
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)"
+    url: "https://www.iso.org/standard/68080.html"
+    nota: "Subactividades 5.7.1 a 5.7.4: envío para autorización, revisión de la Parte designada principal y aceptación de la Parte que designa."
+    fechaConsulta: "2026-12-10"
+---
+
+## Qué ocurre en 5.7 Entrega del modelo de información
+
+<span class="insignia clase-normativo">Normativo · ISO 19650-2 (5.7) / Plan BIM Perú</span>
+
+Mientras **5.6** es el control interno del proveedor, **5.7** es la **compuerta formal de aceptación de la entidad** al alcanzar un hito de entrega (5.7.1 a 5.7.4):
+
+1. **Someter el modelo para autorización de la Parte designada principal (5.7.1):** los equipos de tarea entregan sus contenedores compartidos al Gestor BIM.
+2. **Revisar y autorizar el envío a la entidad (5.7.2):** el Gestor BIM comprueba completitud frente al MIDP y al EIR y eleva formalmente el paquete a la entidad.
+3. **Revisar y aceptar el modelo de información (5.7.3–5.7.4):** la **Parte que designa** (Líder BIM y Supervisión) verifica cada contenedor contra el EIR/IDS:
+   - **Si aprueba:** el contenedor se autoriza y pasa al estado **`Publicado`** en el CDE/EDC (información contractual válida para decisiones, licitación de obra o aprobación resolutiva).
+   - **Si se observa:** se rechaza con observaciones objetivas trazadas al EIR y el contenedor vuelve a **`Trabajo en progreso`** para corregir y emitir una nueva revisión.
+
+---
+
+## El mismo validador para los dos lados, con distinta decisión
+
+<span class="insignia clase-didactico">Didáctico · Simetría técnica de openBIM</span>
+
+```text
+  5.6 (Proveedor · Autoverificación)              5.7 (Entidad · Compuerta de aceptación)
+  Corre validator + IDS antes de entregar   ──▶   Corre el MISMO validator + IDS al recibir
+  Si falla: corrige en WIP sin penalidad          Si pasa:  Compartido → PUBLICADO (Conformidad)
+                                                  Si falla: Compartido → WIP (Acta de Observaciones)
+```
+
+---
+
+## Caso de estudio: aceptación de entregables del CS I-4 Tingo María (`CSTM`)
+
+<span class="insignia clase-propuesta">Propuesta · Caso ficticio (CUI 2550234)</span>
+
+En **3. Laboratorio** actuarás como **Líder BIM de la entidad**: recibirás entregables en estado `Compartido`, ejecutarás la auditoría real en Pyodide contra el `.ids` (el del repo, el de 5.2 o uno propio), y el sistema **solo habilitará el botón "Autorizar paso a Publicado"** si el veredicto es **`APROBADO`**. Si hay fallos, generará automáticamente un **Acta de Observaciones** descargable con cada incumplimiento y su traza a la PIR.

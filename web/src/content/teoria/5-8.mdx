@@ -1,0 +1,101 @@
+---
+actividad: "5-8"
+titulo: "Cierre del proyecto"
+resumen: "Al concluir la fase de entrega, la entidad archiva el Modelo de Información del Proyecto (PIM), prepara los datos útiles para la operación del activo (AIM), evalúa KPIs de calidad y captura lecciones aprendidas."
+clase: "NORMATIVO"
+actor:
+  iso: "Parte que designa (archiva) y Parte designada principal (lecciones aprendidas)"
+  mef: "Entidad pública, área usuaria/operadora y Consultor"
+estadoCde:
+  nombre: "Publicado → Archivado"
+  detalle: "Todos los contenedores publicados y su historial de revisiones pasan al estado Archivado para conservación legal, auditoría y transferencia a la etapa de operación y mantenimiento."
+documentos:
+  - codigo: "PIM → AIM"
+    nombreIso: "Archived Project Information Model (PIM) → Asset Information Model (AIM)"
+    nombreMef: "Archivo del PIM y transferencia de datos al Modelo de Información del Activo (AIM)"
+    descripcion: "Conservación íntegra de los contenedores publicados y selección de datos útiles para operar el establecimiento de salud."
+    clase: "NORMATIVO"
+  - codigo: "Lecciones"
+    nombreIso: "Lessons learned for future projects"
+    nombreMef: "Informe de lecciones aprendidas"
+    descripcion: "Registro conjunto entre entidad y proveedor sobre qué funcionó y qué mejorar en futuros EIR, BEP, estándares e IDS."
+    clase: "NORMATIVO"
+  - codigo: "KPIs"
+    nombreIso: "Information quality & delivery performance indicators"
+    nombreMef: "Tablero de indicadores (KPIs) de gestión de la información"
+    descripcion: "Métricas de cierre: cumplimiento del MIDP, aceptación en primera revisión, cumplimiento de LOIN/IDS e interferencias resueltas."
+    clase: "DIDACTICO"
+perspectivas:
+  entidad:
+    rolIso: "Parte que designa (Appointing Party)"
+    rolMef: "Entidad pública · Líder BIM, UEI y operador del activo"
+    objetivo: "Asegurar que la información del expediente técnico quede archivada, auditable y útil tanto para licitar la obra como para alimentar futuros estándares institucionales."
+    acciones:
+      - "Archivar el Modelo de Información del Proyecto (PIM) en el CDE/EDC garantizando trazabilidad y retención futura (5.8.1)."
+      - "Verificar qué datos de ambientes, sistemas y equipamiento pasan como insumo para la fase de obra y futura operación (AIM)."
+      - "Consolidar las lecciones aprendidas junto al consultor para perfeccionar el próximo EIR y las plantillas de la entidad (5.8.2)."
+      - "Evaluar los KPIs de calidad de información del proyecto cerrado."
+    documentos:
+      - "Registro de archivo de contenedores (estado Archivado)."
+      - "Acta de cierre y informe de lecciones aprendidas."
+      - "Tablero final de KPIs de calidad de información."
+    riesgos:
+      - "Dejar los modelos en discos personales sin archivar en el EDC: en la licitación de obra se pierde el modelo y solo quedan PDFs."
+      - "No documentar lecciones aprendidas y repetir en el siguiente proyecto los mismos vacíos de EIR."
+  proveedor:
+    rolIso: "Parte designada principal (Lead Appointed Party)"
+    rolMef: "Consultor / Gestor BIM"
+    objetivo: "Entregar la totalidad de contenedores cerrados sin observaciones pendientes, participar en las lecciones aprendidas y mejorar su base de capacidades (CCA)."
+    acciones:
+      - "Confirmar que el 100 % de los entregables del MIDP hayan alcanzado el estado Publicado y queden listos para archivo."
+      - "Documentar lecciones aprendidas técnicas (perfiles de exportación IFC, reglas IDS más observadas, tiempos reales de coordinación)."
+      - "Actualizar su registro de experiencia y evidencias de competencia (CCA) para futuras licitaciones públicas."
+    documentos:
+      - "Aportes al informe de lecciones aprendidas."
+      - "Evidencias cerradas de cumplimiento del MIDP y QA."
+    riesgos:
+      - "Cerrar el contrato sin verificar qué reglas IDS fallaron más veces: el equipo repetirá el mismo retrabajo en la siguiente obra."
+fuentes:
+  - titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01"
+    nota: "Describe el cierre de la fase de entrega, el archivo en el EDC y la transición hacia operación y mantenimiento (AIM)."
+    fechaConsulta: "2026-12-10"
+  - titulo: "Resolución Directoral N.° 019-2025-EF/63.01 — Lineamientos para la adopción progresiva de BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/7528229-019-2025-ef-63-01"
+    nota: "Orienta la continuidad de la información entre las fases del Ciclo de Inversión (Formulación, Ejecución y Funcionamiento)."
+    fechaConsulta: "2026-12-10"
+  - titulo: "ISO 19650-2:2018 — Cláusula 5.8 Project close-out (catálogo oficial)"
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)"
+    url: "https://www.iso.org/standard/68080.html"
+    nota: "Subactividades 5.8.1 (archivo del modelo de información del proyecto) y 5.8.2 (captura de lecciones aprendidas)."
+    fechaConsulta: "2026-12-10"
+---
+
+## Qué ocurre en 5.8 Cierre del proyecto
+
+<span class="insignia clase-normativo">Normativo · ISO 19650-2 (5.8) / Plan BIM Perú</span>
+
+El cierre de la fase de entrega no termina cuando se firma la resolución que aprueba el expediente técnico: ISO 19650-2 exige cerrar formalmente el ciclo de la información en dos pasos clave (5.8.1 y 5.8.2):
+
+1. **Archivar el Modelo de Información del Proyecto — PIM (5.8.1):** la Parte que designa transfiere los contenedores *Publicados* al estado **`Archivado`** dentro del CDE/EDC, conservando su trazabilidad histórica (revisiones, metadatos, reportes de aceptación) y separando los activos de información que alimentarán la ejecución de obra y, eventualmente, el **Modelo de Información del Activo (AIM)** en operación.
+2. **Capturar lecciones aprendidas (5.8.2):** la entidad, junto con la Parte designada principal, documenta qué reglas del EIR/IDS fueron efectivas, dónde hubo más observaciones y qué mejoras incorporar al estándar de información para el siguiente proyecto.
+
+---
+
+## Del expediente técnico (PIM) a la operación del establecimiento (AIM)
+
+<span class="insignia clase-propuesta">Propuesta · Caso CS I-4 Tingo María (CUI 2550234)</span>
+
+En un establecimiento de salud I-4, el cierre documental del expediente técnico deja una base estructurada para dos etapas futuras:
+- **Licitación y ejecución de obra:** modelos IFC archivados y trazables, metrados vinculados al modelo y cero interferencias críticas abiertas.
+- **Funcionamiento / operación (AIM):** inventario de ambientes por UPSS, redes críticas (gases medicinales, grupo electrógeno, agua contra incendios) y equipamiento biomédico por ambiente para mantenimiento preventivo.
+
+```text
+  5.7 Publicado  ──▶  5.8 Archivado (PIM cerrado)  ──▶  Obra (Ejecución)  ──▶  Operación (AIM · AIR)
+                                    │
+                                    └──▶  KPIs de calidad + Lecciones aprendidas ──▶ Mejora 5.1 del siguiente proyecto
+```
+
+En **3. Laboratorio** podrás archivar los contenedores publicados (tomando incluso tus aceptaciones de 5.7), explorar y ajustar el **tablero de KPIs de calidad de información** del caso `CSTM`, y registrar y exportar las **lecciones aprendidas** del proyecto.

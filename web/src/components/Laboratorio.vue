@@ -121,6 +121,12 @@ async function auditar(conMuestras = false) {
     r.duracion = ((performance.now() - inicio) / 1000).toFixed(1);
     resultado.value = r;
     abiertos.value = new Set(r.reports.flatMap((rep) => rep.checks.filter((c) => !c.passed).map((c) => `${rep.file}:${c.code}`)));
+    try {
+      localStorage.setItem("bim-lab:auditoria:5-6:v1", JSON.stringify(r));
+      window.dispatchEvent(new CustomEvent("bim-lab:auditoria-5-6", { detail: r }));
+    } catch {
+      // localStorage no disponible
+    }
   } catch (e) {
     error.value = e.message;
   } finally {
