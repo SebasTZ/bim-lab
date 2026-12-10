@@ -1,0 +1,204 @@
+---
+import { getCollection, render } from "astro:content";
+import ActividadLayout from "../../../layouts/ActividadLayout.astro";
+import PerspectivaToggle from "../../../components/PerspectivaToggle.vue";
+import { CLASE_INFO, obtenerActividad } from "../../../data/actividades";
+
+export async function getStaticPaths() {
+  const entradas = await getCollection("teoria");
+  return entradas
+    .map((entrada) => {
+      const actividad = obtenerActividad(entrada.data.actividad);
+      if (!actividad) return null;
+      return {
+        params: { id: actividad.id },
+        props: { entrada, actividad },
+      };
+    })
+    .filter(Boolean);
+}
+
+const { entrada, actividad } = Astro.props;
+const { Content } = await render(entrada);
+const d = entrada.data;
+---
+<ActividadLayout
+  actividad={actividad}
+  pestana="teoria"
+  tituloPagina={`${actividad.nombreIso} · Teoría`}
+  descripcion={d.resumen}
+  clase={d.clase}
+>
+  <!-- Ficha rápida: quién actúa y estado del CDE -->
+  <section class="ficha-grid" aria-label="Resumen operativo de la actividad">
+    <div class="panel">
+      <p class="sub">Actor principal</p>
+      <p class="valor">{d.actor.iso}</p>
+      <p class="nota"><strong>Guía Nacional BIM (MEF):</strong> {d.actor.mef}</p>
+    </div>
+    <div class="panel">
+      <p class="sub">Estado en el CDE / EDC</p>
+      <p class="valor">{d.estadoCde.nombre}</p>
+      <p class="nota">{d.estadoCde.detalle}</p>
+    </div>
+  </section>
+
+  <!-- Interruptor Entidad / Proveedor -->
+  <PerspectivaToggle
+    client:load
+    actividadId={actividad.id}
+    entidad={d.perspectivas.entidad}
+    proveedor={d.perspectivas.proveedor}
+  />
+
+  <!-- Documentos de salida -->
+  <section class="panel bloque-docs" aria-labelledby="titulo-docs">
+    <h2 id="titulo-docs">Documentos y productos de información en {actividad.codigo}</h2>
+    <p class="nota">Cada documento muestra su nombre en ISO 19650-2, su equivalencia en el Plan BIM Perú y su naturaleza.</p>
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Documento (ISO 19650-2 / Plan BIM Perú)</th>
+            <th>Para qué sirve</th>
+            <th>Clase</th>
+          </tr>
+        </thead>
+        <tbody>
+          {d.documentos.map((doc) => (
+            <tr>
+              <td class="mono cod-col">{doc.codigo}</td>
+              <td>
+                <strong>{doc.nombreMef ?? doc.nombreIso}</strong>
+                {doc.nombreMef && doc.nombreMef !== doc.nombreIso && (
+                  <div class="iso-sub">ISO: {doc.nombreIso}</div>
+                )}
+              </td>
+              <td>{doc.descripcion}</td>
+              <td>
+                <span class:list={["insignia", CLASE_INFO[doc.clase].css]}>
+                  {CLASE_INFO[doc.clase].etiqueta}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Contenido MDX -->
+  <article class="panel prosa">
+    <Content />
+  </article>
+
+  <!-- Fuentes oficiales -->
+  <section class="panel fuentes" aria-labelledby="titulo-fuentes">
+    <h2 id="titulo-fuentes">Fuentes oficiales consultadas</h2>
+    <p class="nota">
+      Este módulo cita únicamente fuentes oficiales (ISO, MEF / Plan BIM Perú, MINSA y buildingSMART). No reproduce el texto de normas de pago; ante cualquier discrepancia prevalece el documento oficial.
+    </p>
+    <ul>
+      {d.fuentes.map((f) => (
+        <li>
+          <a href={f.url} target="_blank" rel="noopener noreferrer">{f.titulo}</a>
+          <span class="emisor"> — {f.emisor}</span>
+          <span class="fecha mono"> (consultado: {f.fechaConsulta})</span>
+          <p class="nota-fuente">{f.nota}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="siguiente-paso">
+    {actividad.disponible.practica && (
+      <a class="boton primario" href={`/actividad/${actividad.id}/practica`}>
+        Continuar a 2. Práctica →
+      </a>
+    )}
+    {actividad.disponible.laboratorio && (
+      <a class="boton" href={`/actividad/${actividad.id}/laboratorio`}>
+        Ir a 3. Laboratorio →
+      </a>
+    )}
+  </div>
+</ActividadLayout>
+
+<style>
+  .ficha-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .sub {
+    margin: 0 0 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tinta-2);
+  }
+  .valor { margin: 0 0 0.35rem; font-weight: 700; font-size: 1.05rem; color: var(--azul); }
+  .nota { margin: 0; font-size: 0.88rem; color: var(--tinta-2); }
+
+  .bloque-docs { margin-bottom: 1.5rem; }
+  .bloque-docs h2, .fuentes h2 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+  .tabla-wrap { overflow-x: auto; margin-top: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.65rem 0.7rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th {
+    background: var(--papel-2);
+    color: var(--azul);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .cod-col { font-weight: 700; color: var(--azul); white-space: nowrap; }
+  .iso-sub { font-size: 0.8rem; color: var(--tinta-2); margin-top: 0.15rem; }
+
+  .prosa { margin-bottom: 1.5rem; }
+  .prosa :global(h2) { font-size: 1.28rem; margin: 1.5rem 0 0.6rem; }
+  .prosa :global(h2:first-child) { margin-top: 0; }
+  .prosa :global(p) { max-width: 74ch; margin: 0.65rem 0; }
+  .prosa :global(ol), .prosa :global(ul) { max-width: 74ch; padding-left: 1.3rem; }
+  .prosa :global(li) { margin: 0.35rem 0; }
+  .prosa :global(pre) {
+    background: var(--papel-2) !important;
+    color: var(--tinta) !important;
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .prosa :global(pre code), .prosa :global(pre span) {
+    color: var(--tinta) !important;
+  }
+  .prosa :global(blockquote) {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--azul);
+    background: var(--papel-claro);
+    max-width: 74ch;
+  }
+  .prosa :global(hr) { border: 0; border-top: 1px solid var(--linea); margin: 1.6rem 0; }
+  .prosa :global(table) { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; display: block; overflow-x: auto; }
+  .prosa :global(th), .prosa :global(td) { padding: 0.55rem 0.7rem; border: 1px solid var(--linea); text-align: left; }
+  .prosa :global(th) { background: var(--papel-2); color: var(--azul); }
+
+  .fuentes ul { margin: 0.9rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.7rem; }
+  .fuentes li { font-size: 0.92rem; }
+  .emisor { color: var(--tinta-2); font-weight: 600; }
+  .fecha { color: var(--tinta-2); font-size: 0.78rem; }
+  .nota-fuente { margin: 0.2rem 0 0; color: var(--tinta-2); font-size: 0.86rem; }
+
+  .siguiente-paso { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+  @media (max-width: 720px) {
+    .ficha-grid { grid-template-columns: 1fr; }
+  }
+</style>

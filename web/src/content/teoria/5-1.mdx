@@ -1,0 +1,183 @@
+---
+actividad: "5-1"
+titulo: "Evaluación y necesidad"
+resumen: "Antes de licitar o modelar, la entidad define qué decisiones debe tomar en el proyecto, redacta sus requisitos de información (PIR), establece hitos, estándar de información y prepara el Entorno de Datos Comunes (CDE/EDC)."
+clase: "NORMATIVO"
+actor:
+  iso: "Parte que designa (Appointing Party)"
+  mef: "Entidad o empresa pública contratante (Parte que designa)"
+estadoCde:
+  nombre: "Configuración previa del CDE / EDC"
+  detalle: "Aún no existen contenedores en Trabajo en progreso ni Compartido: en 5.1 la entidad establece, implementa y configura el CDE/EDC (subactividad 5.1.7) que alojará las entregas futuras."
+documentos:
+  - codigo: "OIR / AIR"
+    nombreIso: "Organizational & Asset Information Requirements"
+    nombreMef: "Requisitos de Información de la Organización (OIR) y del Activo (AIR)"
+    descripcion: "Insumos estratégicos previos: qué necesita la entidad como institución (cartera, presupuesto) y para operar el activo."
+    clase: "NORMATIVO"
+  - codigo: "PIR"
+    nombreIso: "Project Information Requirements"
+    nombreMef: "Requisitos de Información del Proyecto (PIR)"
+    descripcion: "Preguntas clave que la entidad necesita responder en cada hito del proyecto para tomar decisiones fundadas."
+    clase: "NORMATIVO"
+  - codigo: "Hitos"
+    nombreIso: "Project's information delivery milestones"
+    nombreMef: "Hitos de entrega de información"
+    descripcion: "Puntos de decisión del proyecto donde se exige recibir y revisar información (ej. anteproyecto, coordinación, expediente final)."
+    clase: "NORMATIVO"
+  - codigo: "Estándar"
+    nombreIso: "Project's information standard"
+    nombreMef: "Estándar de información del proyecto"
+    descripcion: "Reglas comunes de intercambio: convención de nombres de contenedores, coordenadas, formatos abiertos (IFC) y clasificación."
+    clase: "NORMATIVO"
+  - codigo: "Métodos y Protocolo"
+    nombreIso: "Information production methods, shared resources & information protocol"
+    nombreMef: "Métodos y procedimientos de producción, información de referencia y protocolo de información"
+    descripcion: "Cómo se producirá, referenciará y resguardará legalmente la información (propiedad intelectual, seguridad y responsabilidades)."
+    clase: "NORMATIVO"
+perspectivas:
+  entidad:
+    rolIso: "Parte que designa (Appointing Party)"
+    rolMef: "Entidad pública / Unidad Ejecutora de Inversiones (UEI) · Líder BIM"
+    objetivo: "Definir con precisión qué información necesita para decidir en cada hito del expediente técnico antes de redactar los Términos de Referencia (TDR)."
+    acciones:
+      - "Designar responsables internos para la función de gestión de la información (5.1.1)."
+      - "Formular los PIR a partir de los OIR y AIR como preguntas concretas vinculadas a decisiones de proyecto (5.1.2)."
+      - "Fijar los hitos de entrega de información alineados al cronograma de la inversión (5.1.3)."
+      - "Establecer el estándar de información (incluida la convención de nombres y formatos abiertos como IFC) y los métodos de producción (5.1.4–5.1.5)."
+      - "Preparar la información de referencia, configurar el CDE/EDC y aprobar el protocolo de información (5.1.6–5.1.8)."
+    documentos:
+      - "Matriz de Requisitos de Información del Proyecto (PIR)."
+      - "Cronograma de hitos de entrega de información."
+      - "Estándar de información del proyecto (origen de lab.toml) y protocolo de información."
+      - "Configuración del Entorno de Datos Comunes (CDE/EDC)."
+    riesgos:
+      - "Pedir 'un modelo BIM en Revit LOD 400' sin indicar qué decisión se quiere tomar: genera sobrecostos e información inútil."
+      - "Licitar sin estándar de nombres ni CDE listo: cada consultor entrega carpetas distintas y archivos 'final_v2'."
+      - "Omitir las necesidades del futuro operador (AIR) al formular el expediente técnico de un establecimiento de salud."
+  proveedor:
+    rolIso: "Futuro postor / Parte designada principal (aún no contratada en 5.1)"
+    rolMef: "Consultor o contratista interesado en postular a inversiones públicas con BIM"
+    objetivo: "Comprender cómo nace cada requisito de la entidad para leer mejor el futuro EIR, formular consultas pertinentes en licitación y evitar asumir alcance no pedido."
+    acciones:
+      - "Analizar los OIR, AIR y PIR implícitos en los TDR y anexos BIM publicados en procesos anteriores."
+      - "Identificar qué decisiones de la entidad dependen de cada entregable (metrados, compatibilización, cumplimiento normativo)."
+      - "Preparar plantillas internas de exportación IFC y flujos QA alineados al estándar de información del sector público."
+      - "Detectar ambigüedades en hitos o estándares para plantear observaciones técnicas claras en la etapa de consultas (5.2–5.3)."
+    documentos:
+      - "No emite documentos contractuales en 5.1; revisa los que la entidad incorporará luego en la licitación (5.2)."
+      - "Checklist interno de lectura de PIR, hitos y requisitos de interoperabilidad."
+    riesgos:
+      - "Cotizar horas de modelado sin entender los hitos ni las preguntas que la entidad verificará al recibir el modelo."
+      - "Confundir un repositorio de archivos o Git con el CDE institucional que la entidad debe definir."
+      - "Modelar geometría excesiva pero omitir los atributos y propiedades necesarios para responder a las PIR."
+fuentes:
+  - titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM: Gestión de la información para inversiones desarrolladas con BIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01"
+    nota: "Marco oficial peruano que adapta el proceso de gestión de la información de ISO 19650 (OIR, AIR, PIR, EIR y EDC) al Ciclo de Inversión pública."
+    fechaConsulta: "2026-12-10"
+  - titulo: "Resolución Directoral N.° 019-2025-EF/63.01 — Lineamientos para la adopción progresiva de BIM y Guía openBIM"
+    emisor: "MEF · Plan BIM Perú (DGPMI)"
+    url: "https://www.gob.pe/institucion/mef/normas-legales/7528229-019-2025-ef-63-01"
+    nota: "Documentos técnicos complementarios sobre adopción progresiva en fases del Ciclo de Inversión y aplicación de estándares abiertos (openBIM)."
+    fechaConsulta: "2026-12-10"
+  - titulo: "Recursos BIM: Guía Nacional BIM y plantillas oficiales (EIR, BEP, MIDP, TIDP)"
+    emisor: "MEF · Plan BIM Perú"
+    url: "https://mef.gob.pe/planbimperu/recursosbim.html"
+    nota: "Repositorio oficial de guías, notas técnicas y plantillas descargables del Plan BIM Perú."
+    fechaConsulta: "2026-12-10"
+  - titulo: "Resolución Ministerial N.° 045-2015-MINSA — NTS N° 113-MINSA/DGIEM-V.01 (Establecimientos de Salud del Primer Nivel de Atención)"
+    emisor: "MINSA · gob.pe"
+    url: "https://www.gob.pe/institucion/minsa/normas-legales/195638-045-2015-minsa"
+    nota: "Norma técnica de referencia para la infraestructura, UPSS y equipamiento de establecimientos de salud nivel I-1 a I-4 (con sus modificatorias RM 999-2016/MINSA y RM 094-2017/MINSA)."
+    fechaConsulta: "2026-12-10"
+  - titulo: "ISO 19650-2:2018 — Delivery phase of the assets (catálogo oficial)"
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)"
+    url: "https://www.iso.org/standard/68080.html"
+    nota: "Define las 8 actividades del proceso de gestión de la información en fase de entrega (cláusula 5.1 a 5.8). Se cita como referencia metodológica sin copiar texto normativo."
+    fechaConsulta: "2026-12-10"
+  - titulo: "IDS 1.0 — Information Delivery Specification (repositorio oficial)"
+    emisor: "buildingSMART International"
+    url: "https://github.com/buildingSMART/IDS"
+    nota: "Estándar abierto (XML) que permite convertir requisitos derivados de PIR/EIR en reglas ejecutables sobre modelos IFC."
+    fechaConsulta: "2026-12-10"
+---
+
+## Qué ocurre en 5.1 Evaluación y necesidad
+
+<span class="insignia clase-normativo">Normativo · ISO 19650-2 / Plan BIM Perú</span>
+
+La actividad **5.1** es el punto de partida de todo el proceso de gestión de la información en la fase de entrega. Ocurre **antes** de invitar a postores (5.2) y antes de abrir cualquier software de modelado. Su finalidad es que la **Parte que designa** (la entidad pública) defina con claridad **para qué** necesitará información durante el proyecto y establezca las reglas base sobre las que luego contratará.
+
+En términos de proceso documental, ISO 19650-2 organiza 5.1 en ocho tareas preparatorias (5.1.1 a 5.1.8, resumidas sin reproducir el texto de la norma):
+
+1. **Designar responsables de gestión de la información (5.1.1):** identificar quién ejerce la función desde la entidad (p. ej., Líder BIM o equipo de la unidad ejecutora).
+2. **Establecer los Requisitos de Información del Proyecto — PIR (5.1.2):** redactar qué información necesita la entidad para responder preguntas clave y tomar decisiones.
+3. **Fijar los hitos de entrega de información (5.1.3):** determinar en qué momentos del proyecto se recibirán entregas para revisión y aprobación.
+4. **Definir el estándar de información del proyecto (5.1.4):** fijar la convención de nombres de contenedores, el sistema de coordenadas, el nivel de interoperabilidad y los formatos abiertos (como IFC).
+5. **Establecer métodos y procedimientos de producción (5.1.5):** pautas de generación, revisión y seguridad de la información.
+6. **Reunir información de referencia y recursos compartidos (5.1.6):** topografía existente, estudios previos, bibliotecas o plantillas base que la entidad entrega.
+7. **Configurar el Entorno de Datos Comunes — CDE/EDC (5.1.7):** habilitar el espacio controlado donde circularán los contenedores y sus estados.
+8. **Establecer el protocolo de información (5.1.8):** marco contractual/legal que se incorporará al contrato o términos de referencia.
+
+---
+
+## La cadena documental: de la estrategia al requisito verificable
+
+<span class="insignia clase-normativo">Normativo · Jerarquía ISO 19650-1/2 y Guía Nacional BIM</span>
+
+Una confusión frecuente al iniciar un expediente técnico con BIM es empezar por pedir un software o un "nivel de detalle" genérico. Tanto ISO 19650 como la **Guía Nacional BIM** del MEF ordenan los documentos de arriba hacia abajo, respondiendo primero al *por qué*:
+
+```text
+  OIR (Organización)     →  ¿Qué necesita la entidad para gestionar su cartera de inversiones?
+          +
+  AIR (Activo)           →  ¿Qué necesitará quien opere y mantenga la infraestructura?
+          ▼
+  PIR (Proyecto · 5.1)   →  ¿Qué preguntas debe responder el proyecto en cada hito para decidir?
+          ▼
+  EIR (Intercambio · 5.2)→  ¿Qué contenedores, formatos y datos se exigen al proveedor contratado?
+          ▼
+  IDS (Regla ejecutable) →  ¿Cómo se verifica automáticamente el contenido del modelo .ifc?
+```
+
+> **Regla práctica de redacción (Didáctico):** una buena **PIR** se formula como una **pregunta de negocio o de revisión técnica** vinculada a una **decisión** en un hito (por ejemplo: *"¿Cumple cada ambiente asistencial con el área mínima y su UPSS asignada?"*), no como una orden de herramienta (*"Modelar en software X en LOD 350"*). El *cómo verificarlo* en el archivo `.ifc` llega en el paso siguiente (EIR → IDS en 5.2).
+
+---
+
+## Equivalencias: ISO 19650-2 vs. Guía Nacional BIM (MEF)
+
+<span class="insignia clase-normativo">Normativo · Comparación terminológica</span>
+
+Al estudiar para puestos tanto en el Estado peruano como en empresas privadas, conviene dominar ambos vocabularios:
+
+| Concepto | Término en ISO 19650-2 | Término en la Guía Nacional BIM (MEF) |
+|---|---|---|
+| Cliente / contratante | Parte que designa (*Appointing Party*) | Parte que designa (Entidad o empresa pública) |
+| Consultor o contratista líder | Parte designada principal (*Lead Appointed Party*) | Parte designada principal (Proveedor líder) |
+| Entorno colaborativo | CDE (*Common Data Environment*) | EDC (*Entorno de Datos Comunes*) |
+| Requisitos del proyecto | PIR (*Project Information Requirements*) | PIR (*Requisitos de Información del Proyecto*) |
+| Requisitos de intercambio | EIR (*Exchange Information Requirements*) | EIR (*Requisitos de Intercambio de Información*) |
+| Etapa 5.4 | Nombramiento (*Appointment*) | Designación / Contratación |
+
+---
+
+## Dónde queda el CDE (y por qué Git no es el CDE)
+
+<span class="insignia clase-didactico">Didáctico · Aclaración de arquitectura</span>
+
+En la actividad **5.1** todavía no se han producido entregables, pero **la entidad ya debe configurar el CDE/EDC** (5.1.7) y definir las reglas de transición entre sus cuatro estados (*Trabajo en progreso → Compartido → Publicado → Archivado*).
+
+En este laboratorio usamos **Git** para versionar código, matrices de requisitos (`requisitos/*.toml`) y líneas base con tags semánticos (`v0.3.0`, `v0.4.0`). **Git no es el CDE:** en un proyecto real, el CDE es el sistema institucional que controla permisos, aprobaciones, códigos de estado y trazabilidad de cada contenedor entregado.
+
+---
+
+## Aplicación al caso de estudio: Centro de Salud nivel I-4, Tingo María
+
+<span class="insignia clase-propuesta">Propuesta · Caso ficticio (CUI 2550234)</span>
+
+Para que cada módulo sea tangible, aplicamos las 8 actividades a la elaboración del **expediente técnico con BIM de un Centro de Salud nivel I-4 en Tingo María** (CUI `2550234`, declarado **ficticio** con fines formativos).
+
+Un establecimiento de salud **categoría I-4** (primer nivel de atención con internamiento) se rige por la **NTS N° 113-MINSA/DGIEM-V.01** (aprobada por RM N.° 045-2015-MINSA y sus modificatorias) y el Reglamento Nacional de Edificaciones (p. ej. Norma A.050 Salud). Por ello, las **PIR propuestas** en el laboratorio de esta actividad parten de preguntas reales de revisión de un establecimiento de salud —como la identificación de **UPSS** (Consulta Externa, Urgencias y Emergencias, Internamiento, Centro Obstétrico, Farmacia, Ayuda al Diagnóstico), el control de áreas y niveles, las redes críticas y el equipamiento por ambiente— y se mantienen etiquetadas como **`PROPUESTA`** hasta verificar su amarre cláusula por cláusula con la norma técnica vigente del MINSA.
+
+En la pestaña **3. Laboratorio** podrás redactar, validar y exportar la matriz PIR de este caso en formato TOML, lista para convertirse en EIR e IDS en la actividad **5.2**.

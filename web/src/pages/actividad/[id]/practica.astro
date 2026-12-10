@@ -1,0 +1,49 @@
+---
+import ActividadLayout from "../../../layouts/ActividadLayout.astro";
+import PracticaQuiz from "../../../components/PracticaQuiz.vue";
+import { obtenerActividad } from "../../../data/actividades";
+import { PRACTICA_5_1 } from "../../../data/practica/5-1";
+import type { Ejercicio } from "../../../data/practica/tipos";
+
+const EJERCICIOS_POR_ACTIVIDAD: Record<string, Ejercicio[]> = {
+  "5-1": PRACTICA_5_1,
+};
+
+export async function getStaticPaths() {
+  const ids = ["5-1"];
+  return ids
+    .map((id) => {
+      const actividad = obtenerActividad(id);
+      if (!actividad) return null;
+      return { params: { id }, props: { actividad } };
+    })
+    .filter(Boolean);
+}
+
+const { actividad } = Astro.props;
+const ejercicios = EJERCICIOS_POR_ACTIVIDAD[actividad.id] ?? [];
+---
+<ActividadLayout
+  actividad={actividad}
+  pestana="practica"
+  tituloPagina={`${actividad.nombreIso} · Práctica`}
+  descripcion={`Ejercicios interactivos de ${actividad.codigo} ${actividad.nombreIso} con corrección inmediata.`}
+  clase="DIDACTICO"
+>
+  <PracticaQuiz client:load actividadId={actividad.id} ejercicios={ejercicios} />
+
+  <div class="siguiente-paso">
+    {actividad.disponible.teoria && (
+      <a class="boton" href={`/actividad/${actividad.id}/teoria`}>← Repasar Teoría</a>
+    )}
+    {actividad.disponible.laboratorio && (
+      <a class="boton primario" href={`/actividad/${actividad.id}/laboratorio`}>
+        Ir a 3. Laboratorio →
+      </a>
+    )}
+  </div>
+</ActividadLayout>
+
+<style>
+  .siguiente-paso { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+</style>
