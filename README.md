@@ -164,7 +164,9 @@ Antes de generar, la matriz se valida: ids duplicados, campos faltantes, requisi
 ## Uso
 
 ```
-python -m validator RUTA [RUTA ...] [--ids ARCHIVO.ids] [--config lab.toml] [--json SALIDA.json]
+python -m validator RUTA [RUTA ...] [--ids ARCHIVO.ids] [--config lab.toml] \
+    [--json SALIDA.json] [--html INFORME.html] [--excel REPORTE.xlsx] \
+    [--comparar PREVIO.json] [--titulo "Título del informe"] [--workers N]
 ```
 
 | Argumento | Descripción |
@@ -172,7 +174,12 @@ python -m validator RUTA [RUTA ...] [--ids ARCHIVO.ids] [--config lab.toml] [--j
 | `RUTA` | Uno o más archivos `.ifc`, o carpetas (se auditan todos sus `.ifc`) |
 | `--ids` | IDS a aplicar. Por defecto, el definido en `lab.toml` |
 | `--config` | Archivo de configuración. Por defecto, `lab.toml` |
-| `--json` | Guarda además el reporte en JSON |
+| `--json` | Guarda el reporte estructurado en JSON |
+| `--html` | Genera un informe técnico HTML autocontenido listo para imprimir o guardar como PDF (A4) |
+| `--excel` | Genera un libro Excel (`.xlsx`) con hojas `Resumen`, `Observaciones`, `Detalle_Reglas` y (si aplica) `Comparacion` |
+| `--comparar` | Compara el lote actual contra un reporte `--json` previo (observaciones cerradas, persistentes y nuevas) |
+| `--titulo` | Título personalizado para la cabecera de los reportes HTML y Excel |
+| `--workers` | Procesos en paralelo para carpetas con múltiples `.ifc` (`0` automático según CPU; `1` secuencial) |
 
 **Códigos de salida**, pensados para integración continua o hooks de Git:
 
