@@ -1,0 +1,22 @@
+---
+import PmoLayout from "../../layouts/PmoLayout.astro";
+import PracticaQuiz from "../../components/PracticaQuiz.vue";
+import { PRACTICA_PMO_GOREHCO } from "../../data/practica/pmo-gorehco";
+---
+<PmoLayout
+  pestana="practica"
+  tituloPagina="Práctica"
+  descripcion="Ejercicios interactivos sobre el dataset real de 12 proyectos PMO-BIM del GORE Huánuco: falsos verdes, reglas predictivas, flujo Lean y ciclo Invierte.pe."
+  clase="DIDACTICO"
+>
+  <PracticaQuiz client:load actividadId="pmo-gorehco" ejercicios={PRACTICA_PMO_GOREHCO} />
+
+  <div class="siguiente-paso">
+    <a class="boton" href="/pmo-gorehco/teoria">← Repasar 1. Teoría</a>
+    <a class="boton primario" href="/pmo-gorehco/laboratorio">Ir a 3. Laboratorio (Tablero PMO) →</a>
+  </div>
+</PmoLayout>
+
+<style>
+  .siguiente-paso { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+</style>

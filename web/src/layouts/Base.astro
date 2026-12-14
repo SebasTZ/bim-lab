@@ -3,11 +3,13 @@ interface Props {
   titulo: string;
   descripcion?: string;
   activo?: "inicio" | "5-1" | "5-2" | "5-6" | "pmo-gorehco";
+  ancho?: "normal" | "amplio";
 }
 const {
   titulo,
   descripcion = "Laboratorio openBIM de ISO 19650-2 y Plan BIM Perú: teoría, práctica y herramientas que corren en tu navegador.",
   activo,
+  ancho = "normal",
 } = Astro.props;
 
 const nav = [
@@ -15,7 +17,7 @@ const nav = [
   { id: "5-1", texto: "5.1 PIR", href: "/actividad/5-1/teoria" },
   { id: "5-2", texto: "5.2 Compilador IDS", href: "/actividad/5-2/laboratorio" },
   { id: "5-6", texto: "5.6 Validador IFC", href: "/actividad/5-6/laboratorio" },
-  { id: "pmo-gorehco", texto: "Tablero PMO", href: "/pmo-gorehco" },
+  { id: "pmo-gorehco", texto: "PMO-BIM", href: "/pmo-gorehco/teoria" },
 ];
 ---
 <!doctype html>
@@ -43,7 +45,7 @@ const nav = [
         ))}
       </nav>
     </header>
-    <main id="contenido-principal"><slot /></main>
+    <main id="contenido-principal" class:list={[{ amplio: ancho === "amplio" }]}><slot /></main>
     <footer class="pie">
       <p>
         Contenido formativo con clasificación explícita (<strong>Normativo</strong>, <strong>Didáctico</strong> o <strong>Propuesta</strong>).
@@ -92,6 +94,14 @@ const nav = [
     background-position: -1px -1px;
   }
   main { flex: 1; width: min(1060px, 100% - 2rem); margin: 0 auto; padding: 2rem 0 4rem; }
+  main.amplio { width: min(1420px, 100% - 2rem); }
+  @media print {
+    body.pmo-printing { background: #fff !important; background-image: none !important; }
+    body.pmo-printing > header.cabecera,
+    body.pmo-printing > footer.pie,
+    body.pmo-printing > a.saltar,
+    body.pmo-printing > main { display: none !important; }
+  }
   a { color: var(--azul-2); }
   code, .mono { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
   h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; color: var(--azul); }

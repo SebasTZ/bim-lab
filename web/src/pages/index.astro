@@ -110,30 +110,48 @@ import { ACTIVIDADES, CASO_ESTUDIO, CLASE_INFO, rutaInicialActividad } from "../
     </ol>
   </section>
 
-  <section class="panel proyecto-extra" aria-labelledby="titulo-pmo">
-    <div class="caso-cab">
+  <section class="mapa-seccion" aria-labelledby="titulo-pmo">
+    <div class="mapa-cab">
       <div>
-        <p class="subetiqueta">Entregable aplicado · Gestión PMO-BIM</p>
-        <h2 id="titulo-pmo">Tablero de Control PMO-BIM · GORE Huánuco 2026</h2>
+        <h2 id="titulo-pmo">Módulo aplicado: Gobierno de Cartera PMO-BIM (Invierte.pe)</h2>
+        <p class="nota">
+          Al concluir el ciclo de un proyecto (5.1 a 5.8), aplica la metodología al gobierno de una cartera regional de 12 inversiones con el mismo esquema <strong>Teoría · Práctica · Laboratorio</strong>.
+        </p>
       </div>
-      <span class="insignia clase-propuesta">Ejercicio académico · HTML autocontenido</span>
     </div>
-    <p class="desc-extra">
-      Tablero ejecutivo de cartera Invierte.pe (12 inversiones) con monitor de valor público, 4 sub-tableros por fase,
-      alertas predictivas, mapa geo-inversión de las 11 provincias con visor 3D, matriz 5×5 + Monte Carlo + ROI,
-      despliegue institucional, flyers PNG, trazabilidad SHA-256 y reportes de Alta Dirección.
-    </p>
-    <p class="nota">
-      <strong>Elaborado por:</strong> Ing. Juan Sebastian Trujillo Zevallos · <strong>Facilitador:</strong> Ing. Lenin Marquez
-    </p>
-    <div class="acciones-extra">
-      <a class="boton primario" href="/pmo-gorehco">Abrir en bim-lab</a>
-      <a class="boton" href="/trabajos/Juan_Trujillo_PMO_GOREHCO_2026.html" target="_blank" rel="noopener noreferrer">
-        Pantalla completa ↗
-      </a>
-      <a class="boton" href="/trabajos/Juan_Trujillo_PMO_GOREHCO_2026.html" download="Juan_Trujillo_PMO_GOREHCO_2026.html">
-        Descargar HTML
-      </a>
+
+    <div class="rejilla-pmo">
+      <article class="tarjeta completa">
+        <div class="tarjeta-top">
+          <span class="codigo mono">PMO-BIM</span>
+          <span class="estado-mod activo">Disponible</span>
+        </div>
+
+        <h3>
+          <a href="/pmo-gorehco/teoria">Gobierno de Cartera Invierte.pe · GORE Huánuco 2026</a>
+        </h3>
+        <p class="mef-alias">ISO 19650 · Plan BIM Perú · EVM · Lean–Ágil (12 CUI · 6 matrices PDP)</p>
+        <p class="desc">
+          Traduce SPI(t), CPI, flujo Lean y madurez BIM en valor público, alertas predictivas, mapa de geo-inversión con visor 3D, simulación Monte Carlo, ROI, flyers verificados y reportes de Alta Dirección.
+        </p>
+
+        <dl class="ficha-min">
+          <div>
+            <dt>Actor principal</dt>
+            <dd>PMO-EGP Regional (Alta Dirección, UF, UEI, Obras, Supervisión y Logística)</dd>
+          </div>
+          <div>
+            <dt>Laboratorio</dt>
+            <dd>Tablero de Control PMO-BIM interactivo (10 vistas, 13 módulos e impresión A4 horizontal)</dd>
+          </div>
+        </dl>
+
+        <div class="enlaces-pestanas">
+          <a class="chip" href="/pmo-gorehco/teoria">Teoría</a>
+          <a class="chip" href="/pmo-gorehco/practica">Práctica</a>
+          <a class="chip" href="/pmo-gorehco/laboratorio">Laboratorio</a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -277,10 +295,7 @@ import { ACTIVIDADES, CASO_ESTUDIO, CLASE_INFO, rutaInicialActividad } from "../
   .chip:hover { background: var(--azul); color: var(--papel); }
   .chip.off { border-color: var(--linea); color: var(--tinta-2); opacity: 0.65; }
 
-  .proyecto-extra { margin-bottom: 1.5rem; border-left: 5px solid var(--ok); background: var(--papel-claro); }
-  .proyecto-extra h2 { margin: 0.15rem 0 0; font-size: 1.25rem; }
-  .desc-extra { margin: 0.45rem 0; font-size: 0.93rem; color: var(--tinta); max-width: 78ch; }
-  .acciones-extra { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+  .rejilla-pmo { display: grid; grid-template-columns: minmax(0, 640px); }
 
   .leyenda h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
   .lista-clases { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.92rem; }

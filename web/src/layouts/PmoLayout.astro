@@ -1,0 +1,148 @@
+---
+import Base from "./Base.astro";
+import { CLASE_INFO, type ClaseContenido } from "../data/actividades";
+
+interface Props {
+  pestana: "teoria" | "practica" | "laboratorio";
+  tituloPagina: string;
+  descripcion?: string;
+  clase?: ClaseContenido;
+  ancho?: "normal" | "amplio";
+}
+
+const {
+  pestana,
+  tituloPagina,
+  descripcion = "Gobierno de cartera de inversiones públicas Invierte.pe con enfoque PMO-BIM, ISO 19650 y Lean–Ágil (caso GORE Huánuco 2026).",
+  clase = "DIDACTICO",
+  ancho = "normal",
+} = Astro.props;
+
+const pestanas = [
+  { id: "teoria" as const, texto: "1. Teoría", href: "/pmo-gorehco/teoria" },
+  { id: "practica" as const, texto: "2. Práctica", href: "/pmo-gorehco/practica" },
+  { id: "laboratorio" as const, texto: "3. Laboratorio", href: "/pmo-gorehco/laboratorio" },
+];
+---
+<Base titulo={`PMO-BIM · ${tituloPagina}`} descripcion={descripcion} activo="pmo-gorehco" ancho={ancho}>
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a href="/">Mapa ISO 19650-2</a>
+    <span aria-hidden="true">/</span>
+    <span>PMO-BIM · Gobierno de Cartera Invierte.pe</span>
+  </nav>
+
+  <header class="encabezado-act">
+    <div class="meta-fila">
+      <span class="etiqueta-iso">PMO-BIM · Invierte.pe</span>
+      <span class="etiqueta-mef">ISO 19650 · Plan BIM Perú · Lean–Ágil</span>
+      <span class:list={["insignia", CLASE_INFO[clase].css]} title={CLASE_INFO[clase].descripcion}>
+        {CLASE_INFO[clase].etiqueta}
+      </span>
+    </div>
+    <h1>PMO-BIM · Gobierno de Cartera GORE Huánuco 2026</h1>
+    <p class="resumen">
+      De la gestión de información de un proyecto (actividades 5.1 a 5.8) al gobierno integral de una cartera regional
+      de 12 inversiones públicas Invierte.pe: valor público, alertas predictivas, geo-inversión 3D, simulación Monte Carlo,
+      ROI y reportes ejecutivos de Alta Dirección.
+    </p>
+    <p class="creditos-curso">
+      <strong>Elaborado por:</strong> Ing. Juan Sebastian Trujillo Zevallos · <strong>Facilitador:</strong> Ing. Lenin Marquez ·
+      <strong>Dataset base:</strong> <code>PDP-GOREHCO-CUR4-MAT-BIM-M03-M04-001.xlsx</code>
+    </p>
+  </header>
+
+  <nav class="pestanas" aria-label="Secciones del módulo PMO-BIM">
+    {pestanas.map((p) => (
+      <a
+        href={p.href}
+        class:list={["pestana", { activa: pestana === p.id }]}
+        aria-current={pestana === p.id ? "page" : undefined}
+      >
+        {p.texto}
+      </a>
+    ))}
+  </nav>
+
+  <div class="contenido-pestana">
+    <slot />
+  </div>
+
+  <nav class="pie-actividades" aria-label="Navegación relacionada">
+    <div>
+      <a href="/actividad/5-8/laboratorio">← 5.8 Cierre del proyecto</a>
+    </div>
+    <div class="der">
+      <a href="/">Volver al mapa ISO 19650-2 →</a>
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .migas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--tinta-2);
+    margin-bottom: 1rem;
+  }
+  .migas a { text-decoration: none; }
+  .migas a:hover { text-decoration: underline; }
+
+  .encabezado-act { max-width: 82ch; margin-bottom: 1.4rem; }
+  .meta-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+  .etiqueta-iso, .etiqueta-mef {
+    display: inline-block;
+    padding: 0.16rem 0.55rem;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    background: var(--papel);
+  }
+  .etiqueta-iso { border: 1px solid var(--azul-2); color: var(--azul-2); font-weight: 700; }
+  .etiqueta-mef { border: 1px solid var(--linea); color: var(--tinta-2); }
+  h1 { font-size: clamp(1.65rem, 3.6vw, 2.3rem); margin: 0 0 0.6rem; }
+  .resumen { margin: 0 0 0.5rem; color: var(--tinta-2); font-size: 1rem; }
+  .creditos-curso { margin: 0; font-size: 0.86rem; color: var(--tinta-2); }
+
+  .pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    border-bottom: 2px solid var(--linea);
+    margin-bottom: 1.75rem;
+  }
+  .pestana {
+    padding: 0.6rem 1.05rem;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--azul);
+    background: transparent;
+    margin-bottom: -2px;
+  }
+  .pestana:hover { background: var(--papel-2); }
+  .pestana.activa {
+    background: var(--papel);
+    border-color: var(--linea);
+    border-top: 3px solid var(--azul);
+    color: var(--azul);
+  }
+
+  .contenido-pestana { min-width: 0; }
+
+  .pie-actividades {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+  }
+  .pie-actividades .der { margin-left: auto; }
+</style>

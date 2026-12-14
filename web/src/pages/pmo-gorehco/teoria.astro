@@ -1,0 +1,332 @@
+---
+import PmoLayout from "../../layouts/PmoLayout.astro";
+import PerspectivaToggle from "../../components/PerspectivaToggle.vue";
+import { CLASE_INFO, type ClaseContenido } from "../../data/actividades";
+
+const perspectivaEntidad = {
+  rolIso: "Parte que designa · Oficina de Gestión de Proyectos (PMO-EGP)",
+  rolMef: "Gobierno Regional (Alta Dirección, UF, UEI, Obras, GRPPAT, OEC)",
+  objetivo:
+    "Pasar de reportes manuales retrospectivos a un centro de comando preventivo que conecte el estado técnico BIM con SIAF, INFOBRAS e Invierte.pe para desbloquear inversiones y sustentar el retorno presupuestal.",
+  acciones: [
+    "Monitorear el Valor Público (ahorro por Clash Detection, población desbloqueada y reducción de paralizaciones) desde indicadores SPI(t), CPI y madurez ISO 19650.",
+    "Atender alertas tempranas automáticas (SPI < 0,88, PPC < 75 % dos semanas, severidad ≥ 15) y auditar «Falsos Verdes» antes de que escalen a arbitrajes o paralizaciones.",
+    "Emitir Fichas Ejecutivas A4, Decision Briefs para el Gobernador/Gerente General y Actas ICE con acuerdos vinculantes verificables en el CDE.",
+    "Sustentar licencias, equipamiento y capacitación BIM ante la OPP con simulación Monte Carlo y calculadora ROI.",
+  ],
+  documentos: [
+    "Reporte Ejecutivo de Cartera y por Fase Invierte.pe (A4 horizontal).",
+    "One-Page Decision Brief para Alta Dirección (4 bloques ejecutivos).",
+    "Acta Ejecutiva ICE / Lookahead con cláusula de escalamiento automático.",
+    "Plan de Despliegue Institucional PMO-BIM y Flyers verificados (PNG).",
+  ],
+  riesgos: [
+    "Confiar en semáforos reportados manualmente sin cruzarlos con bitácoras (Falsos Verdes como CUI 2542119 y 2495003).",
+    "Mantener 73,6 % del tiempo de ciclo atrapado en colas administrativas (Contabilidad, OEC, GRPPAT) sin trazabilidad CDE/BCF.",
+  ],
+};
+
+const perspectivaProveedor = {
+  rolIso: "Parte designada principal · Consultor / Contratista / Supervisión",
+  rolMef: "Equipo técnico ejecutor y supervisión de estudios y obras",
+  objetivo:
+    "Alinear sus entregas BIM (LOD 200 a LOD 500), absolución de incidencias BCF y programación semanal Last Planner (PPC) con los criterios medibles de la PMO para evitar retrabajo, penalidades y controversias.",
+  acciones: [
+    "Entregar modelos compatibles antes de licitar (compatibilización 3D ≥ 90 % y metrados 5D ≥ 95 %) cerrando interferencias críticas vía BCF.",
+    "Mantener el PPC semanal ≥ 75 % levantando restricciones en el Lookahead de 6 semanas y vinculando el avance físico al modelo 4D.",
+    "Formalizar cualquier cambio de alcance mediante ficha de cambio en el CDE antes de modificar planos o ejecutar nodos en campo.",
+    "Cerrar la liquidación con modelo As-Built LOD 500, datos COBie/AIR y expediente digital conciliado para el Formato 09.",
+  ],
+  documentos: [
+    "Modelos federados IFC por hito (LOD 200 / 300–350 / 400 / 500).",
+    "Reportes de Clash Detection e incidencias BCF cerradas dentro del SLA (5 días).",
+    "Programación semanal Last Planner (PPC) y análisis de restricciones.",
+    "Paquete As-Built + COBie/AIR y aportes a Fichas de Buena Práctica.",
+  ],
+  riesgos: [
+    "Entregar estudios o expedientes incompletos que elevan el retrabajo técnico (29,3 % promedio de la cartera) y derivan en resolución contractual.",
+    "Aceptar cambios verbales de alcance en obra sin sustento presupuestal ni ficha de cambio en el CDE.",
+  ],
+};
+
+const matrices: Array<{ cod: string; hoja: string; proposito: string; clase: ClaseContenido }> = [
+  {
+    cod: "M1",
+    hoja: "1_Matriz_Maestra",
+    proposito: "Cartera base de 12 CUI Invierte.pe: etapa, semáforo reportado, plazos plan/real, desviación y avance físico-financiero.",
+    clase: "DIDACTICO",
+  },
+  {
+    cod: "M2",
+    hoja: "2_Retrasos_Recurrentes",
+    proposito: "Hitos atrasados, días de retraso y texto crudo de justificaciones para diagnóstico de causas raíz internas y externas.",
+    clase: "DIDACTICO",
+  },
+  {
+    cod: "M3",
+    hoja: "3_Cuellos_Botella",
+    proposito: "Desglose de tiempo activo (193 d) vs. tiempo en cola (568 d) por subproceso crítico y área que retiene el expediente.",
+    clase: "DIDACTICO",
+  },
+  {
+    cod: "M4",
+    hoja: "4_Riesgos_Emergentes",
+    proposito: "Bitácora narrativa de las últimas 3 semanas para detectar señales débiles, cambios de alcance ocultos y «Falsos Verdes».",
+    clase: "DIDACTICO",
+  },
+  {
+    cod: "M5",
+    hoja: "5_Lean_Agil_Proyectos",
+    proposito: "Métricas Lean–Ágil por CUI: saturación WIP, Lead Time vs. Cycle Time, iteraciones, retrabajo (Muda), bloqueo y cadencia.",
+    clase: "DIDACTICO",
+  },
+  {
+    cod: "M6",
+    hoja: "6_KPI_Institucionales",
+    proposito: "Tablero consolidado de 5 KPIs PMO frente a metas institucionales (Eficiencia 25,4 %, WIP 8,6, Retrabajo 29,3 %, Bloqueo 73,6 %, Cadencia 1,12).",
+    clase: "DIDACTICO",
+  },
+  {
+    cod: "SUP",
+    hoja: "Parámetros BIM y económicos",
+    proposito: "Montos, población, madurez ISO 19650, EIR, Clash Detection, PPC semanal, Monte Carlo y ROI (etiquetados como SUPUESTO y editables en vivo).",
+    clase: "PROPUESTA",
+  },
+];
+
+const fuentes = [
+  {
+    titulo: "Resolución Directoral N.° 0003-2023-EF/63.01 — Guía Nacional BIM",
+    emisor: "MEF · Plan BIM Perú (DGPMI)",
+    url: "https://www.gob.pe/institucion/mef/normas-legales/4035069-0003-2023-ef-63-01",
+    nota: "Marco de adopción BIM a lo largo del Ciclo de Inversión (Formulación, Ejecución y Funcionamiento) y gestión del EDC.",
+    fecha: "2026-12-14",
+  },
+  {
+    titulo: "Directiva General del Sistema Nacional de Programación Multianual y Gestión de Inversiones (Invierte.pe)",
+    emisor: "MEF · DGPMI",
+    url: "https://www.mef.gob.pe/es/?option=com_content&language=es-ES&Itemid=100272&view=article&catid=211&id=5486&lang=es-ES",
+    nota: "Define las 4 fases de inversión y los formatos 07-A, 08-A, 12-B y 09 trazados en el tablero.",
+    fecha: "2026-12-14",
+  },
+  {
+    titulo: "ISO 19650-1 y 19650-2:2018 — Organización y digitalización de la información sobre edificios y obras de ingeniería civil",
+    emisor: "ISO (norma de pago · citada sin reproducir su texto)",
+    url: "https://www.iso.org/standard/68080.html",
+    nota: "Sustenta el flujo de contenedores del CDE (WIP, Compartido, Publicado, Archivado) y los requisitos EIR/BEP/AIR.",
+    fecha: "2026-12-14",
+  },
+  {
+    titulo: "Portal INFOBRAS — Sistema de Información de Obras Públicas",
+    emisor: "Contraloría General de la República del Perú",
+    url: "https://apps.contraloria.gob.pe/ciudadano/",
+    nota: "Referencia institucional de seguimiento físico-situacional de obras públicas enlazada en la matriz de trazabilidad.",
+    fecha: "2026-12-14",
+  },
+];
+---
+<PmoLayout
+  pestana="teoria"
+  tituloPagina="Teoría"
+  descripcion="Marco conceptual y metodología del Tablero de Control PMO-BIM para la cartera Invierte.pe del GORE Huánuco."
+  clase="DIDACTICO"
+>
+  <section class="ficha-grid" aria-label="Resumen operativo del módulo PMO-BIM">
+    <div class="panel">
+      <p class="sub">Enfoque de gobierno</p>
+      <p class="valor">PMO-EGP Regional · Cartera de 12 inversiones</p>
+      <p class="nota">
+        <strong>Cobertura:</strong> 4 fases Invierte.pe (Estudios, Expedientes, Ejecución y Liquidación) en las 11 provincias de Huánuco.
+      </p>
+    </div>
+    <div class="panel">
+      <p class="sub">Trazabilidad y fuente única de verdad</p>
+      <p class="valor">SIAF · INFOBRAS · Invierte.pe/SSI · CDE ISO 19650</p>
+      <p class="nota">
+        Un único registro por CUI con sello SHA-256 en el navegador y separación explícita entre datos del Excel (<code>PDP</code>) y parámetros editables (<code>SUPUESTO</code>).
+      </p>
+    </div>
+  </section>
+
+  <PerspectivaToggle
+    client:load
+    actividadId="pmo-gorehco"
+    entidad={perspectivaEntidad}
+    proveedor={perspectivaProveedor}
+  />
+
+  <section class="panel bloque-docs" aria-labelledby="titulo-matrices">
+    <h2 id="titulo-matrices">Arquitectura de datos: las 6 matrices base y los supuestos BIM</h2>
+    <p class="nota">
+      El tablero separa rigurosamente los hechos tomados del libro <code>PDP-GOREHCO-CUR4-MAT-BIM-M03-M04-001.xlsx</code> de los supuestos referenciales que completan el análisis financiero y BIM.
+    </p>
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Hoja / Fuente</th>
+            <th>Qué aporta al tablero PMO-BIM</th>
+            <th>Clase</th>
+          </tr>
+        </thead>
+        <tbody>
+          {matrices.map((m) => (
+            <tr>
+              <td class="mono cod-col">{m.cod}</td>
+              <td><strong class="mono">{m.hoja}</strong></td>
+              <td>{m.proposito}</td>
+              <td>
+                <span class:list={["insignia", CLASE_INFO[m.clase].css]}>
+                  {CLASE_INFO[m.clase].etiqueta}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <article class="panel prosa">
+    <h2>1. Del proyecto aislado (5.1–5.8) al gobierno de cartera Invierte.pe</h2>
+    <p>
+      En las actividades <strong>5.1 a 5.8</strong> aprendiste a gobernar la información de un solo proyecto desde el PIR hasta el archivo del PIM.
+      Una <strong>PMO-BIM regional</strong> escala ese control a toda la cartera de inversiones públicas, traduciendo indicadores técnicos
+      (<code>SPI(t)</code>, <code>CPI</code>, madurez ISO 19650 y flujo Lean) en <strong>valor público verificable</strong>: soles ahorrados en
+      adicionales por <em>Clash Detection</em>, población beneficiada por proyectos desbloqueados y días de paralización evitables.
+    </p>
+
+    <pre><code>  Estudios (LOD 200)  ──▶  Expedientes (3D / 5D)  ──▶  Ejecución (4D / EVM / PPC)  ──▶  Liquidación (LOD 500 / COBie)
+  Saneamiento GIS-BIM      Clash antes de licitar      Curva S + Last Planner           As-Built + Formato 09 Invierte.pe</code></pre>
+
+    <hr />
+
+    <h2>2. Lectura crítica de indicadores: SPI(t), CPI y detección de «Falsos Verdes»</h2>
+    <p>
+      El tablero contrasta el <strong>semáforo reportado</strong> en la Matriz 1 con un <strong>semáforo calculado</strong> mediante reglas objetivas:
+    </p>
+    <ul>
+      <li>
+        <strong><code>SPI(t) = Plazo planificado / Plazo real</code>:</strong> mide eficiencia de plazo. Un valor por debajo de <code>0,88</code> dispara alerta temprana roja y por debajo de <code>0,75</code> coloca el proyecto en estado crítico.
+      </li>
+      <li>
+        <strong><code>CPI ≈ Avance físico / Avance financiero</code>:</strong> en obra refleja cuánto avance físico se obtiene por cada sol devengado; pero en estudios o transición (como <code>CUI 2538902</code>: 100 % físico vs. 15 % financiero, CPI = 6,67) advierte <strong>subejecución financiera por retención administrativa</strong>, no eficiencia de gasto.
+      </li>
+      <li>
+        <strong>Falsos Verdes (Matriz 4):</strong> un proyecto puede reportar «Verde» en plazo y avance mientras su bitácora revela cambios de alcance sin sustento presupuestal (<code>CUI 2542119</code> y <code>CUI 2495003</code>). El centro de alertas los detecta automáticamente.
+      </li>
+    </ul>
+
+    <hr />
+
+    <h2>3. Reglas predictivas, simulación económica (Monte Carlo) y ROI</h2>
+    <p>
+      Para justificar la sostenibilidad de la PMO ante la Oficina de Planeamiento y Presupuesto (OPP), el laboratorio incorpora dos capas analíticas editables:
+    </p>
+    <ol>
+      <li>
+        <strong>Centro de Alertas Tempranas:</strong> activa intervención obligatoria (con plazo máximo en días hábiles y responsable) si <code>SPI(t) &lt; 0,88</code>, si el <code>PPC</code> semanal cae bajo <code>75 %</code> dos semanas consecutivas, o si la severidad de riesgo BIM (<code>P × I</code>) es <code>≥ 15</code>.
+      </li>
+      <li>
+        <strong>Matriz de calor 5×5 + Monte Carlo (10 000 iteraciones) + Calculadora ROI:</strong> compara la distribución probabilística del <em>costo de no usar BIM</em> (adicionales históricos) frente al ahorro con prevención BIM-PMO y los días ganados en absolución de consultas BCF/CDE contra el presupuesto operativo anual del equipo PMO.
+      </li>
+    </ol>
+
+    <hr />
+
+    <h2>4. Reportes ejecutivos y difusión institucional (Instrucciones 9 a 13)</h2>
+    <p>
+      La gestión de cartera no termina en gráficos: el laboratorio convierte los datos vivos del tablero en entregables listos para directorio,
+      comités y difusión ciudadana:
+    </p>
+    <ul>
+      <li><strong>Ficha Ejecutiva Imprimible (1-Click Print, A4 horizontal):</strong> por cartera, por cada una de las 4 fases Invierte.pe y por proyecto (con captura del modelo 3D, semáforos críticos y firma digitalizada).</li>
+      <li><strong>Reportes de Alta Dirección:</strong> <em>One-Page Decision Brief</em> (4 bloques), <em>Acta Ejecutiva ICE / Lookahead</em> con tabla de acuerdos vinculantes y cláusula de escalamiento automático, y <em>Ficha de Buena Práctica</em> (Problema – Intervención – Impacto – Replicabilidad).</li>
+      <li><strong>Difusión y Gestión del Cambio:</strong> plan de talleres por gerencia y adopción por unidad orgánica (UF, UEI, Obras, Supervisión, Logística) más generador dinámico de flyers <code>1:1</code> y <code>9:16</code> descargables en PNG.</li>
+    </ul>
+  </article>
+
+  <section class="panel fuentes" aria-labelledby="titulo-fuentes">
+    <h2 id="titulo-fuentes">Fuentes oficiales y base normativa</h2>
+    <ul>
+      {fuentes.map((f) => (
+        <li>
+          <a href={f.url} target="_blank" rel="noopener noreferrer">{f.titulo}</a>
+          <span class="emisor"> — {f.emisor}</span>
+          <span class="fecha mono"> (consultado: {f.fecha})</span>
+          <p class="nota-fuente">{f.nota}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="siguiente-paso">
+    <a class="boton primario" href="/pmo-gorehco/practica">Continuar a 2. Práctica →</a>
+    <a class="boton" href="/pmo-gorehco/laboratorio">Ir directo a 3. Laboratorio (Tablero PMO) →</a>
+  </div>
+</PmoLayout>
+
+<style>
+  .ficha-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .sub {
+    margin: 0 0 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tinta-2);
+  }
+  .valor { margin: 0 0 0.35rem; font-weight: 700; font-size: 1.05rem; color: var(--azul); }
+  .nota { margin: 0; font-size: 0.88rem; color: var(--tinta-2); }
+
+  .bloque-docs { margin-bottom: 1.5rem; }
+  .bloque-docs h2, .fuentes h2 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+  .tabla-wrap { overflow-x: auto; margin-top: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.65rem 0.7rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th {
+    background: var(--papel-2);
+    color: var(--azul);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .cod-col { font-weight: 700; color: var(--azul); white-space: nowrap; }
+
+  .prosa { margin-bottom: 1.5rem; }
+  .prosa h2 { font-size: 1.25rem; margin: 1.4rem 0 0.55rem; }
+  .prosa h2:first-child { margin-top: 0; }
+  .prosa p { max-width: 76ch; margin: 0.65rem 0; }
+  .prosa ol, .prosa ul { max-width: 76ch; padding-left: 1.3rem; }
+  .prosa li { margin: 0.35rem 0; }
+  .prosa pre {
+    background: var(--papel-2);
+    color: var(--tinta);
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .prosa hr { border: 0; border-top: 1px solid var(--linea); margin: 1.5rem 0; }
+
+  .fuentes ul { margin: 0.9rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.7rem; }
+  .fuentes li { font-size: 0.92rem; }
+  .emisor { color: var(--tinta-2); font-weight: 600; }
+  .fecha { color: var(--tinta-2); font-size: 0.78rem; }
+  .nota-fuente { margin: 0.2rem 0 0; color: var(--tinta-2); font-size: 0.86rem; }
+
+  .siguiente-paso { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+  @media (max-width: 720px) {
+    .ficha-grid { grid-template-columns: 1fr; }
+  }
+</style>
