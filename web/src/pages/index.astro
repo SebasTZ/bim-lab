@@ -110,6 +110,33 @@ import { ACTIVIDADES, CASO_ESTUDIO, CLASE_INFO, rutaInicialActividad } from "../
     </ol>
   </section>
 
+  <section class="panel proyecto-extra" aria-labelledby="titulo-pmo">
+    <div class="caso-cab">
+      <div>
+        <p class="subetiqueta">Entregable aplicado · Gestión PMO-BIM</p>
+        <h2 id="titulo-pmo">Tablero de Control PMO-BIM · GORE Huánuco 2026</h2>
+      </div>
+      <span class="insignia clase-propuesta">Ejercicio académico · HTML autocontenido</span>
+    </div>
+    <p class="desc-extra">
+      Tablero ejecutivo de cartera Invierte.pe (12 inversiones) con monitor de valor público, 4 sub-tableros por fase,
+      alertas predictivas, mapa geo-inversión de las 11 provincias con visor 3D, matriz 5×5 + Monte Carlo + ROI,
+      despliegue institucional, flyers PNG, trazabilidad SHA-256 y reportes de Alta Dirección.
+    </p>
+    <p class="nota">
+      <strong>Elaborado por:</strong> Ing. Juan Sebastian Trujillo Zevallos · <strong>Facilitador:</strong> Ing. Lenin Marquez
+    </p>
+    <div class="acciones-extra">
+      <a class="boton primario" href="/pmo-gorehco">Abrir en bim-lab</a>
+      <a class="boton" href="/trabajos/Juan_Trujillo_PMO_GOREHCO_2026.html" target="_blank" rel="noopener noreferrer">
+        Pantalla completa ↗
+      </a>
+      <a class="boton" href="/trabajos/Juan_Trujillo_PMO_GOREHCO_2026.html" download="Juan_Trujillo_PMO_GOREHCO_2026.html">
+        Descargar HTML
+      </a>
+    </div>
+  </section>
+
   <section class="panel leyenda" aria-labelledby="titulo-leyenda">
     <h2 id="titulo-leyenda">Cómo leer las etiquetas de rigor</h2>
     <p class="nota">
@@ -249,6 +276,11 @@ import { ACTIVIDADES, CASO_ESTUDIO, CLASE_INFO, rutaInicialActividad } from "../
   }
   .chip:hover { background: var(--azul); color: var(--papel); }
   .chip.off { border-color: var(--linea); color: var(--tinta-2); opacity: 0.65; }
+
+  .proyecto-extra { margin-bottom: 1.5rem; border-left: 5px solid var(--ok); background: var(--papel-claro); }
+  .proyecto-extra h2 { margin: 0.15rem 0 0; font-size: 1.25rem; }
+  .desc-extra { margin: 0.45rem 0; font-size: 0.93rem; color: var(--tinta); max-width: 78ch; }
+  .acciones-extra { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
 
   .leyenda h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
   .lista-clases { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.92rem; }

@@ -78,7 +78,8 @@ La carpeta `web/` publica **bim-lab** como un sitio estático (Astro + Vue + MDX
 
 ### Módulos disponibles en la web (flujo completo 5.1 a 5.8)
 
-- **Portada (`/`):** mapa de las 8 actividades de ISO 19650-2 (con equivalencias de la Guía Nacional BIM del MEF), ficha del caso de estudio transversal (*Centro de Salud nivel I-4, Tingo María · CUI ficticio 2550234*), etiquetas de rigor (`Normativo` / `Didáctico` / `Propuesta`) y progreso guardado en `localStorage`.
+- **Portada (`/`):** mapa de las 8 actividades de ISO 19650-2 (con equivalencias de la Guía Nacional BIM del MEF), ficha del caso de estudio transversal (*Centro de Salud nivel I-4, Tingo María · CUI ficticio 2550234*), acceso al **Tablero de Control PMO-BIM GORE Huánuco 2026** (`/pmo-gorehco`), etiquetas de rigor (`Normativo` / `Didáctico` / `Propuesta`) y progreso guardado en `localStorage`.
+- **Tablero PMO-BIM (`/pmo-gorehco`):** integra el entregable autocontenido [`web/public/trabajos/Juan_Trujillo_PMO_GOREHCO_2026.html`](web/public/trabajos/Juan_Trujillo_PMO_GOREHCO_2026.html) (cartera Invierte.pe de 12 inversiones, monitor de valor público, 4 sub-tableros por fase, impresión A4 horizontal, centro de alertas tempranas, mapa de las 11 provincias con visor 3D, matriz 5×5 + Monte Carlo + ROI, despliegue PMO-BIM, generador de flyers PNG, trazabilidad SHA-256 y reportes ejecutivos de Alta Dirección).
 - Cada actividad (`/actividad/5-1` a `/actividad/5-8`) incluye **Teoría** (MDX con interruptor **Entidad / Proveedor** y fuentes oficiales), **Práctica** (ejercicios interactivos con corrección inmediata) y **Laboratorio**:
 
 | Actividad ISO 19650-2 | Laboratorio en el navegador |
