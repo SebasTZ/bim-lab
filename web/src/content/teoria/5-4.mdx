@@ -116,8 +116,19 @@ En un expediente técnico bien gestionado, la **Estructura de Desglose del Traba
 
 ---
 
+## El MIDP también se verifica
+
+<span class="insignia clase-didactico">Didáctico · Arquitectura bim-lab</span>
+
+Un MIDP en datos deja de ser un anexo: el validador lo lee y responde dos preguntas que ni el nombre ni el contenido del modelo contestan.
+
+- **¿Este archivo estaba previsto, y en el formato acordado?** La regla `N02` lo compara con el MIDP. Un IFC2X3 se observa si el MIDP pide IFC 4.
+- **¿Llegó todo lo del hito?** Con `--hito H-04` se listan los modelos recibidos, los que faltan y los que nadie pidió.
+
+---
+
 ## Caso de estudio: EDT de 29 paquetes del CS I-4 Tingo María (`CSTM`)
 
 <span class="insignia clase-propuesta">Propuesta · Caso ficticio (CUI 2550234)</span>
 
-En **3. Laboratorio** trabajarás directamente sobre los **29 paquetes de trabajo de la EDT** (11 componentes, de `1.1.1` a `1.11.3`) del expediente técnico ficticio `CSTM`: confirmarás el BEP a partir de tu Pre-BEP de 5.3, filtrarás los **TIDP por especialidad**, ajustarás hitos y contenedores en el **MIDP consolidado**, detectarás inconsistencias y exportarás el MIDP en CSV/JSON.
+En **3. Laboratorio** trabajarás directamente sobre los **29 paquetes de trabajo de la EDT** (11 componentes, de `1.1.1` a `1.11.3`) del expediente técnico ficticio `CSTM`: confirmarás el BEP a partir de tu Pre-BEP de 5.3, filtrarás los **TIDP por especialidad**, ajustarás hitos y contenedores en el **MIDP consolidado**, detectarás inconsistencias y exportarás el MIDP en CSV o en el TOML que lee el validador. También puedes importar tu propio MIDP o TIDP desde los formatos oficiales N° 08 y N° 09 en Excel.

@@ -23,16 +23,16 @@ export const PRACTICA_5_6: Ejercicio[] = [
     tipo: "detectar",
     titulo: "Detectar el incumplimiento en un reporte de auditoría",
     enunciado:
-      "El validador emitió este resumen para `modelo_final_v2.ifc`. Identifica por qué la capa 2 (IDS) marcó FAIL en la regla R04.",
+      "El validador emitió este resumen para `modelo_final_v2.ifc`. Identifica por qué falla la regla R04, de la capa 2 (IDS).",
     clase: "DIDACTICO",
-    contexto: "Salida real de bim-lab (samples/modelo_final_v2.ifc): [FAIL] N01 · [PASS] E01, R01–R03, R05 · [FAIL] R04 (0/1)",
+    contexto: "Salida real de bim-lab (samples/modelo_final_v2.ifc): pasan E01, E02, R02 y R05 · fallan N01, R01, R03 (3/4), R04 (3/4), R06 (6/7) y R07 (2/4)",
     fragmentos: [
       { id: "f1", etiqueta: "Diagnóstico A", texto: "El archivo está corrupto y no se pudo abrir con IfcOpenShell.", esError: false },
-      { id: "f2", etiqueta: "Diagnóstico B", texto: "El muro IfcWall 'MUR-001' no incluye el conjunto Pset_WallCommon con las propiedades booleanas IsExternal y LoadBearing.", esError: true },
+      { id: "f2", etiqueta: "Diagnóstico B", texto: "El muro 'Muro básico:20 cm' no incluye el conjunto Pset_WallCommon con las propiedades booleanas IsExternal y LoadBearing.", esError: true },
       { id: "f3", etiqueta: "Diagnóstico C", texto: "El archivo no tiene ningún nivel IfcBuildingStorey definido.", esError: false },
     ],
     explicacion:
-      "En `modelo_final_v2.ifc`, E01 y R02 pasan correctamente; R04 falla porque al muro `MUR-001` le falta `Pset_WallCommon` (`IsExternal` y `LoadBearing`), impidiendo responder a la PIR-04.",
+      "E01 y R02 pasan, así que el archivo abre y tiene niveles. R04 falla en uno de los cuatro muros: a `Muro básico:20 cm` le falta `Pset_WallCommon` (`IsExternal` y `LoadBearing`), y así no se puede responder a la PIR-04.",
     fuente: "samples/modelo_final_v2.ifc · requisitos/LAB01-requisitos.toml",
   },
   {
@@ -71,7 +71,7 @@ export const PRACTICA_5_6: Ejercicio[] = [
     itemsIniciales: [
       { id: "coord", texto: "Revisar el modelo federado y resolver interferencias (5.6.5)" },
       { id: "insumos", texto: "Comprobar disponibilidad de información de referencia en Compartido (5.6.1)" },
-      { id: "qa", texto: "Ejecutar aseguramiento de calidad: nomenclatura + IDS (5.6.3)" },
+      { id: "qa", texto: "Ejecutar aseguramiento de calidad: nombre, contenido y coherencia del modelo (5.6.3)" },
       { id: "generar", texto: "Generar el contenedor en Trabajo en progreso según TIDP y LOIN (5.6.2)" },
       { id: "compartir", texto: "Aprobar y promover el contenedor a Compartido en el EDC (5.6.4)" },
     ],
@@ -79,5 +79,22 @@ export const PRACTICA_5_6: Ejercicio[] = [
     explicacion:
       "La secuencia normativa de 5.6 es: 5.6.1 verificar insumos, 5.6.2 generar en WIP, 5.6.3 QA, 5.6.4 aprobar para Compartido y 5.6.5 revisión federada.",
     fuente: "ISO 19650-2 (5.6.1–5.6.5)",
+  },
+  {
+    id: "p56-e5",
+    tipo: "elegir",
+    titulo: "Lo que un IDS no puede ver",
+    enunciado:
+      "Un modelo trae 57 muros y todos se llaman `MUR-001`. La regla R03 exige el patrón `MUR-###` y pasa en los 57. ¿Qué concluyes?",
+    clase: "DIDACTICO",
+    opciones: [
+      { id: "a", texto: "El modelo está bien: si el IDS aprueba, no hay nada más que revisar." },
+      { id: "b", texto: "El IDS evalúa cada elemento por separado. La repetición se detecta con una regla que mira el modelo completo." },
+      { id: "c", texto: "El patrón está mal escrito: con otra expresión regular, el IDS detectaría los repetidos." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Cada muro cumple el patrón, así que ninguna expresión regular lo resuelve. Comparar unos elementos con otros es trabajo de la capa 3: en bim-lab lo hace R07 (`valor_unico`). Pruébalo en el caso guiado del laboratorio con «El atajo».",
+    fuente: "requisitos/LAB01-requisitos.toml (R03 y R07) · validator/coherencia.py",
   },
 ];

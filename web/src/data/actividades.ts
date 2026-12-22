@@ -23,7 +23,7 @@ export const CLASE_INFO: Record<
 > = {
   NORMATIVO: {
     etiqueta: "Normativo",
-    descripcion: "Respaldado directamente por una fuente oficial (ISO 19650, Plan BIM Perú / MEF, buildingSMART o norma técnica del MINSA).",
+    descripcion: "Respaldado directamente por una fuente oficial (ISO 19650, Plan BIM Perú / MEF, buildingSMART, RNE o norma técnica del MINSA).",
     css: "clase-normativo",
   },
   DIDACTICO: {
@@ -81,7 +81,7 @@ export const ACTIVIDADES: Actividad[] = [
     actorPrincipal: "Parte que designa (Entidad pública)",
     documentosClave: ["EIR", "Información de referencia", "Criterios de evaluación"],
     estadoCde: "Información de referencia compartida para postores",
-    laboratorioObjetivo: "De PIR a EIR: compilar el archivo .ids en vivo en el navegador reutilizando generar_ids.py en Pyodide.",
+    laboratorioObjetivo: "De PIR a EIR: decidir quién verifica cada requisito y generar un .ids válido en el navegador, desde cero o desde los formatos del MEF.",
     disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
@@ -105,7 +105,7 @@ export const ACTIVIDADES: Actividad[] = [
     actorPrincipal: "Entidad y Parte designada principal",
     documentosClave: ["BEP contractual", "Matriz de responsabilidades", "TIDP", "MIDP"],
     estadoCde: "Línea base documental aprobada antes de producir modelos",
-    laboratorioObjetivo: "BEP confirmado + programación MIDP/TIDP armada desde la estructura de desglose del trabajo (EDT).",
+    laboratorioObjetivo: "BEP confirmado y programación MIDP/TIDP desde la EDT o importada de los formatos oficiales del MEF.",
     disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
@@ -129,7 +129,7 @@ export const ACTIVIDADES: Actividad[] = [
     actorPrincipal: "Equipos de tarea y Coordinador / Gestor BIM",
     documentosClave: ["Modelos IFC", "Reportes QA / IDS", "Incidencias BCF"],
     estadoCde: "Trabajo en progreso (WIP) → Compartido",
-    laboratorioObjetivo: "Validador automático de entregables (nomenclatura + IDS en Pyodide) + simulador de estados del CDE.",
+    laboratorioObjetivo: "Validador de entregables en tres capas, con visor 3D, BCF y un caso guiado con un modelo de Revit, más un simulador de estados del CDE.",
     disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {
@@ -141,7 +141,7 @@ export const ACTIVIDADES: Actividad[] = [
     actorPrincipal: "Parte que designa (Entidad / Supervisor)",
     documentosClave: ["Acta de revisión / conformidad", "Modelo autorizado"],
     estadoCde: "Compartido → Publicado (o devuelto con observaciones)",
-    laboratorioObjetivo: "Compuerta de aceptación de la entidad: el contenedor pasa a Publicado únicamente si aprueba el IDS.",
+    laboratorioObjetivo: "Compuerta de la entidad: comprobar que llegó todo lo del hito, aceptar solo lo conforme y emitir el acta para firmar.",
     disponible: { teoria: true, practica: true, laboratorio: true },
   },
   {

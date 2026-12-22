@@ -87,4 +87,38 @@ export const PRACTICA_5_2: Ejercicio[] = [
       "ISO 19650-2 ordena 5.2 en: 5.2.1 establecer EIR, 5.2.2 reunir información de referencia, 5.2.3 fijar requisitos y criterios de respuesta a licitación, y 5.2.4 compilar la invitación a licitar.",
     fuente: "ISO 19650-2 (cláusula 5.2)",
   },
+  {
+    id: "p52-e5",
+    tipo: "completar",
+    titulo: "Quién verifica cada requisito",
+    enunciado: "Asigna cada requisito del Centro de Salud a quien lo puede verificar.",
+    clase: "DIDACTICO",
+    partes: [
+      { texto: "«Todo ambiente lleva código, nombre y UPSS» lo verifica " },
+      {
+        hueco: "ids",
+        etiqueta: "Ambientes identificados",
+        opciones: ["una regla del .ids", "una regla que mira el modelo completo", "una persona"],
+        correcta: "una regla del .ids",
+      },
+      { texto: ". «Dos ambientes no pueden llevar el mismo código» lo verifica " },
+      {
+        hueco: "coherencia",
+        etiqueta: "Códigos sin repetir",
+        opciones: ["una regla del .ids", "una regla que mira el modelo completo", "una persona"],
+        correcta: "una regla que mira el modelo completo",
+      },
+      { texto: ". «El área usuaria validó la distribución» lo verifica " },
+      {
+        hueco: "manual",
+        etiqueta: "Validación del área usuaria",
+        opciones: ["una regla del .ids", "una regla que mira el modelo completo", "una persona"],
+        correcta: "una persona",
+      },
+      { texto: "." },
+    ],
+    explicacion:
+      "Un IDS pregunta algo a cada elemento por separado. Comparar elementos entre sí exige recorrer el modelo completo, y una decisión del área usuaria no está en el IFC. Lo importante es que los tres queden escritos en la misma matriz: así nadie da por revisado lo que ninguna regla cubre.",
+    fuente: "requisitos/CSTM-requisitos.toml (R02, R04 y R13)",
+  },
 ];

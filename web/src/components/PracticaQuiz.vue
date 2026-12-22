@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, reactive } from "vue";
+import { computed, h, onMounted, reactive } from "vue";
 
 const props = defineProps({
   actividadId: { type: String, required: true },
@@ -7,6 +7,10 @@ const props = defineProps({
 });
 
 const CLAVE_LS = "bim-lab:progreso:v1";
+
+/** Texto de un ejercicio: lo que viene entre `comillas invertidas` se muestra como código. */
+const Texto = ({ t }) => t.split("`").map((parte, i) => (i % 2 ? h("code", parte) : parte));
+Texto.props = ["t"];
 
 const CLASE_META = {
   NORMATIVO: { texto: "Normativo", css: "clase-normativo" },
@@ -182,7 +186,7 @@ const totalCorrectas = computed(() => props.ejercicios.filter((e) => verificados
           <span class="insignia" :class="CLASE_META[ej.clase].css">{{ CLASE_META[ej.clase].texto }}</span>
         </div>
         <h3>{{ ej.titulo }}</h3>
-        <p class="enunciado">{{ ej.enunciado }}</p>
+        <p class="enunciado"><Texto :t="ej.enunciado" /></p>
 
         <!-- TIPO: ELEGIR -->
         <fieldset v-if="ej.tipo === 'elegir'" class="opciones">
@@ -200,7 +204,7 @@ const totalCorrectas = computed(() => props.ejercicios.filter((e) => verificados
               v-model="respuestas[ej.id]"
               @change="verificados[ej.id] = false"
             />
-            <span><strong class="mono">{{ op.id.toUpperCase() }}.</strong> {{ op.texto }}</span>
+            <span><strong class="mono">{{ op.id.toUpperCase() }}.</strong> <Texto :t="op.texto" /></span>
           </label>
         </fieldset>
 
@@ -253,7 +257,7 @@ const totalCorrectas = computed(() => props.ejercicios.filter((e) => verificados
               />
               <div>
                 <span class="mono frag-etq">{{ f.etiqueta }}</span>
-                <p>{{ f.texto }}</p>
+                <p><Texto :t="f.texto" /></p>
               </div>
             </label>
           </div>
@@ -299,7 +303,7 @@ const totalCorrectas = computed(() => props.ejercicios.filter((e) => verificados
           <p class="fb-estado">
             <strong>{{ esCorrecto(ej) ? "[CORRECTO] Respuesta acertada" : "[REVISAR] Aún no coincide" }}</strong>
           </p>
-          <p class="fb-texto">{{ ej.explicacion }}</p>
+          <p class="fb-texto"><Texto :t="ej.explicacion" /></p>
           <p v-if="ej.fuente" class="fb-fuente"><strong>Referencia:</strong> {{ ej.fuente }}</p>
         </div>
       </li>

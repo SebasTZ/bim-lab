@@ -6,12 +6,12 @@ export const PRACTICA_5_7: Ejercicio[] = [
     tipo: "elegir",
     titulo: "Cuándo pasa un contenedor al estado Publicado",
     enunciado:
-      "El consultor entrega el modelo de arquitectura del Hito H-03. En el validador automático cumple 6 de 7 reglas (falla R04 en 2 muros). ¿Qué debe hacer la entidad en 5.7?",
+      "El consultor entrega el modelo de arquitectura del hito H-03. Cumple 15 de las 16 reglas del caso: falla R12, porque 2 muros no dicen si son portantes. ¿Qué debe hacer la entidad en 5.7?",
     clase: "NORMATIVO",
     opciones: [
       { id: "a", texto: "Pasarlo a Publicado de todas formas y pedirle por correo que lo corrija después." },
       { id: "b", texto: "Rechazar/observar la entrega con el reporte trazado a la PIR y devolver el contenedor a Trabajo en progreso hasta que cumpla el 100 % del EIR/IDS." },
-      { id: "c", texto: "Editar el archivo .ids para borrar la regla R04 y forzar el aprobado." },
+      { id: "c", texto: "Editar el archivo .ids para borrar la regla R12 y forzar el aprobado." },
     ],
     correcta: "b",
     explicacion:
@@ -84,5 +84,22 @@ export const PRACTICA_5_7: Ejercicio[] = [
     explicacion:
       "5.7 sigue tres escalones: 5.7.1 envío interno para autorización, 5.7.2 revisión/autorización de la Parte designada principal, y 5.7.3–5.7.4 revisión y aceptación formal de la Parte que designa.",
     fuente: "ISO 19650-2 (5.7.1–5.7.4)",
+  },
+  {
+    id: "p57-e5",
+    tipo: "elegir",
+    titulo: "Un modelo aprobado no siempre cierra el hito",
+    enunciado:
+      "Para el hito H-04, el MIDP programa varios modelos IFC. Solo llegó el de arquitectura, que cumple 16 de 16 reglas. Además, nadie verificó todavía el acta de validación del área usuaria (R13, revisión manual). ¿Qué puede hacer la entidad?",
+    clase: "DIDACTICO",
+    opciones: [
+      { id: "a", texto: "Cerrar el hito: el modelo recibido cumple todas las reglas." },
+      { id: "b", texto: "Verificar R13, publicar el modelo de arquitectura si corresponde y mantener abierto el hito hasta que lleguen los demás." },
+      { id: "c", texto: "Rechazar el modelo de arquitectura, porque faltan los de las otras especialidades." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Son tres preguntas distintas: si el contenedor cumple (las reglas), si alguien revisó lo que ninguna regla puede ver (R13) y si llegó todo lo programado (el MIDP). Cada contenedor se acepta por separado, pero el hito se cierra completo.",
+    fuente: "ISO 19650-2 (5.7.3–5.7.4) · requisitos/CSTM-midp.toml",
   },
 ];

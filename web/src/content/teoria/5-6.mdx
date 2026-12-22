@@ -1,7 +1,7 @@
 ---
 actividad: "5-6"
 titulo: "Producción colaborativa de información"
-resumen: "Cada equipo de tarea produce sus contenedores en Trabajo en progreso (WIP), ejecuta su control de calidad interno (nomenclatura + IDS) y promueve únicamente la información verificada al estado Compartido para coordinación."
+resumen: "Cada equipo de tarea produce sus contenedores en Trabajo en progreso (WIP), ejecuta su control de calidad interno (nombre, contenido y coherencia) y promueve únicamente la información verificada al estado Compartido para coordinación."
 clase: "NORMATIVO"
 actor:
   iso: "Equipos de tarea y Parte designada principal"
@@ -18,7 +18,7 @@ documentos:
   - codigo: "QA / IDS"
     nombreIso: "Quality assurance check (container & content)"
     nombreMef: "Reporte de control de calidad previo a compartir"
-    descripcion: "Verificación automática de nomenclatura (capa 1) y reglas IDS sobre el contenido IFC (capa 2)."
+    descripcion: "Verificación automática del contenedor (capa 1), del contenido IFC con IDS (capa 2) y de la coherencia del modelo completo (capa 3)."
     clase: "DIDACTICO"
   - codigo: "BCF"
     nombreIso: "BIM Collaboration Format (buildingSMART)"
@@ -46,12 +46,12 @@ perspectivas:
     acciones:
       - "Comprobar disponibilidad de información de referencia en Compartido antes de modelar (5.6.1)."
       - "Generar contenedores en Trabajo en progreso respetando coordenadas, LOIN y estándar de información (5.6.2)."
-      - "Ejecutar el control de calidad (QA): nomenclatura ISO 19650 + verificación IDS del contenido IFC (5.6.3)."
+      - "Ejecutar el control de calidad (QA): nomenclatura ISO 19650, contenido IFC con IDS y coherencia del modelo (5.6.3)."
       - "Revisar y aprobar el paso de Trabajo en progreso a Compartido dentro del CDE/EDC (5.6.4)."
       - "Revisar el modelo federado y resolver interferencias mediante incidencias BCF (5.6.5)."
     documentos:
       - "Modelos IFC por disciplina y modelo federado."
-      - "Reportes JSON de autoverificación (validador contenedor + IDS)."
+      - "Informe de autoverificación (HTML, Excel o JSON) de cada contenedor."
       - "Reportes semanales BCF de coordinación."
     riesgos:
       - "Subir a Compartido modelos con errores de nomenclatura o sin propiedades obligatorias: contamina el trabajo de las demás especialidades."
@@ -87,7 +87,7 @@ En **5.6** el equipo designado produce realmente los modelos, planos, memorias y
 
 1. **Comprobar disponibilidad de información (5.6.1):** cada especialista verifica que tiene los insumos previos en estado *Compartido* (por ejemplo, topografía y arquitectura antes de detallar estructuras e instalaciones).
 2. **Generar información (5.6.2):** producir el contenedor dentro del espacio *Trabajo en progreso* (*WIP*), conforme al TIDP, las coordenadas y el LOIN del hito.
-3. **Aseguramiento de calidad — QA (5.6.3):** antes de exponer el archivo a otras especialidades, el equipo comprueba que cumple la **convención de nombres** (capa 1) y las **reglas de contenido del EIR/IDS** (capa 2).
+3. **Aseguramiento de calidad — QA (5.6.3):** antes de exponer el archivo a otras especialidades, el equipo comprueba que cumple la **convención de nombres** (capa 1), las **reglas de contenido del EIR/IDS** (capa 2) y la **coherencia del modelo completo** (capa 3).
 4. **Revisar y aprobar para compartir (5.6.4):** el jefe de especialidad autoriza el paso de *Trabajo en progreso* a *Compartido* asignando el código de idoneidad y revisión correspondiente.
 5. **Revisión del modelo de información (5.6.5):** el Coordinador BIM federa las disciplinas compartidas, detecta cruces (p. ej., gases medicinales contra vigas estructurales) y registra incidencias en **BCF** para corregirlas en un nuevo ciclo *WIP*.
 
@@ -98,7 +98,7 @@ En **5.6** el equipo designado produce realmente los modelos, planos, memorias y
 <span class="insignia clase-normativo">Normativo · Estados ISO 19650-1 / Guía Nacional BIM</span>
 
 ```text
-  ┌─────────────────────────┐    QA (Nomenclatura + IDS)    ┌─────────────────────────┐
+  ┌─────────────────────────┐   QA (tres capas de reglas)   ┌─────────────────────────┐
   │  TRABAJO EN PROGRESO    │ ────────────────────────────▶ │       COMPARTIDO        │
   │  (WIP · solo el autor)  │ ◀──────────────────────────── │  (Coordinación / BCF)   │
   └─────────────────────────┘    Observación / Revisión     └─────────────────────────┘
@@ -108,11 +108,26 @@ En **5.6** el equipo designado produce realmente los modelos, planos, memorias y
 
 ---
 
-## Validación en dos capas en el laboratorio 5.6
+## Validación en tres capas en el laboratorio 5.6
 
 <span class="insignia clase-didactico">Didáctico · Validador openBIM (Pyodide)</span>
 
-En **3. Laboratorio** ejecutas exactamente el mismo validador Python de la CLI (`validator/audit.py`) dentro de tu navegador y pruebas el **simulador de estados del CDE**:
-- **Capa 1 (Contenedor):** `N01` nomenclatura ISO 19650 (`lab.toml`) y `E01` legibilidad IFC.
-- **Capa 2 (Contenido):** reglas `R01…Rn` ejecutadas con `ifctester` contra un archivo `.ids` (el del repo, el generado en 5.2 o uno propio).
+En **3. Laboratorio** ejecutas exactamente el mismo validador Python de la CLI (`validator/audit.py`) dentro de tu navegador:
+- **Capa 1 (Contenedor):** `N01` nomenclatura ISO 19650, `N02` previsto en el MIDP, `E01` archivo legible y completo, `E02` identificadores únicos.
+- **Capa 2 (Contenido):** reglas ejecutadas con `ifctester` contra un archivo `.ids`, elemento por elemento.
+- **Capa 3 (Coherencia):** lo que exige mirar el modelo completo, como códigos repetidos o ambientes que faltan del programa.
 - **Compuerta WIP → Compartido:** solo los entregables aprobados pueden promoverse a *Compartido* en el simulador.
+
+---
+
+## De la observación a la corrección
+
+<span class="insignia clase-didactico">Didáctico · Ciclo de una observación</span>
+
+Una observación sirve si alguien la puede ubicar, corregir y demostrar que la cerró. El laboratorio cubre ese ciclo:
+
+1. **Ubicar:** cada observación lleva el `GlobalId` del elemento y se ve en rojo en el visor 3D.
+2. **Repartir:** el archivo **BCF** lleva cada observación a Archicad o Solibri (y a Revit o Navisworks con un complemento), con el elemento seleccionado y la cámara en su lugar. El Excel trae una fila por observación.
+3. **Cerrar:** al auditar la nueva revisión se compara con la anterior. Si corriges 5 de 30 muros, el informe dice «5 cerradas, 25 persistentes».
+
+Practícalo en el **caso guiado**: un dúplex exportado de Revit que nadie preparó para estas reglas.

@@ -32,11 +32,12 @@ perspectivas:
     objetivo: "Actuar como compuerta objetiva de aceptación: revisar el modelo contra el EIR/IDS y autorizar el paso a Publicado solo cuando cumple 100 % los criterios."
     acciones:
       - "Revisar la entrega recibida en el EDC contra los requisitos del EIR, el MIDP y los criterios de aceptación (5.7.3)."
-      - "Ejecutar la auditoría automática (nomenclatura + archivo .ids) sobre los contenedores IFC entregados."
+      - "Ejecutar la auditoría automática (contenedor, IDS y coherencia) y comprobar contra el MIDP que llegó todo lo del hito."
+      - "Verificar en persona los requisitos que ninguna regla automática cubre, como las actas de validación del área usuaria."
       - "Si el modelo aprueba: autorizar el cambio de estado a Publicado y emitir conformidad (5.7.4)."
       - "Si el modelo falla: rechazar formalmente con observaciones objetivas trazadas a cada PIR/EIR y devolver a Trabajo en progreso."
     documentos:
-      - "Reporte de auditoría de aceptación (JSON)."
+      - "Informe de auditoría de aceptación, con la huella SHA-256 del archivo revisado."
       - "Acta de conformidad (si aprueba) o pliego de observaciones (si rechaza)."
     riesgos:
       - "Aprobar entregas 'a ojo' sin auditar el IFC: se acumulan errores de metrados y propiedades que estallan en obra."
@@ -104,4 +105,4 @@ Mientras **5.6** es el control interno del proveedor, **5.7** es la **compuerta 
 
 <span class="insignia clase-propuesta">Propuesta · Caso ficticio (CUI 2550234)</span>
 
-En **3. Laboratorio** actuarás como **Líder BIM de la entidad**: recibirás entregables en estado `Compartido`, ejecutarás la auditoría real en Pyodide contra el `.ids` (el del repo, el de 5.2 o uno propio), y el sistema **solo habilitará el botón "Autorizar paso a Publicado"** si el veredicto es **`APROBADO`**. Si hay fallos, generará automáticamente un **Acta de Observaciones** descargable con cada incumplimiento y su traza a la PIR.
+En **3. Laboratorio** actuarás como **Líder BIM de la entidad**: recibirás la entrega de un hito, comprobarás contra el MIDP que llegó completa y ejecutarás la auditoría real en tu navegador. El paso a `Publicado` **se habilita solo si el modelo aprueba y tú confirmas los requisitos de revisión manual**. En ambos casos descargas un acta lista para firmar: lleva la huella SHA-256 del archivo revisado, que deja de coincidir si alguien cambia el modelo después.

@@ -107,11 +107,27 @@ Un EIR en texto suele admitir interpretaciones distintas. El estándar **IDS 1.0
 
 ```text
   PIR (5.1)                        EIR (5.2)                             IDS 1.0 (Regla ejecutable)
-  "¿Cada ambiente declara su   →   Todo IfcSpace lleva Name y        →   <entity name="IFCSPACE"/>
-   código, UPSS y área?"           Pset_SpaceCommon / atributos          <attribute name="Name"/>
+  "¿Cada ambiente declara su   →   Todo IfcSpace lleva código,       →   <entity>  IFCSPACE
+   código, UPSS y área?"           nombre, UPSS y área útil              <attribute> Name · <property> UPSS
 ```
 
 > **Principio de fuente única (Didáctico):** en `bim-lab`, el archivo `.ids` **nunca se edita a mano**. Se compila automáticamente desde la matriz TOML (`requisitos/*.toml`) usando el mismo código Python (`validator/ids_builder.py`) tanto en la terminal (`scripts/generar_ids.py`) como en el laboratorio web (Pyodide).
+
+---
+
+## Quién verifica cada requisito
+
+<span class="insignia clase-didactico">Didáctico · Arquitectura bim-lab</span>
+
+Un IDS cubre solo una parte del EIR: evalúa cada elemento por separado. Por eso la matriz declara, en el campo `capa`, quién verifica cada requisito:
+
+| `capa` | Qué responde | Ejemplo del Centro de Salud |
+|---|---|---|
+| `ids` | ¿Cada elemento trae lo que se le pide? | R02: todo ambiente lleva código, nombre y UPSS |
+| `coherencia` | ¿El modelo completo es consistente? | R04: ningún código de ambiente se repite · R05: están todos los ambientes del programa |
+| `manual` | ¿Una persona lo comprobó? | R13: el área usuaria validó la distribución |
+
+Lo que queda como `manual` no desaparece: el informe lo lista como pendiente aunque el modelo apruebe.
 
 ---
 
@@ -132,4 +148,4 @@ Un EIR en texto suele admitir interpretaciones distintas. El estándar **IDS 1.0
 
 <span class="insignia clase-propuesta">Propuesta · Caso ficticio (CUI 2550234)</span>
 
-En el laboratorio de 5.2 tomarás las PIR redactadas en 5.1 (o la plantilla `CSTM` / `LAB01`), las vincularás a reglas EIR (clase IFC aplicable, atributo o `PropertySet` requerido y patrón de nomenclatura) y compilarás un **archivo `.ids` real validado contra `ids.xsd` directamente en tu navegador** usando el motor Python compartido en Pyodide.
+En el laboratorio de 5.2 tomarás las PIR redactadas en 5.1 (o la plantilla `CSTM` / `LAB01`), decidirás quién verifica cada requisito y compilarás un **archivo `.ids` real validado contra `ids.xsd` directamente en tu navegador**. También puedes probar tu matriz contra los modelos del caso, o partir de los formatos oficiales del Plan BIM Perú (N° 03 PIR y N° 04 EIR) en Excel.
