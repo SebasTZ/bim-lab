@@ -46,9 +46,15 @@ try {
   };
   const visorListo = () => pagina.waitForFunction(() => document.querySelector(".visor") && !document.querySelector(".visor .aviso"), null, { timeout: ESPERA });
 
+  // Con una conexión lenta el código llega después que la página: el primer clic no se debe perder
+  await pagina.route("**/_astro/*.js", async (ruta) => {
+    await new Promise((seguir) => setTimeout(seguir, 400));
+    await ruta.continue();
+  });
   await pagina.goto(`${base}/actividad/5-6/laboratorio/`);
   await boton("Encender el laboratorio").click();
   await pagina.getByLabel("Reglas del proyecto").waitFor({ timeout: ESPERA });
+  console.log("✓ El motor enciende con el primer clic");
 
   for (const [config, modelos] of Object.entries(ESPERADO)) {
     if (!config.endsWith(".toml")) continue;
