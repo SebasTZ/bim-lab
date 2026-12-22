@@ -1,0 +1,34 @@
+# Reglas del caso CSTM · Centro de Salud I-4 Tingo María (CUI 2550234, ficticio).
+#     python -m validator samples/cstm --config proyectos/CSTM.toml --hito H-03
+# Las rutas son relativas a la raíz del repositorio.
+
+[proyecto]
+codigo = "CSTM"
+nombre = "Centro de Salud I-4 Tingo María (caso ficticio)"
+
+[ids]
+default = "ids/CSTM-requisitos-minimos.ids"
+
+[requisitos]
+matriz = "requisitos/CSTM-requisitos.toml"
+
+[midp]
+# Con un MIDP declarado se activa la regla N02 y la opción --hito
+archivo = "requisitos/CSTM-midp.toml"
+
+[muestras]
+# Modelos de ejemplo que ofrece la web para este proyecto
+carpeta = "samples/cstm"
+
+[naming]
+separator = "-"
+fields = ["proyecto", "originador", "volumen", "nivel", "tipo", "rol", "numero"]
+
+[naming.rules]
+proyecto   = "CSTM"
+originador = "CONS|ENT|SUP"
+volumen    = "ZZ|B01|B02"
+nivel      = "ZZ|00|01|RF"
+tipo       = "M3|DR|RP|SH|SP"
+rol        = "A|S|P|E|M|Y|Q|G|Z"
+numero     = "[0-9]{4}"

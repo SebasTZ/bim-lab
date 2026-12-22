@@ -5,6 +5,7 @@
 # Si un hash no coincide, el archivo no se acepta: la fuente cambió o la descarga se dañó.
 #
 # Todos los modelos son de terceros. Se usan sin modificar y se cita su atribución.
+# Al final están los esquemas oficiales de BCF 2.1: las pruebas validan contra ellos lo que se exporta.
 
 [[modelo]]
 id             = "EXT-001"
@@ -17,6 +18,7 @@ url            = "https://media.githubusercontent.com/media/buildingsmart-commun
 pagina         = "https://github.com/buildingsmart-community/Community-Sample-Test-Files/tree/main/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment"
 sha256         = "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed"
 bytes          = 2380763
+web            = true                         # la web lo ofrece como caso guiado (5.6)
 licencia       = "CC BY 4.0"
 atribucion     = "BSI (2020) \"Duplex Apartment Test Files,\" buildingSMART International"
 fecha_consulta = "2026-11-06"
@@ -35,3 +37,24 @@ bytes          = 142325
 licencia       = "CC BY 4.0"
 atribucion     = "© buildingSMART International Ltd., Sample-Test-Files"
 fecha_consulta = "2026-11-06"
+
+[[esquema]]
+id             = "BCF-001"
+archivo        = "bcf-2.1/markup.xsd"
+url            = "https://raw.githubusercontent.com/buildingSMART/BCF-XML/release_2_1/Schemas/markup.xsd"
+sha256         = "15e9af22065870d93ad45431147748adc5b32ef830d6dfe7b4eb10cf5e6c4441"
+fecha_consulta = "2026-12-22"
+
+[[esquema]]
+id             = "BCF-002"
+archivo        = "bcf-2.1/visinfo.xsd"
+url            = "https://raw.githubusercontent.com/buildingSMART/BCF-XML/release_2_1/Schemas/visinfo.xsd"
+sha256         = "ab11687511d9595fc136bcec57b4f640f0e8364d913f9b54c8dc267a13c6f247"
+fecha_consulta = "2026-12-22"
+
+[[esquema]]
+id             = "BCF-003"
+archivo        = "bcf-2.1/version.xsd"
+url            = "https://raw.githubusercontent.com/buildingSMART/BCF-XML/release_2_1/Schemas/version.xsd"
+sha256         = "bb1d108e349423fef4a69ecc1648797e7e73a18ee994bcdf98f978a6a3adf899"
+fecha_consulta = "2026-12-22"

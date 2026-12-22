@@ -1,0 +1,376 @@
+# Matriz de requisitos de información · CSTM
+# Centro de Salud nivel I-4, Tingo María (caso ficticio, CUI 2550234 ficticio)
+#
+# FUENTE MAESTRA. El archivo .ids es un derivado que se genera desde aquí:
+#     python scripts/generar_ids.py requisitos/CSTM-requisitos.toml
+# También alimenta los laboratorios web 5.1 (PIR) y 5.2 (EIR → IDS).
+#
+# CLASE PROPUESTA salvo donde se indique NORMATIVO. Las áreas del programa (R05) son del
+# caso ficticio: la NTS N° 113-MINSA/DGIEM-V.01 trata sus áreas como "estándares mínimos
+# referenciales" (numeral 5.8) y manda derivar el programa arquitectónico del programa
+# médico funcional (numeral 5.2). En un proyecto real, esta tabla sale de ese programa.
+
+[meta]
+proyecto    = "CSTM"
+titulo      = "CS I-4 Tingo María - Requisitos mínimos de intercambio (arquitectura)"
+version     = "1.0.0"
+autor       = "sebastz3120@gmail.com"
+fecha       = "2026-12-22"                    # fija, para que el .ids generado sea reproducible
+hito        = "H-03 / H-04 Expediente técnico"
+proposito   = "Verificar los modelos de arquitectura del expediente técnico"
+ifc_version = ["IFC4"]                        # el MIDP del caso pide IFC 4
+clase       = "PROPUESTA"
+salida      = "ids/CSTM-requisitos-minimos.ids"
+
+
+# ─────────────────────────────────────────────────────────────────────
+# 1. Necesidades de información de la entidad (PIR)
+# ─────────────────────────────────────────────────────────────────────
+
+[[necesidad]]
+id       = "PIR-01"
+pregunta = "¿La entrega pertenece al expediente técnico del Centro de Salud I-4 Tingo María?"
+decision = "Registrar el contenedor en el expediente correcto dentro del EDC y habilitar su revisión."
+hito     = "H-03 · Anteproyecto arquitectónico"
+upss     = "General / Todo el establecimiento"
+clase    = "PROPUESTA"
+fuente   = "Estándar de información del proyecto (caso ficticio CSTM)"
+
+[[necesidad]]
+id       = "PIR-02"
+pregunta = "¿Cada ambiente declara su código, UPSS y área útil, y están todos los del programa arquitectónico?"
+decision = "Validar la cobertura de la cartera de servicios antes de pasar a ingeniería de detalle."
+hito     = "H-03 · Anteproyecto arquitectónico"
+upss     = "UPSS Consulta Externa"
+clase    = "PROPUESTA"
+fuente   = "NTS N° 113-MINSA/DGIEM-V.01, numerales 5.2 y 5.8 (programa arquitectónico y áreas referenciales)"
+
+[[necesidad]]
+id       = "PIR-03"
+pregunta = "¿Qué niveles y elevaciones conforman el bloque asistencial, y en qué nivel está cada elemento?"
+decision = "Compatibilizar alturas entre arquitectura, estructuras e instalaciones, y metrar por piso."
+hito     = "H-04 · Ingeniería de detalle"
+upss     = "General / Todo el establecimiento"
+clase    = "PROPUESTA"
+fuente   = "Criterio de coordinación del caso"
+
+[[necesidad]]
+id       = "PIR-04"
+pregunta = "¿Qué ambientes requieren puntos de gases medicinales?"
+decision = "Coordinar recorridos críticos sin interferencias con la estructura antes del presupuesto."
+hito     = "H-05 · Coordinación federada"
+upss     = "UPSS Urgencias y Emergencias"
+clase    = "PROPUESTA"
+fuente   = "Criterio de coordinación del caso"
+
+[[necesidad]]
+id       = "PIR-05"
+pregunta = "¿Qué equipamiento corresponde a cada ambiente?"
+decision = "Vincular el listado de equipamiento con el presupuesto y preparar los datos para la operación (AIR)."
+hito     = "H-06 · Metrados y presupuesto"
+upss     = "General / Todo el establecimiento"
+clase    = "PROPUESTA"
+fuente   = "Criterio de coordinación del caso"
+
+[[necesidad]]
+id       = "PIR-06"
+pregunta = "¿Las puertas permiten el paso accesible?"
+decision = "Aprobar la arquitectura sin observaciones de accesibilidad en la revisión del expediente."
+hito     = "H-04 · Ingeniería de detalle"
+upss     = "General / Todo el establecimiento"
+clase    = "NORMATIVO"
+fuente   = "RNE, Norma Técnica A.120 (RM N° 075-2023-VIVIENDA)"
+
+[[necesidad]]
+id       = "PIR-07"
+pregunta = "¿Qué muros son exteriores y cuáles son portantes?"
+decision = "Coordinar la envolvente y el sistema sismorresistente."
+hito     = "H-04 · Ingeniería de detalle"
+upss     = "General / Todo el establecimiento"
+clase    = "PROPUESTA"
+fuente   = "Criterio de compatibilización arquitectura-estructuras"
+
+
+# ─────────────────────────────────────────────────────────────────────
+# 2. Requisitos de intercambio (EIR)
+#    capa = "ids" (por defecto) | "coherencia" | "manual"
+# ─────────────────────────────────────────────────────────────────────
+
+[[requisito]]
+id              = "R01"
+nombre          = "Código de proyecto CSTM"
+responde_a      = "PIR-01"
+clase           = "PROPUESTA"
+fuente          = "Estándar de información del caso ficticio CSTM"
+aplica_a        = "IFCPROJECT"
+min_ocurrencias = 1
+descripcion     = "El IfcProject debe llevar el código CSTM."
+instrucciones   = "Escriba CSTM en el nombre del proyecto antes de exportar."
+
+  [[requisito.exige]]
+  tipo   = "atributo"
+  nombre = "Name"
+  valor  = "CSTM"
+
+[[requisito]]
+id              = "R02"
+nombre          = "Ambientes identificados"
+responde_a      = "PIR-02"
+clase           = "PROPUESTA"
+fuente          = "Convención de ambientes del caso ficticio CSTM"
+aplica_a        = "IFCSPACE"
+min_ocurrencias = 1
+descripcion     = "Cada ambiente lleva código (Name), nombre (LongName) y la UPSS a la que pertenece."
+instrucciones   = "Complete el código (ej. CE-01), el nombre y el parámetro UPSS de cada ambiente, y mapéelos al conjunto CSTM_Ambiente al exportar."
+
+  [[requisito.exige]]
+  tipo   = "atributo"
+  nombre = "Name"
+  patron = "[A-Z]{2}-[0-9]{2}"
+
+  [[requisito.exige]]
+  tipo   = "atributo"
+  nombre = "LongName"
+
+  # Los conjuntos propios no usan el prefijo Pset_: está reservado a buildingSMART
+  [[requisito.exige]]
+  tipo      = "propiedad"
+  pset      = "CSTM_Ambiente"
+  nombre    = "UPSS"
+  tipo_dato = "IFCLABEL"
+  valores   = ["Consulta Externa", "Urgencias y Emergencias", "Internamiento", "Centro Obstétrico", "Ayuda al Diagnóstico", "Farmacia", "Servicios Generales", "Administración"]
+
+[[requisito]]
+id              = "R03"
+nombre          = "Área útil de cada ambiente"
+responde_a      = "PIR-02"
+clase           = "PROPUESTA"
+fuente          = "Convención de ambientes del caso ficticio CSTM"
+aplica_a        = "IFCSPACE"
+min_ocurrencias = 1
+descripcion     = "Cada ambiente declara su área útil en Qto_SpaceBaseQuantities.NetFloorArea."
+instrucciones   = "Active la exportación de cantidades base (Base Quantities) en el software de autoría."
+
+  [[requisito.exige]]
+  tipo      = "propiedad"
+  pset      = "Qto_SpaceBaseQuantities"
+  nombre    = "NetFloorArea"
+  tipo_dato = "IFCAREAMEASURE"
+
+[[requisito]]
+id              = "R04"
+nombre          = "Códigos de ambiente sin repetir"
+responde_a      = "PIR-02"
+clase           = "PROPUESTA"
+fuente          = "Convención de ambientes del caso ficticio CSTM"
+capa            = "coherencia"
+control         = "valor_unico"
+aplica_a        = "IFCSPACE"
+atributo        = "Name"
+descripcion     = "Dos ambientes no pueden llevar el mismo código."
+instrucciones   = "Asigne a cada ambiente un código propio. El equipamiento y el presupuesto se vinculan por ese código."
+
+[[requisito]]
+id              = "R05"
+nombre          = "Programa arquitectónico completo"
+responde_a      = "PIR-02"
+clase           = "PROPUESTA"
+fuente          = "Programa arquitectónico del caso ficticio CSTM (bloque B01)"
+capa            = "coherencia"
+control         = "programa"
+aplica_a        = "IFCSPACE"
+atributo        = "LongName"
+area            = "Qto_SpaceBaseQuantities.NetFloorArea"
+descripcion     = "El modelo contiene todos los ambientes del programa, en la cantidad y con el área previstas."
+instrucciones   = "Agregue el ambiente que falta o ajuste su área. Si el programa cambió, actualice primero la matriz con el área usuaria."
+
+  [[requisito.ambiente]]
+  nombre   = "Consultorio de medicina general"
+  cantidad = 2
+  area_min = 13.5
+
+  [[requisito.ambiente]]
+  nombre   = "Consultorio de obstetricia"
+  area_min = 17.0
+
+  [[requisito.ambiente]]
+  nombre   = "Consultorio de odontología"
+  area_min = 17.0
+
+  [[requisito.ambiente]]
+  nombre   = "Consultorio de psicología"
+  area_min = 15.0
+
+  [[requisito.ambiente]]
+  nombre   = "Tópico de urgencias"
+  area_min = 16.0
+
+  [[requisito.ambiente]]
+  nombre   = "Triaje"
+  area_min = 9.0
+
+  [[requisito.ambiente]]
+  nombre   = "Sala de espera"
+  area_min = 24.0
+
+  [[requisito.ambiente]]
+  nombre   = "Admisión"
+  area_min = 9.0
+
+  [[requisito.ambiente]]
+  nombre   = "Dispensación de medicamentos"
+  area_min = 15.0
+
+  [[requisito.ambiente]]
+  nombre   = "Laboratorio"
+  area_min = 12.0
+
+  [[requisito.ambiente]]
+  nombre   = "Cuarto de limpieza"
+  area_min = 4.0
+
+[[requisito]]
+id              = "R06"
+nombre          = "Niveles con nombre y elevación"
+responde_a      = "PIR-03"
+clase           = "PROPUESTA"
+fuente          = "Criterio de coordinación del caso"
+aplica_a        = "IFCBUILDINGSTOREY"
+min_ocurrencias = 1
+descripcion     = "Cada nivel declara su nombre y su elevación."
+instrucciones   = "Asigne nombre y elevación a cada nivel antes de exportar."
+
+  [[requisito.exige]]
+  tipo   = "atributo"
+  nombre = "Name"
+
+  [[requisito.exige]]
+  tipo   = "atributo"
+  nombre = "Elevation"
+
+[[requisito]]
+id              = "R07"
+nombre          = "Elementos asignados a un nivel"
+responde_a      = "PIR-03"
+clase           = "PROPUESTA"
+fuente          = "Criterio de coordinación del caso"
+aplica_a        = ["IFCWALL", "IFCWALLSTANDARDCASE", "IFCDOOR", "IFCWINDOW", "IFCSLAB", "IFCCOLUMN", "IFCBEAM", "IFCSTAIR", "IFCROOF"]
+min_ocurrencias = 1
+descripcion     = "Cada elemento de arquitectura o estructura está contenido en un nivel."
+instrucciones   = "Asigne el elemento a su nivel de referencia. Sin nivel no se puede metrar por piso."
+
+  [[requisito.exige]]
+  tipo     = "pertenece_a"
+  entidad  = "IFCBUILDINGSTOREY"
+  relacion = "IFCRELCONTAINEDINSPATIALSTRUCTURE"
+
+[[requisito]]
+id              = "R08"
+nombre          = "Ambientes dentro de un nivel"
+responde_a      = "PIR-03"
+clase           = "PROPUESTA"
+fuente          = "Criterio de coordinación del caso"
+aplica_a        = "IFCSPACE"
+min_ocurrencias = 1
+descripcion     = "Cada ambiente forma parte de un nivel."
+instrucciones   = "Coloque el ambiente en su nivel. En IFC, los ambientes son parte del nivel (IfcRelAggregates); los muros y puertas están contenidos en él."
+
+  [[requisito.exige]]
+  tipo     = "pertenece_a"
+  entidad  = "IFCBUILDINGSTOREY"
+  relacion = "IFCRELAGGREGATES"
+
+[[requisito]]
+id              = "R09"
+nombre          = "Ambientes con gases medicinales definidos"
+responde_a      = "PIR-04"
+clase           = "PROPUESTA"
+fuente          = "Criterio de coordinación del caso"
+aplica_a        = "IFCSPACE"
+min_ocurrencias = 1
+descripcion     = "Cada ambiente declara si requiere o no gases medicinales."
+instrucciones   = "Complete el parámetro GasesMedicinales (sí/no) en todos los ambientes. Dejarlo vacío no equivale a 'no'."
+
+  [[requisito.exige]]
+  tipo      = "propiedad"
+  pset      = "CSTM_Ambiente"
+  nombre    = "GasesMedicinales"
+  tipo_dato = "IFCBOOLEAN"
+
+[[requisito]]
+id              = "R10"
+nombre          = "Equipos codificados y ubicados en un ambiente"
+responde_a      = "PIR-05"
+clase           = "PROPUESTA"
+fuente          = "Convención de equipamiento del caso ficticio CSTM"
+aplica_a        = ["IFCFURNITURE", "IFCELECTRICAPPLIANCE", "IFCMEDICALDEVICE"]
+min_ocurrencias = 0
+descripcion     = "Cada equipo lleva un código EQ-### y está dentro de un ambiente, no suelto en el nivel."
+instrucciones   = "Codifique el equipo y colóquelo dentro del ambiente que lo usa. Así el listado por ambiente sale del modelo."
+
+  [[requisito.exige]]
+  tipo   = "atributo"
+  nombre = "Name"
+  patron = "EQ-[0-9]{3}"
+
+  [[requisito.exige]]
+  tipo     = "pertenece_a"
+  entidad  = "IFCSPACE"
+  relacion = "IFCRELCONTAINEDINSPATIALSTRUCTURE"
+
+[[requisito]]
+id              = "R11"
+nombre          = "Ancho de vano de puertas"
+responde_a      = "PIR-06"
+clase           = "NORMATIVO"
+# La versión anterior (RM N° 072-2019-VIVIENDA) admitía 0.90 m en puertas interiores
+fuente          = "RNE, Norma Técnica A.120 (RM N° 075-2023-VIVIENDA): ancho mínimo del vano de puertas, 1.00 m. Consultada el 2026-12-22"
+# IDS compara el atributo en la unidad del archivo (mm, m, pies). Aquí se convierte a metros
+capa            = "coherencia"
+control         = "medida_minima"
+aplica_a        = "IFCDOOR"
+atributo        = "OverallWidth"
+minimo          = 1.0
+descripcion     = "Todo vano de puerta mide al menos 1.00 m de ancho."
+instrucciones   = "Amplíe el vano a 1.00 m o más, o sustente la excepción que admita la norma vigente."
+
+[[requisito]]
+id              = "R12"
+nombre          = "Muros exteriores y portantes identificados"
+responde_a      = "PIR-07"
+clase           = "PROPUESTA"
+fuente          = "Criterio de compatibilización arquitectura-estructuras"
+aplica_a        = ["IFCWALL", "IFCWALLSTANDARDCASE"]
+min_ocurrencias = 1
+descripcion     = "Todo muro declara si es exterior y si es portante."
+instrucciones   = "Complete IsExternal y LoadBearing en Pset_WallCommon antes de exportar."
+
+  [[requisito.exige]]
+  tipo      = "propiedad"
+  pset      = "Pset_WallCommon"
+  nombre    = "IsExternal"
+  tipo_dato = "IFCBOOLEAN"
+
+  [[requisito.exige]]
+  tipo      = "propiedad"
+  pset      = "Pset_WallCommon"
+  nombre    = "LoadBearing"
+  tipo_dato = "IFCBOOLEAN"
+
+[[requisito]]
+id              = "R13"
+nombre          = "Distribución validada por el área usuaria"
+responde_a      = "PIR-02"
+clase           = "PROPUESTA"
+fuente          = "Hito H-03 del caso ficticio CSTM"
+capa            = "manual"
+descripcion     = "Existe un acta de validación del anteproyecto firmada por el área usuaria."
+
+[[requisito]]
+id              = "R14"
+nombre          = "Listado de equipamiento conciliado con el modelo"
+responde_a      = "PIR-05"
+clase           = "PROPUESTA"
+fuente          = "Paquete 1.8.1 de la EDT del caso ficticio CSTM"
+capa            = "manual"
+descripcion     = "Los códigos EQ-### del modelo y los del listado en Excel coinciden uno a uno."

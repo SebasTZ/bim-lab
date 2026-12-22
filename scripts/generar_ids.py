@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import sys
 import tomllib
+from collections import Counter
 from pathlib import Path
 
 # Permite ejecutar `python scripts/generar_ids.py` desde la raíz del repo
@@ -27,7 +28,7 @@ if str(RAIZ) not in sys.path:
 
 from ifctester import ids
 
-from validator.ids_builder import MatrizInvalida, construir_ids, validar_matriz
+from validator.ids_builder import MatrizInvalida, capa_de, construir_ids, esta_al_dia, validar_matriz
 
 
 def main() -> int:
@@ -51,11 +52,8 @@ def main() -> int:
         return 2
 
     salida = Path(matriz["meta"]["salida"])
-    nuevo = construir_ids(matriz).to_string()
-
     if args.check:
-        actual = salida.read_text(encoding="utf-8") if salida.exists() else ""
-        if actual.replace("\r\n", "\n") == nuevo.replace("\r\n", "\n"):
+        if esta_al_dia(salida, matriz):
             print(f"OK: '{salida}' está al día con '{ruta.name}'")
             return 0
         print(f"DESACTUALIZADO: '{salida}' no coincide con '{ruta.name}'. Regenera con:")
@@ -63,11 +61,13 @@ def main() -> int:
         return 1
 
     salida.parent.mkdir(parents=True, exist_ok=True)
-    salida.write_text(nuevo, encoding="utf-8")
+    salida.write_text(construir_ids(matriz).to_string(), encoding="utf-8")
     # Valida el resultado contra el XSD oficial de IDS 1.0
     ids.open(str(salida), validate=True)
-    total = len(matriz["requisito"])
-    print(f"Generado: {salida}  ({total} reglas, válido contra IDS 1.0)")
+    capas = Counter(capa_de(r) for r in matriz["requisito"])
+    print(f"Generado: {salida}  ({capas['ids']} reglas, válido contra IDS 1.0)")
+    if capas["coherencia"] or capas["manual"]:
+        print(f"  Fuera del .ids: {capas['coherencia']} de coherencia (capa 3) y {capas['manual']} de revisión manual")
     return 0
 
 

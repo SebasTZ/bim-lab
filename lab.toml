@@ -1,8 +1,21 @@
-# Configuración del laboratorio openBIM.
+# Configuración del laboratorio openBIM (proyecto LAB01).
 # Las reglas son datos versionados en Git, no código: cambiarlas no requiere tocar Python.
+# Las rutas son relativas a la raíz del repositorio.
+
+[proyecto]
+codigo = "LAB01"
+nombre = "Laboratorio base (didáctico)"
 
 [ids]
 default = "ids/LAB01-requisitos-minimos.ids"
+
+[requisitos]
+# Matriz de la que se genera el IDS. Aporta además las reglas de la capa 3 (coherencia).
+matriz = "requisitos/LAB01-requisitos.toml"
+
+[muestras]
+# Modelos de ejemplo que ofrece la web para este proyecto
+carpeta = "samples"
 
 [naming]
 # Estructura de nombre de archivo basada en ISO 19650-2 (campos del Anexo Nacional UK

@@ -1,0 +1,245 @@
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <info>
+        <title>CS I-4 Tingo María - Requisitos mínimos de intercambio (arquitectura)</title>
+        <version>1.0.0</version>
+        <description>Generado desde la matriz de requisitos de CSTM. Clase: PROPUESTA. No editar a mano: modificar la matriz y regenerar.</description>
+        <author>sebastz3120@gmail.com</author>
+        <date>2026-12-22</date>
+        <purpose>Verificar los modelos de arquitectura del expediente técnico</purpose>
+        <milestone>H-03 / H-04 Expediente técnico</milestone>
+    </info>
+    <specifications>
+        <specification name="R01 - Código de proyecto CSTM" ifcVersion="IFC4" identifier="R01" description="El IfcProject debe llevar el código CSTM. | Responde a PIR-01: ¿La entrega pertenece al expediente técnico del Centro de Salud I-4 Tingo María? | Fuente: Estándar de información del caso ficticio CSTM (PROPUESTA)" instructions="Escriba CSTM en el nombre del proyecto antes de exportar.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCPROJECT</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>Name</simpleValue>
+                    </name>
+                    <value>
+                        <simpleValue>CSTM</simpleValue>
+                    </value>
+                </attribute>
+            </requirements>
+        </specification>
+        <specification name="R02 - Ambientes identificados" ifcVersion="IFC4" identifier="R02" description="Cada ambiente lleva código (Name), nombre (LongName) y la UPSS a la que pertenece. | Responde a PIR-02: ¿Cada ambiente declara su código, UPSS y área útil, y están todos los del programa arquitectónico? | Fuente: Convención de ambientes del caso ficticio CSTM (PROPUESTA)" instructions="Complete el código (ej. CE-01), el nombre y el parámetro UPSS de cada ambiente, y mapéelos al conjunto CSTM_Ambiente al exportar.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCSPACE</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>Name</simpleValue>
+                    </name>
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value="[A-Z]{2}-[0-9]{2}" />
+                        </xs:restriction>
+                    </value>
+                </attribute>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>LongName</simpleValue>
+                    </name>
+                </attribute>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>CSTM_Ambiente</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>UPSS</simpleValue>
+                    </baseName>
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="Consulta Externa" />
+                            <xs:enumeration value="Urgencias y Emergencias" />
+                            <xs:enumeration value="Internamiento" />
+                            <xs:enumeration value="Centro Obstétrico" />
+                            <xs:enumeration value="Ayuda al Diagnóstico" />
+                            <xs:enumeration value="Farmacia" />
+                            <xs:enumeration value="Servicios Generales" />
+                            <xs:enumeration value="Administración" />
+                        </xs:restriction>
+                    </value>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="R03 - Área útil de cada ambiente" ifcVersion="IFC4" identifier="R03" description="Cada ambiente declara su área útil en Qto_SpaceBaseQuantities.NetFloorArea. | Responde a PIR-02: ¿Cada ambiente declara su código, UPSS y área útil, y están todos los del programa arquitectónico? | Fuente: Convención de ambientes del caso ficticio CSTM (PROPUESTA)" instructions="Active la exportación de cantidades base (Base Quantities) en el software de autoría.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCSPACE</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCAREAMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_SpaceBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>NetFloorArea</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="R06 - Niveles con nombre y elevación" ifcVersion="IFC4" identifier="R06" description="Cada nivel declara su nombre y su elevación. | Responde a PIR-03: ¿Qué niveles y elevaciones conforman el bloque asistencial, y en qué nivel está cada elemento? | Fuente: Criterio de coordinación del caso (PROPUESTA)" instructions="Asigne nombre y elevación a cada nivel antes de exportar.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCBUILDINGSTOREY</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>Name</simpleValue>
+                    </name>
+                </attribute>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>Elevation</simpleValue>
+                    </name>
+                </attribute>
+            </requirements>
+        </specification>
+        <specification name="R07 - Elementos asignados a un nivel" ifcVersion="IFC4" identifier="R07" description="Cada elemento de arquitectura o estructura está contenido en un nivel. | Responde a PIR-03: ¿Qué niveles y elevaciones conforman el bloque asistencial, y en qué nivel está cada elemento? | Fuente: Criterio de coordinación del caso (PROPUESTA)" instructions="Asigne el elemento a su nivel de referencia. Sin nivel no se puede metrar por piso.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCWALL" />
+                            <xs:enumeration value="IFCWALLSTANDARDCASE" />
+                            <xs:enumeration value="IFCDOOR" />
+                            <xs:enumeration value="IFCWINDOW" />
+                            <xs:enumeration value="IFCSLAB" />
+                            <xs:enumeration value="IFCCOLUMN" />
+                            <xs:enumeration value="IFCBEAM" />
+                            <xs:enumeration value="IFCSTAIR" />
+                            <xs:enumeration value="IFCROOF" />
+                        </xs:restriction>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCBUILDINGSTOREY</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+            </requirements>
+        </specification>
+        <specification name="R08 - Ambientes dentro de un nivel" ifcVersion="IFC4" identifier="R08" description="Cada ambiente forma parte de un nivel. | Responde a PIR-03: ¿Qué niveles y elevaciones conforman el bloque asistencial, y en qué nivel está cada elemento? | Fuente: Criterio de coordinación del caso (PROPUESTA)" instructions="Coloque el ambiente en su nivel. En IFC, los ambientes son parte del nivel (IfcRelAggregates); los muros y puertas están contenidos en él.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCSPACE</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELAGGREGATES" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCBUILDINGSTOREY</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+            </requirements>
+        </specification>
+        <specification name="R09 - Ambientes con gases medicinales definidos" ifcVersion="IFC4" identifier="R09" description="Cada ambiente declara si requiere o no gases medicinales. | Responde a PIR-04: ¿Qué ambientes requieren puntos de gases medicinales? | Fuente: Criterio de coordinación del caso (PROPUESTA)" instructions="Complete el parámetro GasesMedicinales (sí/no) en todos los ambientes. Dejarlo vacío no equivale a 'no'.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCSPACE</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCBOOLEAN" cardinality="required">
+                    <propertySet>
+                        <simpleValue>CSTM_Ambiente</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>GasesMedicinales</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="R10 - Equipos codificados y ubicados en un ambiente" ifcVersion="IFC4" identifier="R10" description="Cada equipo lleva un código EQ-### y está dentro de un ambiente, no suelto en el nivel. | Responde a PIR-05: ¿Qué equipamiento corresponde a cada ambiente? | Fuente: Convención de equipamiento del caso ficticio CSTM (PROPUESTA)" instructions="Codifique el equipo y colóquelo dentro del ambiente que lo usa. Así el listado por ambiente sale del modelo.">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCFURNITURE" />
+                            <xs:enumeration value="IFCELECTRICAPPLIANCE" />
+                            <xs:enumeration value="IFCMEDICALDEVICE" />
+                        </xs:restriction>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCSPACE</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>Name</simpleValue>
+                    </name>
+                    <value>
+                        <xs:restriction base="xs:string">
+                            <xs:pattern value="EQ-[0-9]{3}" />
+                        </xs:restriction>
+                    </value>
+                </attribute>
+            </requirements>
+        </specification>
+        <specification name="R12 - Muros exteriores y portantes identificados" ifcVersion="IFC4" identifier="R12" description="Todo muro declara si es exterior y si es portante. | Responde a PIR-07: ¿Qué muros son exteriores y cuáles son portantes? | Fuente: Criterio de compatibilización arquitectura-estructuras (PROPUESTA)" instructions="Complete IsExternal y LoadBearing en Pset_WallCommon antes de exportar.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="IFCWALL" />
+                            <xs:enumeration value="IFCWALLSTANDARDCASE" />
+                        </xs:restriction>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCBOOLEAN" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_WallCommon</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>IsExternal</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCBOOLEAN" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Pset_WallCommon</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>LoadBearing</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+    </specifications>
+</ids>

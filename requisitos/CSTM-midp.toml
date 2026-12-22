@@ -1,0 +1,375 @@
+# MIDP del caso CSTM · Centro de Salud I-4 Tingo María (ficticio)
+#
+# FUENTE ÚNICA de los entregables: la usan la CLI (regla N02 y --hito), el laboratorio
+# 5.4 (TIDP/MIDP) y la compuerta de aceptación 5.7. Un entregable por paquete de la EDT.
+#
+# CLASE PROPUESTA: programación de un caso ficticio, no de una contratación real.
+# Para armar el MIDP de otro proyecto desde el Formato N° 08 del MEF:
+#     python scripts/importar_mef.py midp Formato-08.xlsx --salida requisitos/MI-midp.toml
+
+[meta]
+proyecto = "CSTM"
+titulo   = "CS I-4 Tingo María - Programa General de Desarrollo de la Información (MIDP)"
+clase    = "PROPUESTA"
+fuente   = "EDT de 29 paquetes del caso ficticio"
+
+[componentes]
+"1.1" = "Gestión del proyecto y de la información BIM"
+"1.2" = "Estudios básicos"
+"1.3" = "Arquitectura"
+"1.4" = "Estructuras"
+"1.5" = "Instalaciones sanitarias"
+"1.6" = "Instalaciones eléctricas y comunicaciones"
+"1.7" = "Instalaciones mecánicas"
+"1.8" = "Equipamiento y mobiliario"
+"1.9" = "Coordinación BIM y compatibilización"
+"1.10" = "Metrados y presupuesto"
+"1.11" = "Cronograma, especificaciones y estudio ambiental"
+
+[[entregable]]
+edt         = "1.1.1"
+componente  = "1.1"
+titulo      = "Acta de constitución y plan de trabajo"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0003"
+disciplina  = "Z"
+responsable = "Director del proyecto"
+hito        = "H-01"
+dias        = 5
+formato     = "PDF"
+loin        = "Documental"
+
+[[entregable]]
+edt         = "1.1.2"
+componente  = "1.1"
+titulo      = "BEP contractual, matriz de responsabilidades y MIDP"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0004"
+disciplina  = "Z"
+responsable = "Gestor BIM"
+hito        = "H-01"
+dias        = 10
+formato     = "PDF + XLSX"
+loin        = "Documental"
+
+[[entregable]]
+edt         = "1.1.3"
+componente  = "1.1"
+titulo      = "Configuración del EDC y prueba de interoperabilidad"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0005"
+disciplina  = "Z"
+responsable = "Gestor BIM"
+hito        = "H-01"
+dias        = 5
+formato     = "PDF + IFC"
+loin        = "Piloto IFC/IDS"
+
+[[entregable]]
+edt         = "1.1.4"
+componente  = "1.1"
+titulo      = "Informes de avance y control de cambios"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0006"
+disciplina  = "Z"
+responsable = "Director del proyecto"
+hito        = "H-07"
+dias        = 140
+formato     = "PDF"
+loin        = "Seguimiento"
+
+[[entregable]]
+edt         = "1.1.5"
+componente  = "1.1"
+titulo      = "Cierre y archivo de la información"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0007"
+disciplina  = "Z"
+responsable = "Gestor BIM"
+hito        = "H-08"
+dias        = 11
+formato     = "PDF + ZIP/EDC"
+loin        = "Archivo PIM"
+
+[[entregable]]
+edt         = "1.2.1"
+componente  = "1.2"
+titulo      = "Levantamiento topográfico"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-G-0001"
+disciplina  = "G"
+responsable = "Topógrafo"
+hito        = "H-02"
+dias        = 10
+formato     = "PDF + LandXML"
+loin        = "Curvas c/0.50 m"
+
+[[entregable]]
+edt         = "1.2.2"
+componente  = "1.2"
+titulo      = "Estudio de mecánica de suelos"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-G-0002"
+disciplina  = "G"
+responsable = "Ing. geotécnico"
+hito        = "H-02"
+dias        = 20
+formato     = "PDF"
+loin        = "6 calicatas INACAL"
+
+[[entregable]]
+edt         = "1.2.3"
+componente  = "1.2"
+titulo      = "Modelo de condiciones existentes"
+contenedor  = "CSTM-CONS-ZZ-ZZ-M3-G-0001"
+disciplina  = "G"
+responsable = "Coordinador BIM"
+hito        = "H-02"
+dias        = 5
+formato     = "IFC 4"
+loin        = "Base georreferenciada"
+
+[[entregable]]
+edt         = "1.3.1"
+componente  = "1.3"
+titulo      = "Anteproyecto y validación con usuarios"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-A-0001"
+disciplina  = "A"
+responsable = "Arquitecto proyectista"
+hito        = "H-03"
+dias        = 25
+formato     = "IFC 4 + PDF"
+loin        = "Ambientes UPSS y áreas"
+
+[[entregable]]
+edt         = "1.3.2"
+componente  = "1.3"
+titulo      = "Proyecto arquitectónico definitivo"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-A-0002"
+disciplina  = "A"
+responsable = "Arquitecto proyectista"
+hito        = "H-04"
+dias        = 40
+formato     = "IFC 4 + PDF"
+loin        = "Acabados y carpintería"
+
+[[entregable]]
+edt         = "1.3.3"
+componente  = "1.3"
+titulo      = "Señalética, seguridad y evacuación"
+contenedor  = "CSTM-CONS-B01-ZZ-DR-A-0002"
+disciplina  = "A"
+responsable = "Arquitecto proyectista"
+hito        = "H-04"
+dias        = 15
+formato     = "PDF"
+loin        = "RNE A.130"
+
+[[entregable]]
+edt         = "1.4.1"
+componente  = "1.4"
+titulo      = "Análisis y diseño sismorresistente"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-S-0001"
+disciplina  = "S"
+responsable = "Ing. estructural"
+hito        = "H-04"
+dias        = 30
+formato     = "PDF"
+loin        = "Memoria E.030"
+
+[[entregable]]
+edt         = "1.4.2"
+componente  = "1.4"
+titulo      = "Modelo estructural y planos"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-S-0001"
+disciplina  = "S"
+responsable = "Ing. estructural"
+hito        = "H-04"
+dias        = 20
+formato     = "IFC 4 + PDF"
+loin        = "Secciones y refuerzo"
+
+[[entregable]]
+edt         = "1.5.1"
+componente  = "1.5"
+titulo      = "Agua, desagüe y drenaje pluvial"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-P-0001"
+disciplina  = "P"
+responsable = "Ing. sanitario"
+hito        = "H-04"
+dias        = 25
+formato     = "IFC 4 + PDF"
+loin        = "Diámetros y pendientes"
+
+[[entregable]]
+edt         = "1.5.2"
+componente  = "1.5"
+titulo      = "Sistema contra incendios"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-P-0002"
+disciplina  = "P"
+responsable = "Ing. sanitario"
+hito        = "H-04"
+dias        = 15
+formato     = "IFC 4 + PDF"
+loin        = "Red y gabinetes"
+
+[[entregable]]
+edt         = "1.6.1"
+componente  = "1.6"
+titulo      = "Máxima demanda, tableros y grupo electrógeno"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-E-0001"
+disciplina  = "E"
+responsable = "Ing. electricista"
+hito        = "H-04"
+dias        = 25
+formato     = "IFC 4 + PDF"
+loin        = "Circuitos y cargas"
+
+[[entregable]]
+edt         = "1.6.2"
+componente  = "1.6"
+titulo      = "Comunicaciones y cableado estructurado"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-E-0002"
+disciplina  = "E"
+responsable = "Ing. electricista"
+hito        = "H-04"
+dias        = 15
+formato     = "IFC 4 + PDF"
+loin        = "Puntos y llamada enfermera"
+
+[[entregable]]
+edt         = "1.7.1"
+componente  = "1.7"
+titulo      = "Gases medicinales"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-M-0001"
+disciplina  = "M"
+responsable = "Ing. mecánico"
+hito        = "H-04"
+dias        = 25
+formato     = "IFC 4 + PDF"
+loin        = "Oxígeno y vacío"
+
+[[entregable]]
+edt         = "1.7.2"
+componente  = "1.7"
+titulo      = "Climatización y ventilación"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-M-0002"
+disciplina  = "M"
+responsable = "Ing. mecánico"
+hito        = "H-04"
+dias        = 20
+formato     = "IFC 4 + PDF"
+loin        = "Ductos y caudales"
+
+[[entregable]]
+edt         = "1.8.1"
+componente  = "1.8"
+titulo      = "Equipamiento médico"
+contenedor  = "CSTM-CONS-B01-ZZ-M3-Y-0001"
+disciplina  = "Y"
+responsable = "Esp. en equipamiento"
+hito        = "H-04"
+dias        = 20
+formato     = "IFC 4 + XLSX"
+loin        = "Código y acometidas"
+
+[[entregable]]
+edt         = "1.8.2"
+componente  = "1.8"
+titulo      = "Mobiliario clínico y administrativo"
+contenedor  = "CSTM-CONS-B01-ZZ-SH-Y-0001"
+disciplina  = "Y"
+responsable = "Esp. en equipamiento"
+hito        = "H-04"
+dias        = 10
+formato     = "XLSX + PDF"
+loin        = "Listado por ambiente"
+
+[[entregable]]
+edt         = "1.9.1"
+componente  = "1.9"
+titulo      = "Modelo federado multidisciplinario"
+contenedor  = "CSTM-CONS-ZZ-ZZ-M3-Z-0001"
+disciplina  = "Z"
+responsable = "Coordinador BIM"
+hito        = "H-05"
+dias        = 10
+formato     = "IFC 4"
+loin        = "Federación integral"
+
+[[entregable]]
+edt         = "1.9.2"
+componente  = "1.9"
+titulo      = "Detección y resolución de interferencias"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0001"
+disciplina  = "Z"
+responsable = "Coordinador BIM"
+hito        = "H-05"
+dias        = 20
+formato     = "BCF + PDF"
+loin        = "0 críticas abiertas"
+
+[[entregable]]
+edt         = "1.9.3"
+componente  = "1.9"
+titulo      = "Compatibilización final"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0008"
+disciplina  = "Z"
+responsable = "Gestor BIM"
+hito        = "H-05"
+dias        = 10
+formato     = "PDF"
+loin        = "Acta de compatibilización"
+
+[[entregable]]
+edt         = "1.10.1"
+componente  = "1.10"
+titulo      = "Metrados desde el modelo"
+contenedor  = "CSTM-CONS-ZZ-ZZ-SH-Q-0001"
+disciplina  = "Q"
+responsable = "Ing. de costos"
+hito        = "H-06"
+dias        = 8
+formato     = "XLSX + PDF"
+loin        = "Trazable a IFC"
+
+[[entregable]]
+edt         = "1.10.2"
+componente  = "1.10"
+titulo      = "Presupuesto, APU y fórmula polinómica"
+contenedor  = "CSTM-CONS-ZZ-ZZ-SH-Q-0002"
+disciplina  = "Q"
+responsable = "Ing. de costos"
+hito        = "H-06"
+dias        = 10
+formato     = "XLSX + PDF"
+loin        = "Partidas y APU"
+
+[[entregable]]
+edt         = "1.11.1"
+componente  = "1.11"
+titulo      = "Cronograma de obra"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0002"
+disciplina  = "Z"
+responsable = "Director del proyecto"
+hito        = "H-06"
+dias        = 5
+formato     = "PDF + MPP"
+loin        = "Ruta crítica"
+
+[[entregable]]
+edt         = "1.11.2"
+componente  = "1.11"
+titulo      = "Especificaciones técnicas"
+contenedor  = "CSTM-CONS-ZZ-ZZ-SP-Z-0001"
+disciplina  = "Z"
+responsable = "Especialistas"
+hito        = "H-06"
+dias        = 10
+formato     = "PDF"
+loin        = "Por especialidad"
+
+[[entregable]]
+edt         = "1.11.3"
+componente  = "1.11"
+titulo      = "Estudio ambiental, EVAR y factibilidades"
+contenedor  = "CSTM-CONS-ZZ-ZZ-RP-Z-0009"
+disciplina  = "Z"
+responsable = "Esp. ambiental"
+hito        = "H-06"
+dias        = 45
+formato     = "PDF"
+loin        = "Certificación y factib."

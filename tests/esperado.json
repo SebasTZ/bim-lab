@@ -1,0 +1,11 @@
+{
+  "_comentario": "Reglas que incumple cada modelo de muestra. Lo comprueban pytest (CLI) y web/pruebas/navegador.mjs (Pyodide): si divergen, la web y la terminal dejaron de decir lo mismo.",
+  "lab.toml": {
+    "LAB01-STZ-ZZ-01-M3-A-0001.ifc": [],
+    "modelo_final_v2.ifc": ["N01", "R01", "R03", "R04", "R06", "R07"]
+  },
+  "proyectos/CSTM.toml": {
+    "CSTM-CONS-B01-ZZ-M3-A-0001.ifc": [],
+    "CSTM-CONS-B01-ZZ-M3-A-0002.ifc": ["R02", "R04", "R05", "R07", "R09", "R10", "R11", "R12"]
+  }
+}
