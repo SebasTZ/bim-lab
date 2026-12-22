@@ -13,7 +13,7 @@ interface Props {
 const {
   pestana,
   tituloPagina,
-  descripcion = "Gobierno de cartera de inversiones públicas Invierte.pe con enfoque PMO-BIM, ISO 19650 y Lean–Ágil (caso GORE Huánuco 2026).",
+  descripcion = "Gobierno de cartera de inversiones públicas Invierte.pe con enfoque PMO-BIM, ISO 19650 y Lean–Ágil (cartera de ejercicio).",
   clase = "DIDACTICO",
   ancho = "normal",
 } = Astro.props;
@@ -39,15 +39,19 @@ const pestanas = [
         {CLASE_INFO[clase].etiqueta}
       </span>
     </div>
-    <h1>PMO-BIM · Gobierno de Cartera GORE Huánuco 2026</h1>
+    <h1>PMO-BIM · Gobierno de una cartera regional</h1>
     <p class="resumen">
-      De la gestión de información de un proyecto (actividades 5.1 a 5.8) al gobierno integral de una cartera regional
-      de 12 inversiones públicas Invierte.pe: valor público, alertas predictivas, geo-inversión 3D, simulación Monte Carlo,
+      De la gestión de información de un proyecto (actividades 5.1 a 5.8) al gobierno integral de una cartera
+      de 12 inversiones públicas con el ciclo Invierte.pe: valor público, alertas predictivas, geo-inversión 3D, simulación Monte Carlo,
       ROI y reportes ejecutivos de Alta Dirección.
     </p>
     <p class="creditos-curso">
-      <strong>Elaborado por:</strong> Ing. Juan Sebastian Trujillo Zevallos · <strong>Facilitador:</strong> Ing. Lenin Marquez ·
-      <strong>Dataset base:</strong> <code>PDP-GOREHCO-CUR4-MAT-BIM-M03-M04-001.xlsx</code>
+      <strong>Elaborado por:</strong> Ing. Juan Sebastian Trujillo Zevallos · <strong>Facilitador:</strong> Ing. Lenin Marquez ·{" "}
+      <strong>Curso:</strong> BIM GORE Huánuco 2026
+    </p>
+    <p class="aviso-datos" role="note">
+      <strong>Datos de ejercicio.</strong> Los nombres y códigos de las 12 inversiones son ficticios. No es información oficial del Gobierno
+      Regional de Huánuco y no debe usarse para conocer el estado de ninguna obra.
     </p>
   </header>
 
@@ -104,6 +108,7 @@ const pestanas = [
   h1 { font-size: clamp(1.65rem, 3.6vw, 2.3rem); margin: 0 0 0.6rem; }
   .resumen { margin: 0 0 0.5rem; color: var(--tinta-2); font-size: 1rem; }
   .creditos-curso { margin: 0; font-size: 0.86rem; color: var(--tinta-2); }
+  .aviso-datos { margin: 0.9rem 0 0; padding: 0.6rem 0.85rem; border-left: 5px solid var(--aviso); border-radius: 4px; background: var(--aviso-fondo); color: var(--tinta); font-size: 0.94rem; }
 
   .pestanas {
     display: flex;

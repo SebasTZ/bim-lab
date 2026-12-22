@@ -8,7 +8,7 @@ export const PRACTICA_PMO_GOREHCO: Ejercicio[] = [
     enunciado:
       "En la cartera de 12 proyectos, dos inversiones reportan semáforo oficial «Verde», pero su bitácora de las últimas 3 semanas revela un cambio de alcance no formalizado. Selecciona el fragmento que evidencia ese riesgo oculto.",
     clase: "DIDACTICO",
-    contexto: "Matriz 4 · CUI 2542119 (Centro de Salud Llata · Preinversión · Semáforo reportado: Verde)",
+    contexto: "Matriz 4 · CUI 9900003 (Centro de Salud Caso 03 · Preinversión · Semáforo reportado: Verde)",
     fragmentos: [
       {
         id: "f1",
@@ -37,7 +37,7 @@ export const PRACTICA_PMO_GOREHCO: Ejercicio[] = [
     ],
     explicacion:
       "Modificar planos sin actualizar el PMF ni el presupuesto introduce un cambio de alcance no controlado (scope creep). Aunque el avance y plazo figuren en Verde, la PMO debe recalcularlo a alerta de «Falso Verde» y exigir control de cambios en el CDE antes de declarar la viabilidad.",
-    fuente: "Dataset PDP-GOREHCO-CUR4-MAT-BIM-M03-M04-001 (Matriz 4) · Control de cambios ISO 19650",
+    fuente: "Dataset de ejercicio del curso (Matriz 4) · Control de cambios ISO 19650",
   },
   {
     id: "pmo-e2",
@@ -70,7 +70,7 @@ export const PRACTICA_PMO_GOREHCO: Ejercicio[] = [
     tipo: "elegir",
     titulo: "Interpretar correctamente el CPI y la brecha físico-financiera",
     enunciado:
-      "En la Matriz 1, el proyecto CUI 2538902 (Carretera HU-108, etapa Transición de Preinversión a ET) tiene 100 % de avance físico y 15 % de avance financiero (brecha +85 % y relación físico/financiero = 6,67). ¿Qué indica realmente esta cifra?",
+      "En la Matriz 1, el proyecto CUI 9900004 (carretera Caso 04, etapa Transición de Preinversión a ET) tiene 100 % de avance físico y 15 % de avance financiero (brecha +85 % y relación físico/financiero = 6,67). ¿Qué indica realmente esta cifra?",
     clase: "DIDACTICO",
     opciones: [
       {
@@ -89,7 +89,7 @@ export const PRACTICA_PMO_GOREHCO: Ejercicio[] = [
     correcta: "b",
     explicacion:
       "Un cociente físico/financiero muy alto en etapas tempranas no significa ahorro: evidencia un cuello de botella administrativo (48 días en cola en Abastecimiento/OEC y 28 días sin coordinador para TDR), con insumos asfálticos desactualizados más de 14 meses.",
-    fuente: "Dataset PDP-GOREHCO (Matrices 1, 2, 3 y 4 · CUI 2538902)",
+    fuente: "Dataset de ejercicio del curso (Matrices 1, 2, 3 y 4 · CUI 9900004)",
   },
   {
     id: "pmo-e4",
@@ -127,7 +127,7 @@ export const PRACTICA_PMO_GOREHCO: Ejercicio[] = [
     ],
     explicacion:
       "De los 761 días de Lead Time acumulado en subprocesos críticos, solo 193 días son tiempo activo de ingeniería/gestión (25,4 %) y 560 días corresponden a bloqueos administrativos (73,6 %), con sobrecarga severa en Estudios y Liquidaciones.",
-    fuente: "Dataset PDP-GOREHCO (Matrices 5 y 6)",
+    fuente: "Dataset de ejercicio del curso (Matrices 5 y 6)",
   },
   {
     id: "pmo-e5",

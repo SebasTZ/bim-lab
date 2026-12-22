@@ -21,7 +21,7 @@ const perspectivaEntidad = {
     "Plan de Despliegue Institucional PMO-BIM y Flyers verificados (PNG).",
   ],
   riesgos: [
-    "Confiar en semáforos reportados manualmente sin cruzarlos con bitácoras (Falsos Verdes como CUI 2542119 y 2495003).",
+    "Confiar en semáforos reportados manualmente sin cruzarlos con bitácoras (Falsos Verdes como CUI 9900003 y 9900010).",
     "Mantener 73,6 % del tiempo de ciclo atrapado en colas administrativas (Contabilidad, OEC, GRPPAT) sin trazabilidad CDE/BCF.",
   ],
 };
@@ -128,7 +128,7 @@ const fuentes = [
 <PmoLayout
   pestana="teoria"
   tituloPagina="Teoría"
-  descripcion="Marco conceptual y metodología del Tablero de Control PMO-BIM para la cartera Invierte.pe del GORE Huánuco."
+  descripcion="Marco conceptual y metodología del Tablero de Control PMO-BIM para una cartera de ejercicio de 12 inversiones Invierte.pe."
   clase="DIDACTICO"
 >
   <section class="ficha-grid" aria-label="Resumen operativo del módulo PMO-BIM">
@@ -158,7 +158,7 @@ const fuentes = [
   <section class="panel bloque-docs" aria-labelledby="titulo-matrices">
     <h2 id="titulo-matrices">Arquitectura de datos: las 6 matrices base y los supuestos BIM</h2>
     <p class="nota">
-      El tablero separa rigurosamente los hechos tomados del libro <code>PDP-GOREHCO-CUR4-MAT-BIM-M03-M04-001.xlsx</code> de los supuestos referenciales que completan el análisis financiero y BIM.
+      El tablero separa rigurosamente los datos tomados del libro del curso <code>PDP-GOREHCO-CUR4-MAT-BIM-M03-M04-001.xlsx</code> de los supuestos referenciales que completan el análisis financiero y BIM.
     </p>
     <div class="tabla-wrap">
       <table>
@@ -211,10 +211,10 @@ const fuentes = [
         <strong><code>SPI(t) = Plazo planificado / Plazo real</code>:</strong> mide eficiencia de plazo. Un valor por debajo de <code>0,88</code> dispara alerta temprana roja y por debajo de <code>0,75</code> coloca el proyecto en estado crítico.
       </li>
       <li>
-        <strong><code>CPI ≈ Avance físico / Avance financiero</code>:</strong> en obra refleja cuánto avance físico se obtiene por cada sol devengado; pero en estudios o transición (como <code>CUI 2538902</code>: 100 % físico vs. 15 % financiero, CPI = 6,67) advierte <strong>subejecución financiera por retención administrativa</strong>, no eficiencia de gasto.
+        <strong><code>CPI ≈ Avance físico / Avance financiero</code>:</strong> en obra refleja cuánto avance físico se obtiene por cada sol devengado; pero en estudios o transición (como <code>CUI 9900004</code>: 100 % físico vs. 15 % financiero, CPI = 6,67) advierte <strong>subejecución financiera por retención administrativa</strong>, no eficiencia de gasto.
       </li>
       <li>
-        <strong>Falsos Verdes (Matriz 4):</strong> un proyecto puede reportar «Verde» en plazo y avance mientras su bitácora revela cambios de alcance sin sustento presupuestal (<code>CUI 2542119</code> y <code>CUI 2495003</code>). El centro de alertas los detecta automáticamente.
+        <strong>Falsos Verdes (Matriz 4):</strong> un proyecto puede reportar «Verde» en plazo y avance mientras su bitácora revela cambios de alcance sin sustento presupuestal (<code>CUI 9900003</code> y <code>CUI 9900010</code>). El centro de alertas los detecta automáticamente.
       </li>
     </ul>
 

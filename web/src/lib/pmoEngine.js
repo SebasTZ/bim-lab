@@ -27,57 +27,57 @@ const G = {...G_DEFAULT};
 
 /* Supuestos por proyecto (no figuran en el Excel): monto, población, indicadores BIM */
 const SUP_DEFAULT = {
- 2541011:{monto:12.5, pob:1280,  tipo:'edificio',  madurez:1.0, eir:74, lod:'LOD 200', cierreBrecha:62, saneo:['Observado: acta comunal pendiente',40], lod200:72, cde:[14,6,3,1]},
- 2541084:{monto:18.0, pob:3400,  tipo:'canal',     madurez:0.8, eir:58, lod:'LOD 200', cierreBrecha:48, saneo:['En trámite: acreditación hídrica ANA',55], lod200:58, cde:[19,4,2,0]},
- 2542119:{monto:24.0, pob:18500, tipo:'salud',     madurez:1.4, eir:88, lod:'LOD 200', cierreBrecha:71, saneo:['Saneado (SUNARP inscrito)',100], lod200:88, cde:[9,8,6,2], desbloq:'Viabilidad: costos de equipamiento actualizados'},
- 2538902:{monto:85.0, pob:42000, tipo:'carretera', madurez:1.1, eir:81, lod:'LOD 200', cierreBrecha:55, saneo:['Saneado; derecho de vía parcial',80], lod200:81, cde:[11,7,4,1]},
- 2519440:{monto:32.0, pob:65000, tipo:'puente',    madurez:1.6, eir:79, lod:'LOD 350', comp3d:68, clash:[214,171,6], metrados:91, bcf:[18,21], cde:[22,12,7,2]},
- 2520315:{monto:9.5,  pob:8500,  tipo:'turismo',   madurez:1.8, eir:94, lod:'LOD 350', comp3d:82, clash:[96,90,0],  metrados:95, bcf:[6,9],   cde:[10,9,8,3], desbloq:'Opinión SERNANP subsanada'},
- 2524890:{monto:28.0, pob:6200,  tipo:'defensa',   madurez:1.3, eir:71, lod:'LOD 300', comp3d:61, clash:[158,112,4], metrados:87, bcf:[11,14], cde:[18,9,5,1]},
- 2489102:{monto:145.0,pob:120000,tipo:'carretera', madurez:1.2, eir:76, lod:'LOD 400', clash:[64,51,3], ppc:[78,74,70,66,62,58,64,61], adic:0.118, av4d:0.66, cde:[31,18,22,6]},
- 2491550:{monto:96.0, pob:760000,tipo:'salud',     madurez:1.9, eir:94, lod:'LOD 400', clash:[132,124,1], ppc:[82,79,76,73,71,77,74,72], adic:0.042, av4d:0.80, cde:[27,21,25,9]},
- 2495003:{monto:54.0, pob:38000, tipo:'torre',     madurez:1.5, eir:89, lod:'LOD 400', clash:[22,22,0], ppc:[84,86,81,88,85,83,87,82], adic:0.015, av4d:0.92, cde:[12,10,18,7], desbloq:'Pase de fibra liberado por mesa de diálogo'},
- 2410234:{monto:22.0, pob:15000, tipo:'carretera', madurez:0.6, eir:41, lod:'LOD 500', asbuilt:35, cobie:20, saldo:0.88, f09:'No registrado', cde:[6,3,2,4]},
- 2415889:{monto:2.8,  pob:4800,  tipo:'losa',      madurez:0.9, eir:63, lod:'LOD 500', asbuilt:70, cobie:55, saldo:0.056, f09:'En revisión UEI', cde:[4,4,5,3]}
+ 9900001:{monto:12.5, pob:1280,  tipo:'edificio',  madurez:1.0, eir:74, lod:'LOD 200', cierreBrecha:62, saneo:['Observado: acta comunal pendiente',40], lod200:72, cde:[14,6,3,1]},
+ 9900002:{monto:18.0, pob:3400,  tipo:'canal',     madurez:0.8, eir:58, lod:'LOD 200', cierreBrecha:48, saneo:['En trámite: acreditación hídrica ANA',55], lod200:58, cde:[19,4,2,0]},
+ 9900003:{monto:24.0, pob:18500, tipo:'salud',     madurez:1.4, eir:88, lod:'LOD 200', cierreBrecha:71, saneo:['Saneado (SUNARP inscrito)',100], lod200:88, cde:[9,8,6,2], desbloq:'Viabilidad: costos de equipamiento actualizados'},
+ 9900004:{monto:85.0, pob:42000, tipo:'carretera', madurez:1.1, eir:81, lod:'LOD 200', cierreBrecha:55, saneo:['Saneado; derecho de vía parcial',80], lod200:81, cde:[11,7,4,1]},
+ 9900005:{monto:32.0, pob:65000, tipo:'puente',    madurez:1.6, eir:79, lod:'LOD 350', comp3d:68, clash:[214,171,6], metrados:91, bcf:[18,21], cde:[22,12,7,2]},
+ 9900006:{monto:9.5,  pob:8500,  tipo:'turismo',   madurez:1.8, eir:94, lod:'LOD 350', comp3d:82, clash:[96,90,0],  metrados:95, bcf:[6,9],   cde:[10,9,8,3], desbloq:'Opinión SERNANP subsanada'},
+ 9900007:{monto:28.0, pob:6200,  tipo:'defensa',   madurez:1.3, eir:71, lod:'LOD 300', comp3d:61, clash:[158,112,4], metrados:87, bcf:[11,14], cde:[18,9,5,1]},
+ 9900008:{monto:145.0,pob:120000,tipo:'carretera', madurez:1.2, eir:76, lod:'LOD 400', clash:[64,51,3], ppc:[78,74,70,66,62,58,64,61], adic:0.118, av4d:0.66, cde:[31,18,22,6]},
+ 9900009:{monto:96.0, pob:760000,tipo:'salud',     madurez:1.9, eir:94, lod:'LOD 400', clash:[132,124,1], ppc:[82,79,76,73,71,77,74,72], adic:0.042, av4d:0.80, cde:[27,21,25,9]},
+ 9900010:{monto:54.0, pob:38000, tipo:'torre',     madurez:1.5, eir:89, lod:'LOD 400', clash:[22,22,0], ppc:[84,86,81,88,85,83,87,82], adic:0.015, av4d:0.92, cde:[12,10,18,7], desbloq:'Pase de fibra liberado por mesa de diálogo'},
+ 9900011:{monto:22.0, pob:15000, tipo:'carretera', madurez:0.6, eir:41, lod:'LOD 500', asbuilt:35, cobie:20, saldo:0.88, f09:'No registrado', cde:[6,3,2,4]},
+ 9900012:{monto:2.8,  pob:4800,  tipo:'losa',      madurez:0.9, eir:63, lod:'LOD 500', asbuilt:70, cobie:55, saldo:0.056, f09:'En revisión UEI', cde:[4,4,5,3]}
 };
 const SUP = JSON.parse(JSON.stringify(SUP_DEFAULT));
 
 /* Registro de riesgos BIM (analizado a partir de la Matriz 4 – bitácora narrativa) */
 const RISK_DEFAULT = {
- 2541011:{r:'Nueva directiva comunal desconoce la cesión del terreno y pide compensación', p:4,i:4, exp:0.6, cat:'Legal / social',
+ 9900001:{r:'Nueva directiva comunal desconoce la cesión del terreno y pide compensación', p:4,i:4, exp:0.6, cat:'Legal / social',
    mit:'Saneamiento GIS-BIM: polígono georreferenciado del predio y acta con coordenadas UTM firmada en asamblea', resp:'Jefe de UF – GRDS + Procuraduría Pública Regional',
    dec:'Autorizar negociación de compensación o terreno alternativo', ops:['A) Convenio de compensación con la comunidad (S/ 0.12 M) vía Procuraduría','B) Evaluar terreno municipal alternativo y reformular localización'], tipoD:'Legal'},
- 2541084:{r:'Cotas de captación inconsistentes: riesgo de reformular el planteamiento técnico', p:5,i:4, exp:1.8, cat:'Técnico',
+ 9900002:{r:'Cotas de captación inconsistentes: riesgo de reformular el planteamiento técnico', p:5,i:4, exp:1.8, cat:'Técnico',
    mit:'Levantamiento topográfico con dron + modelo digital de terreno federado con el diseño hidráulico', resp:'Jefe de UF – GRDE',
    dec:'Aplicar penalidad y exigir reemplazo del especialista hidráulico', ops:['A) Requerir reemplazo del especialista en 5 días y nuevo levantamiento a cargo del consultor','B) Resolver contrato y reconvocar con TDR que exija entregables BIM LOD 200'], tipoD:'Administrativo'},
- 2542119:{r:'Falso verde: se incorporó banco de sangre sin actualizar PMF ni presupuesto', p:4,i:3, exp:2.4, cat:'Alcance',
+ 9900003:{r:'Falso verde: se incorporó banco de sangre sin actualizar PMF ni presupuesto', p:4,i:3, exp:2.4, cat:'Alcance',
    mit:'Control de cambios en el CDE: toda modificación de alcance requiere ficha de cambio aprobada y actualización del EIR', resp:'Jefe de UF – GRDS / DIRESA',
    dec:'Decidir si el banco de sangre entra en este PI o en uno nuevo', ops:['A) Retirar el ambiente y declarar viabilidad con el alcance original','B) Actualizar PMF y presupuesto antes de la declaración de viabilidad (+30 días)'], tipoD:'Presupuestal'},
- 2538902:{r:'Precios de insumos asfálticos con más de 14 meses de antigüedad', p:4,i:3, exp:6.8, cat:'Costo',
+ 9900004:{r:'Precios de insumos asfálticos con más de 14 meses de antigüedad', p:4,i:3, exp:6.8, cat:'Costo',
    mit:'Actualización paramétrica 5D de partidas de asfalto enlazada a índices INEI', resp:'Subgerente de Estudios – GRI',
    dec:'Asignar costista y aprobar TDR del expediente', ops:['A) Destacar un ingeniero de costos de Obras por 30 días','B) Contratar servicio de costos por terceros (orden de servicio)'], tipoD:'Administrativo'},
- 2519440:{r:'Consultor anuncia resolución de contrato por demora en absolver interferencias eléctricas', p:4,i:5, exp:3.2, cat:'Contractual',
+ 9900005:{r:'Consultor anuncia resolución de contrato por demora en absolver interferencias eléctricas', p:4,i:5, exp:3.2, cat:'Contractual',
    mit:'Clash detection con redes eléctricas existentes y absolución de consultas vía BCF con SLA de 5 días', resp:'Subgerente de Estudios – GRI',
    dec:'Absolver consultas pendientes y coordinar con Electrocentro', ops:['A) Mesa técnica con la concesionaria eléctrica en 72 h y absolución formal','B) Ampliación de plazo al consultor sin gastos generales'], tipoD:'Legal'},
- 2520315:{r:'Plazo contractual del consultor vence sin iniciar el estudio de impacto vial', p:4,i:3, exp:0.5, cat:'Plazo',
+ 9900006:{r:'Plazo contractual del consultor vence sin iniciar el estudio de impacto vial', p:4,i:3, exp:0.5, cat:'Plazo',
    mit:'Ruta crítica 4D con hitos de permisos (SERNANP, Cultura) visibles en el cronograma federado', resp:'Coordinador de Estudios – GRDE',
    dec:'Aprobar ampliación o adenda del estudio vial', ops:['A) Adenda de 30 días con entregable vial priorizado','B) Ejecutar el estudio vial con personal de la entidad'], tipoD:'Administrativo'},
- 2524890:{r:'Erosión de 80 m de ribera deja desactualizada la topografía del expediente', p:5,i:4, exp:4.2, cat:'Técnico',
+ 9900007:{r:'Erosión de 80 m de ribera deja desactualizada la topografía del expediente', p:5,i:4, exp:4.2, cat:'Técnico',
    mit:'Actualización con LiDAR/dron y modelo hidráulico federado; certificación presupuestal por etapas', resp:'Subgerente de Estudios – GRI / GRPPAT',
    dec:'Emitir certificación presupuestal para actualizar el expediente', ops:['A) CCP inmediata por S/ 0.35 M para actualización topográfica y de costos','B) Declarar situación de emergencia por peligro inminente (ruta normativa)'], tipoD:'Presupuestal'},
- 2489102:{r:'Frente paralizado: conflicto con sindicato y falta de explosivos (permiso SUCAMEC)', p:5,i:5, exp:14.5, cat:'Ejecución',
+ 9900008:{r:'Frente paralizado: conflicto con sindicato y falta de explosivos (permiso SUCAMEC)', p:5,i:5, exp:14.5, cat:'Ejecución',
    mit:'Last Planner: análisis de restricciones a 6 semanas y replanificación 4D de frentes alternos', resp:'Subgerente de Obras – GRI / Supervisión',
    dec:'Habilitar frentes alternos y gestionar permisos', ops:['A) Mesa de diálogo laboral con la Gerencia de Trabajo y priorizar frente km 14–16','B) Exigir al contratista plan de recuperación con penalidad diferida'], tipoD:'Administrativo'},
- 2491550:{r:'Equipos biomédicos sin acometida trifásica: vencimiento de garantías sin pruebas', p:4,i:4, exp:7.7, cat:'Interfaz MEP',
+ 9900009:{r:'Equipos biomédicos sin acometida trifásica: vencimiento de garantías sin pruebas', p:4,i:4, exp:7.7, cat:'Interfaz MEP',
    mit:'Compatibilización 3D MEP–equipamiento y protocolo de pruebas en vacío en el modelo 4D', resp:'Subgerente de Obras – GRI / DIRESA',
    dec:'Aprobar adicional eléctrico o adelantar subestación', ops:['A) Prestación adicional para acometida trifásica estabilizada (≈2% del monto)','B) Solicitar al proveedor extensión de garantía por almacenamiento'], tipoD:'Presupuestal'},
- 2495003:{r:'Falso verde: reubicación verbal de 2 nodos fuera del expediente', p:3,i:3, exp:1.1, cat:'Alcance',
+ 9900010:{r:'Falso verde: reubicación verbal de 2 nodos fuera del expediente', p:3,i:3, exp:1.1, cat:'Alcance',
    mit:'Formalizar el cambio mediante ficha de cambio en el CDE y evaluación de impacto en costo y plazo', resp:'Coordinador de Obras – GRDE',
    dec:'Formalizar o rechazar el cambio de ubicación', ops:['A) Tramitar modificación con informe técnico y deductivo vinculado','B) Mantener ubicación del expediente y comunicar al municipio'], tipoD:'Administrativo'},
- 2410234:{r:'OCI solicita informe y no se ubican 3 facturas originales de supervisión', p:4,i:4, exp:0.9, cat:'Control',
+ 9900011:{r:'OCI solicita informe y no se ubican 3 facturas originales de supervisión', p:4,i:4, exp:0.9, cat:'Control',
    mit:'Expediente digital de liquidación en el CDE con trazabilidad de comprobantes y conciliación SIAF', resp:'Responsable de Liquidaciones – GRI / Jefe de Contabilidad',
    dec:'Conformar comisión de conciliación contable', ops:['A) Comisión mixta Contabilidad–UEI con plazo de 15 días','B) Solicitar copias certificadas a SUNAT y al supervisor'], tipoD:'Administrativo'},
- 2415889:{r:'Contratista inhabilitado sin levantar observaciones de recepción', p:5,i:3, exp:0.15, cat:'Contractual',
+ 9900012:{r:'Contratista inhabilitado sin levantar observaciones de recepción', p:5,i:3, exp:0.15, cat:'Contractual',
    mit:'Ejecutar garantía de fiel cumplimiento y registrar el estado as-built en el modelo LOD 500', resp:'Responsable de Liquidaciones – GRI',
    dec:'Ejecutar garantías y levantar observaciones por administración directa', ops:['A) Ejecutar carta fianza y subsanar con personal de la entidad','B) Liquidar de oficio con las observaciones valorizadas'], tipoD:'Legal'}
 };
@@ -393,8 +393,8 @@ function renderMap(){
   DATA.provincias.forEach(pr => inv[pr.nombre] = sum(P.filter(p=>p.provincia===pr.nombre), p=>p.monto));
   const breaks = [0, 10, 30, 60, 100, 150, 1e9];
   const col = v => v <= 0 ? SEQ[0] : SEQ[breaks.findIndex((b,i) => v > b && v <= breaks[i+1]) + 1] || SEQ[6];
-  // Pequeño desplazamiento visual solo para evitar solape exacto de pines muy cercanos en Tingo María
-  const pinXY = p => p.cui === 2541011 ? [p.xy[0]+3, p.xy[1]-3] : p.cui === 2520315 ? [p.xy[0]-3, p.xy[1]+3] : p.xy;
+  // Pequeño desplazamiento visual solo para evitar solape exacto de pines muy cercanos
+  const pinXY = p => p.cui === 9900001 ? [p.xy[0]+3, p.xy[1]-3] : p.cui === 9900006 ? [p.xy[0]-3, p.xy[1]+3] : p.xy;
   let g = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-height:520px">`;
   DATA.provincias.forEach(pr => { const n = P.filter(p=>p.provincia===pr.nombre).length;
     g += `<path class="prov ${selProv===pr.nombre?'sel':''}" data-prov="${pr.nombre}" d="${pr.d}" fill="${col(inv[pr.nombre])}" ${tAttr(`<b>Provincia ${pr.nombre}</b><br>Inversión en cartera: S/ ${f1(inv[pr.nombre])} M<br>${n} proyecto(s) · ${f0(pr.ha)} ha<br><i>Clic para inspeccionar</i>`)}/>`; });
@@ -744,7 +744,7 @@ function renderRiesgos(){
 /* =====================================================================
    12. GENERADOR DE FLYERS E INFOGRAFÍAS (PNG 1:1 y 9:16)
    ===================================================================== */
-const FLY = {cui:2491550, metric:'auto', fmt:'1:1', tpl:'institucional'};
+const FLY = {cui:9900009, metric:'auto', fmt:'1:1', tpl:'institucional'};
 function flyerData(){
   const scope = FLY.cui;
   if(String(scope).startsWith('f:') || scope === 'cartera'){
@@ -756,7 +756,7 @@ function flyerData(){
       dias:['−'+f0(K.dias), 'días de paralización evitables', 'gestionando consultas en el Entorno Común de Datos (CDE)'],
       fisico:[pc(K.fis), 'de avance físico ponderado', `SPI(t) ${f2(K.spi)} · CPI ${f2(K.cpi)}`]};
     const key = FLY.metric === 'auto' || !M[FLY.metric] ? (K.ahorro > 0 ? 'ahorro' : 'pob') : FLY.metric;
-    return {tag: k ? 'FASE ' + FASES[k].n + ' · ' + FASES[k].corto.toUpperCase() : 'CARTERA PMO-BIM', title:nm, sub:'Gobierno Regional Huánuco', big:M[key][0], line:M[key][1], desc:M[key][2],
+    return {tag: k ? 'FASE ' + FASES[k].n + ' · ' + FASES[k].corto.toUpperCase() : 'CARTERA PMO-BIM', title:nm, sub:'Ejercicio académico', big:M[key][0], line:M[key][1], desc:M[key][2],
       chips:[['Proyectos',L.length],['Población',f0(K.pob)],['Madurez BIM',f1(K.madurez)+'/3']], opts:Object.keys(M)};
   }
   const p = byCui[scope], s = SUP[scope], c = s.clash;
@@ -800,8 +800,8 @@ function drawFlyer(cv){
   const cx = W - 205, cy = sq ? 320 : 470, al = FLY.tpl === 'claro' ? ['#84b9f3','#257de0','#1b64be'] : ['rgba(255,255,255,.30)','rgba(255,255,255,.16)','rgba(255,255,255,.08)'];
   iso(cx, cy, 115, 170, al); iso(cx - 105, cy + 56, 75, 84, al); iso(cx + 90, cy + 54, 65, 56, al);
   ctx.fillStyle = T.acc; ctx.beginPath(); ctx.arc(cx + 18, cy - 236, 13, 0, 7); ctx.fill();
-  const M = 76; ctx.fillStyle = T.ink; ctx.font = '700 30px system-ui, Segoe UI, sans-serif'; ctx.fillText('GOBIERNO REGIONAL HUÁNUCO', M, 98);
-  ctx.fillStyle = T.ink2; ctx.font = '500 23px system-ui, Segoe UI, sans-serif'; ctx.fillText('PMO-EGP · Gestión de inversiones con BIM', M, 134);
+  const M = 76; ctx.fillStyle = T.ink; ctx.font = '700 30px system-ui, Segoe UI, sans-serif'; ctx.fillText('EJERCICIO ACADÉMICO · DATOS FICTICIOS', M, 98);
+  ctx.fillStyle = T.ink2; ctx.font = '500 23px system-ui, Segoe UI, sans-serif'; ctx.fillText('PMO-BIM · No es información oficial', M, 134);
   ctx.fillStyle = T.acc; ctx.fillRect(M, 158, 90, 6);
   let y = sq ? 236 : 410;
   ctx.font = '700 23px system-ui, Segoe UI, sans-serif'; const tw = ctx.measureText(d.tag).width + 36;
@@ -821,20 +821,20 @@ function drawFlyer(cv){
     ctx.fillStyle = T.ink; ctx.font = '800 38px system-ui, Segoe UI, sans-serif'; ctx.fillText(String(v), x + 22, chipY + 86); });
   ctx.fillStyle = FLY.tpl === 'claro' ? 'rgba(14,61,126,.12)' : 'rgba(0,0,0,.22)'; ctx.fillRect(0, H - 88, W, 88);
   ctx.fillStyle = T.ink2; ctx.font = '500 20px system-ui, Segoe UI, sans-serif';
-  ctx.fillText(`✔ Dato verificado · Fuente: PDP / CDE ISO 19650 · Corte ${fd(CORTE)} · Sello ${HASH.slice(0,12)}`, M, H - 36);
+  ctx.fillText(`Ejercicio de curso con inversiones ficticias · Corte ${fd(CORTE)} · Sello ${HASH.slice(0,12)}`, M, H - 36);
 }
 function setFlyer(cui){ FLY.cui = cui; FLY.metric = 'auto'; renderDifusion(); }
 function renderDifusion(){
   const d = flyerData();
   $('#v-difusion').innerHTML = `
-  <div class="sec-head"><h2>Generador de flyers e infografías para difusión</h2><p>Toma automáticamente los KPIs del proyecto o de la fase y los renderiza en plantillas listas para la Oficina de Imagen Institucional: 1:1 para redes sociales y 9:16 para estados y boletines internos. Cada pieza lleva la fecha de corte y el sello de integridad del dato.</p></div>
+  <div class="sec-head"><h2>Generador de flyers e infografías para difusión</h2><p>Toma automáticamente los KPIs del proyecto o de la fase y los renderiza en plantillas para practicar la difusión de resultados: 1:1 para redes sociales y 9:16 para estados y boletines internos. Cada pieza lleva la fecha de corte y el sello de integridad del dato.</p></div>
   <div class="grid" style="grid-template-columns:330px minmax(0,1fr)">
    <div class="card"><div class="fld" style="margin-bottom:10px">Proyecto o fase<select id="flyScope"><option value="cartera">Toda la cartera</option>${Object.entries(FASES).map(([k,f])=>`<option value="f:${k}">Fase: ${f.nombre}</option>`).join('')}${P.map(p=>`<option value="${p.cui}">${short(p.nombre,48)}</option>`).join('')}</select></div>
     <div class="fld" style="margin-bottom:10px">KPI destacado<select id="flyMetric"><option value="auto">Automático (mejor logro verificable)</option>${d.opts.map(o=>`<option value="${o}" ${FLY.metric===o?'selected':''}>${{eir:'Cumplimiento EIR',clash:'Colisiones resueltas',pob:'Población beneficiada',fisico:'Avance físico',ahorro:'Ahorro BIM',ppc:'PPC semanal',lod:'Nivel LOD',dias:'Días de paralización evitables'}[o]}</option>`).join('')}</select></div>
     <div class="fld" style="margin-bottom:10px">Formato<select id="flyFmt"><option value="1:1">1:1 · redes sociales (1080×1080)</option><option value="9:16" ${FLY.fmt==='9:16'?'selected':''}>9:16 · estados / boletín (1080×1920)</option></select></div>
     <div class="fld" style="margin-bottom:14px">Plantilla<select id="flyTpl">${['institucional','moderno','claro'].map(t=>`<option ${FLY.tpl===t?'selected':''}>${t}</option>`).join('')}</select></div>
     <button class="btn pri" id="flyDl" style="width:100%;justify-content:center">⇩ Descargar PNG</button>
-    <div class="quote" style="margin-top:14px"><b>Texto sugerido para la publicación:</b><br>${esc(d.title)}: ${esc(d.big)} ${esc(d.line)} ${esc(d.desc)}. #GOREHuánuco #BIM #InversiónPública</div>
+    <div class="quote" style="margin-top:14px"><b>Texto sugerido para la publicación:</b><br>${esc(d.title)}: ${esc(d.big)} ${esc(d.line)} ${esc(d.desc)}. #BIM #EjercicioAcadémico</div>
     <p class="note">Los valores provienen del tablero; si un KPI es un ${SIM} se debe validar en el CDE antes de publicar.</p></div>
    <div class="flyer-prev"><canvas id="flyCv"></canvas></div></div>`;
   $('#flyScope').value = String(FLY.cui);
@@ -851,14 +851,14 @@ function renderDifusion(){
    ===================================================================== */
 const DOC = {tipo:'brief', scope:'cartera', sesion:'ICE', html:''};
 const scopeList = sc => sc === 'cartera' ? P : sc.startsWith('f:') ? P.filter(p => p.fase === sc.slice(2)) : [byCui[+sc]];
-const scopeName = sc => sc === 'cartera' ? 'Cartera de inversiones GORE Huánuco (12 CUI)' : sc.startsWith('f:') ? 'Fase ' + FASES[sc.slice(2)].nombre : byCui[+sc].nombre + ' (CUI ' + sc + ')';
+const scopeName = sc => sc === 'cartera' ? 'Cartera de ejercicio (12 inversiones ficticias)' : sc.startsWith('f:') ? 'Fase ' + FASES[sc.slice(2)].nombre : byCui[+sc].nombre + ' (CUI ' + sc + ')';
 function setDoc(cui){ DOC.scope = String(cui); renderDocumentos(); }
 function topIssues(L, n = 3){
   const seen = new Set(), out = [];
   ALERTS.filter(a => L.includes(byCui[a.cui])).sort((a,b) => b.exp - a.exp).forEach(a => { if(!seen.has(a.cui) && out.length < n){ seen.add(a.cui); out.push(a); } });
   return out;
 }
-function srcLine(){ return SOURCES.map(s => `${s.corto} ${fdt(s.ts)}`).join(' · ') + ` · Sello SHA-256 ${HASH.slice(0,16)}`; }
+function srcLine(){ return 'Ejercicio académico con inversiones ficticias, no es información oficial · ' + SOURCES.map(s => `${s.corto} ${fdt(s.ts)}`).join(' · ') + ` · Sello SHA-256 ${HASH.slice(0,16)}`; }
 
 function docBrief(sc){
   const L = scopeList(sc), K = portfolio(L), I = topIssues(L), cnt = s => L.filter(p => p.semCalc === s).length;
@@ -890,7 +890,7 @@ function docActa(sc){
   const entreg = a => ({SPI:'Informe técnico + cronograma actualizado', PPC:'Plan semanal Last Planner firmado', Riesgo:'Informe de mitigación + BCF cerrado', 'Falso verde':'Ficha de cambio aprobada'})[a.regla];
   const prevSpi = p => p.plazoPlan / Math.max(p.plazoPlan * 0.5, p.plazoReal - 14);
   const levant = L.filter(p => SUP[p.cui].desbloq), pend = L.filter(p => p.spi < G.spiUmbral).slice(0, 8);
-  return `<h1>Acta Ejecutiva N.° 0${n}-2026-GRH/PMO-BIM · Sesión ${esc(DOC.sesion)}</h1>
+  return `<h1>Acta Ejecutiva de ejercicio N.° 0${n} · Sesión ${esc(DOC.sesion)}</h1>
   <div class="psub" style="font-size:12px">Fecha: ${fd(CORTE)} · Alcance: ${esc(scopeName(sc))} · Secretaría Técnica PMO-BIM · Participan: ${[...new Set(L.map(p=>p.respCargo))].slice(0,6).join('; ')}; Supervisión; Logística (OEC).</div>
   <h2>1. Tabla de acuerdos vinculantes</h2>
   <table class="t"><thead><tr><th>ID</th><th>Acuerdo específico</th><th>Área responsable</th><th>Fecha perentoria</th><th>Entregable verificable en el CDE</th></tr></thead><tbody>
@@ -908,7 +908,7 @@ function docActa(sc){
 }
 
 function docFicha(sc){
-  const p = byCui[+sc] || byCui[2495003], s = SUP[p.cui], R = RISK[p.cui];
+  const p = byCui[+sc] || byCui[9900010], s = SUP[p.cui], R = RISK[p.cui];
   const uso = {estudios:'GIS-BIM, modelo LOD 200 y Entorno Común de Datos', expedientes:'Modelado 3D federado, clash detection y metrados 5D', ejecucion:'Planificación 4D, Last Planner System y BCF', liquidacion:'Modelo As-Built LOD 500, COBie y expediente digital en el CDE'}[p.fase];
   const ahorro = s.clash ? p.ahorroClash : R.exp * R.p / 5 * 0.5, menosRet = p.retrabajo * 0.5;
   const pasos = {
@@ -935,8 +935,8 @@ const PROMPTS = {
  ficha:'Actúa como Especialista en Gestión del Conocimiento e Innovación Pública de la PMO del GORE Huánuco. Transforma la experiencia de [ALCANCE] en una Ficha de Buena Práctica y Lección Aprendida en formato Problema – Intervención – Impacto: (1) El Reto Inicial; (2) La Solución Innovadora PMO-BIM-Ágil; (3) Resultados Medibles (soles, días, calidad); (4) Regla de Replicabilidad (3 pasos concretos).'
 };
 function renderDocumentos(){
-  if(DOC.tipo === 'ficha' && !/^\d+$/.test(DOC.scope)) DOC.scope = '2495003';
-  DOC.html = DOC.tipo === 'brief' ? docBrief(DOC.scope) : DOC.tipo === 'acta' ? docActa(DOC.scope) : docFicha(DOC.scope);
+  if(DOC.tipo === 'ficha' && !/^\d+$/.test(DOC.scope)) DOC.scope = '9900010';
+  DOC.html = '<p class="note"><b>Ejercicio académico con inversiones ficticias. No es un documento del Gobierno Regional de Huánuco.</b></p>' + (DOC.tipo === 'brief' ? docBrief(DOC.scope) : DOC.tipo === 'acta' ? docActa(DOC.scope) : docFicha(DOC.scope));
   const scopes = (DOC.tipo === 'ficha' ? [] : [['cartera','Toda la cartera'], ...Object.entries(FASES).map(([k,f])=>['f:'+k,'Fase: '+f.nombre])]).concat(P.map(p=>[String(p.cui), short(p.nombre,52)]));
   $('#v-documentos').innerHTML = `
   <div class="sec-head"><h2>Reportes de Alta Dirección</h2><p>Generadores automáticos que aplican las instrucciones 11, 12 y 13: <b>One-Page Decision Brief</b> para el Gobernador y el Gerente General, <b>Acta Ejecutiva</b> de sesiones ICE / Lookahead / Comité de Inversiones con acuerdos vinculantes, y <b>Ficha de Buena Práctica</b> en formato Problema – Intervención – Impacto. Se alimentan de los datos y alertas del tablero.</p></div>
@@ -983,7 +983,7 @@ const ts = (d, h, m) => { const x = new Date(CORTE); x.setDate(x.getDate() + d);
 const fdt = d => d.toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit'}) + ' ' + d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
 const SOURCES = [
  {corto:'SIAF', nombre:'SIAF-SP (MEF) · avance financiero devengado', ts:ts(0,6,0), ok:true, desc:'Devengado acumulado por CUI → avance financiero', campo:p=>pc(p.financiero)},
- {corto:'INFOBRAS', nombre:'INFOBRAS (Contraloría) · estado situacional de obras', ts:ts(-1,18,30), ok:true, desc:'Avance físico valorizado y estado de obra', campo:p=>p.fase==='ejecucion'?(p.cui===2489102?'En ejecución · frente paralizado':'En ejecución') + ' · ' + pc(p.fisico):p.fase==='liquidacion'?'Culminada · sin liquidar':'No aplica'},
+ {corto:'INFOBRAS', nombre:'INFOBRAS (Contraloría) · estado situacional de obras', ts:ts(-1,18,30), ok:true, desc:'Avance físico valorizado y estado de obra', campo:p=>p.fase==='ejecucion'?(p.cui===9900008?'En ejecución · frente paralizado':'En ejecución') + ' · ' + pc(p.fisico):p.fase==='liquidacion'?'Culminada · sin liquidar':'No aplica'},
  {corto:'Invierte.pe', nombre:'Invierte.pe / SSI · Banco de Inversiones', ts:ts(0,5,45), ok:true, desc:'Fase registrada y formatos (07-A, 08, 12-B, 09)', campo:p=>({estudios:p.etapa==='Preinversión'?'Formulación (F07-A)':'Viable · ET en registro (F08)',expedientes:'ET en registro (F08-A)',ejecucion:'Ejecución · F12-B al día',liquidacion:'Cierre pendiente (F09)'})[p.fase]},
  {corto:'CDE ISO 19650', nombre:'Entorno Común de Datos · entregables aprobados', ts:ts(0,8,55), ok:true, desc:'Contenedores WIP / Compartido / Publicado / Archivo', campo:p=>{const c=SUP[p.cui].cde;return `${c[0]} WIP · ${c[1]} Comp. · <b>${c[2]} Publ.</b> · ${c[3]} Arch.`;}}
 ];
@@ -1105,13 +1105,13 @@ const EMB = `<svg viewBox="0 0 48 48" width="46" height="46"><rect x="1" y="1" w
 let docSeq = 0;
 function prHead(title, sub){
   docSeq++;
-  return `<div class="phd">${EMB}<div><h1>${title}</h1><p>Gobierno Regional Huánuco · Gerencia General Regional · Oficina de Gestión de Proyectos PMO-EGP${sub ? ' · ' + sub : ''}</p></div>
-  <div class="rt">Código: PMO-GRH-RE-${String(docSeq).padStart(3,'0')}-2026<br>Corte: ${fd(CORTE)} · Emitido: ${fdt(new Date())}<br>Elaborado por: <b>Ing. Juan Sebastian Trujillo Zevallos</b><br>Facilitador: <b>Ing. Lenin Marquez</b></div></div>`;
+  return `<div class="phd">${EMB}<div><h1>${title}</h1><p>Ejercicio académico con inversiones ficticias · No es información oficial${sub ? ' · ' + sub : ''}</p></div>
+  <div class="rt">Ejercicio PMO-RE-${String(docSeq).padStart(3,'0')}<br>Corte: ${fd(CORTE)} · Emitido: ${fdt(new Date())}<br>Elaborado por: <b>Ing. Juan Sebastian Trujillo Zevallos</b><br>Facilitador: <b>Ing. Lenin Marquez</b></div></div>`;
 }
 function prSign(){
   return `<div class="sign"><div class="s"><svg viewBox="0 0 220 46" width="180" height="32"><path d="M8 34 C 24 6, 34 6, 38 30 S 56 40, 64 18 S 82 4, 88 26 C 92 38, 104 36, 112 20 C 118 10, 126 12, 128 26 C 130 36, 146 34, 160 22 C 170 14, 186 16, 210 24" fill="none" stroke="#0e3d7e" stroke-width="2.2" stroke-linecap="round"/></svg><br>Ing. Juan Sebastian Trujillo Zevallos<br>Elaborado por · PMO-BIM (firma digitalizada)</div>
    <div class="s"><div style="height:32px"></div>V°B° Gerente de línea<br>(Infraestructura / Estudios / Supervisión)</div>
-   <div class="stamp">SELLO DE INTEGRIDAD PMO-EGP · SHA-256<br>${HASH.slice(0,32)}<br>${HASH.slice(32)}<br>Fuentes: SIAF · INFOBRAS · Invierte.pe · CDE ISO 19650</div></div>`;
+   <div class="stamp">SELLO DE INTEGRIDAD PMO-EGP · SHA-256<br>${HASH.slice(0,32)}<br>${HASH.slice(32)}<br>Datos ficticios de un ejercicio académico</div></div>`;
 }
 const prFoot = t => `<div class="ft"><span>${t}</span><span>Ejercicio académico · Curso BIM GORE Huánuco 2026 · Fuente base: PDP-GOREHCO-CUR4-MAT-BIM-M03-M04-001.xlsx · Valores marcados como supuesto son referenciales</span></div>`;
 const semDot = s => `<span class="sem" style="background:${SEMHEX[s]}"></span>${s}`;
