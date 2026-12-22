@@ -1,638 +1,409 @@
-<script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { PASOS_MOTOR, usarMotor } from "../lib/motorCliente";
+<script setup lang="ts">
+// Matriz PIR → EIR → reglas. Parte de las matrices del repositorio y usa el mismo generador que la CLI.
+import { computed, onMounted, ref, watch } from "vue";
+import { CAPA_INFO, capaDe, CONFIG, MATRICES, type Capa, type CodigoProyecto, type Exigencia, type Matriz, type Necesidad, type Requisito } from "../data/proyectos";
+import { plano, usarMotor } from "../lib/motorCliente";
+import { CLAVES, descargar, guardar, leer } from "../lib/navegador";
+import { aToml } from "../lib/toml";
+import type { Lote } from "../lib/tipos";
+import EncenderMotor from "./motor/EncenderMotor.vue";
+import ReporteModelo from "./motor/ReporteModelo.vue";
 
-const CLAVE_PIR_51 = "bim-lab:pir:5-1:v1";
-const CLAVE_EIR_52 = "bim-lab:eir-ids:5-2:v1";
+interface IdsGenerado {
+  xml: string;
+  salida: string;
+  reglas: number;
+  necesidades: number;
+  por_capa: Record<Capa, number>;
+}
 
-const { estado, info, errorMotor, segundos, encender, pedir, estadoPaso, apagar } = usarMotor();
+const { estado, info, pedir, auditar } = usarMotor();
 
-const PLANTILLA_CSTM = {
-  proyecto: "CSTM",
-  titulo: "CS I-4 Tingo María - Requisitos mínimos de intercambio (EIR)",
-  hito: "H-03 / H-04 Expediente técnico",
-  clase: "PROPUESTA",
-  necesidades: [
-    { id: "PIR-01", pregunta: "¿La entrega pertenece al expediente técnico del Centro de Salud I-4 Tingo María?", decision: "Registrar el contenedor en el expediente correcto dentro del EDC." },
-    { id: "PIR-02", pregunta: "¿Cada ambiente asistencial declara su código y nombre conforme al programa médico arquitectónico?", decision: "Validar cobertura de UPSS y áreas mínimas." },
-    { id: "PIR-03", pregunta: "¿Qué niveles y elevaciones conforman el bloque asistencial?", decision: "Compatibilizar alturas libres entre especialidades." },
-    { id: "PIR-04", pregunta: "¿Qué muros son exteriores y cuáles son portantes?", decision: "Coordinar envolvente térmica y sistema sismorresistente." },
-  ],
-  requisitos: [
-    {
-      id: "R01",
-      nombre: "Código de proyecto CSTM",
-      responde_a: "PIR-01",
-      clase: "PROPUESTA",
-      fuente: "Estándar de información del caso ficticio CSTM",
-      aplica_a: "IFCPROJECT",
-      min_ocurrencias: 1,
-      descripcion: "El IfcProject debe declarar el código del proyecto CSTM.",
-      instrucciones: "Configure el atributo Name de IfcProject con el código CSTM antes de exportar.",
-      exige_tipo: "atributo",
-      exige_pset: "",
-      exige_nombre: "Name",
-      exige_patron: "CSTM",
-      exige_tipo_dato: "",
-    },
-    {
-      id: "R02",
-      nombre: "Ambientes asistenciales identificados",
-      responde_a: "PIR-02",
-      clase: "PROPUESTA",
-      fuente: "Pendiente de amarre a NTS N° 113-MINSA/DGIEM-V.01",
-      aplica_a: "IFCSPACE",
-      min_ocurrencias: 1,
-      descripcion: "Cada IfcSpace del establecimiento debe declarar su nombre o código de ambiente.",
-      instrucciones: "Complete Name y LongName en cada ambiente (IfcSpace) antes de exportar a IFC.",
-      exige_tipo: "atributo",
-      exige_pset: "",
-      exige_nombre: "Name",
-      exige_patron: "",
-      exige_tipo_dato: "",
-    },
-    {
-      id: "R03",
-      nombre: "Niveles con elevación definida",
-      responde_a: "PIR-03",
-      clase: "PROPUESTA",
-      fuente: "Pendiente de amarre a NTS N° 113-MINSA/DGIEM-V.01",
-      aplica_a: "IFCBUILDINGSTOREY",
-      min_ocurrencias: 1,
-      descripcion: "Cada IfcBuildingStorey debe declarar su elevación en metros.",
-      instrucciones: "Asigne la elevación de cada nivel antes de exportar.",
-      exige_tipo: "atributo",
-      exige_pset: "",
-      exige_nombre: "Elevation",
-      exige_patron: "",
-      exige_tipo_dato: "",
-    },
-    {
-      id: "R04",
-      nombre: "Muros portantes y exteriores",
-      responde_a: "PIR-04",
-      clase: "PROPUESTA",
-      fuente: "Criterio de compatibilización arquitectura-estructuras",
-      aplica_a: "IFCWALL, IFCWALLSTANDARDCASE",
-      min_ocurrencias: 0,
-      descripcion: "Todo muro debe declarar si es portante mediante Pset_WallCommon.LoadBearing.",
-      instrucciones: "Active el mapeo de Pset_WallCommon.LoadBearing en su perfil de exportación IFC.",
-      exige_tipo: "propiedad",
-      exige_pset: "Pset_WallCommon",
-      exige_nombre: "LoadBearing",
-      exige_patron: "",
-      exige_tipo_dato: "IFCBOOLEAN",
-    },
-  ],
-};
-
-const PLANTILLA_LAB01 = {
-  proyecto: "LAB01",
-  titulo: "LAB01 - Requisitos mínimos de entrega (arquitectura)",
-  hito: "Diseño - Entrega 01",
-  clase: "DIDACTICO",
-  necesidades: [
-    { id: "PIR-01", pregunta: "¿La entrega pertenece a este proyecto?", decision: "Registrar la entrega en el expediente correcto" },
-    { id: "PIR-02", pregunta: "¿En qué nivel del edificio está cada elemento?", decision: "Coordinar especialidades y metrar por piso" },
-    { id: "PIR-03", pregunta: "¿Se puede identificar cada muro en planos y metrados?", decision: "Vincular el modelo con el presupuesto y las observaciones" },
-    { id: "PIR-04", pregunta: "¿Qué muros son exteriores y cuáles son portantes?", decision: "Revisar la envolvente y la estructura" },
-  ],
-  requisitos: [
-    {
-      id: "R01",
-      nombre: "Código de proyecto",
-      responde_a: "PIR-01",
-      clase: "DIDACTICO",
-      fuente: "Ejemplo del laboratorio",
-      aplica_a: "IFCPROJECT",
-      min_ocurrencias: 1,
-      descripcion: "El IfcProject debe llevar el código asignado al proyecto.",
-      instrucciones: "Escriba el código del proyecto (ej. LAB01) en Name.",
-      exige_tipo: "atributo",
-      exige_pset: "",
-      exige_nombre: "Name",
-      exige_patron: "[A-Z]{3}[0-9]{2}",
-      exige_tipo_dato: "",
-    },
-    {
-      id: "R02",
-      nombre: "Niveles definidos",
-      responde_a: "PIR-02",
-      clase: "DIDACTICO",
-      fuente: "Ejemplo del laboratorio",
-      aplica_a: "IFCBUILDINGSTOREY",
-      min_ocurrencias: 1,
-      descripcion: "Debe existir al menos un nivel con nombre.",
-      instrucciones: "Defina los niveles y asígneles Name.",
-      exige_tipo: "atributo",
-      exige_pset: "",
-      exige_nombre: "Name",
-      exige_patron: "",
-      exige_tipo_dato: "",
-    },
-    {
-      id: "R03",
-      nombre: "Nomenclatura de muros",
-      responde_a: "PIR-03",
-      clase: "DIDACTICO",
-      fuente: "Ejemplo del laboratorio",
-      aplica_a: "IFCWALL, IFCWALLSTANDARDCASE",
-      min_ocurrencias: 1,
-      descripcion: "Cada muro debe nombrarse MUR-###.",
-      instrucciones: "Use prefijo MUR- seguido de tres dígitos.",
-      exige_tipo: "atributo",
-      exige_pset: "",
-      exige_nombre: "Name",
-      exige_patron: "MUR-[0-9]{3}",
-      exige_tipo_dato: "",
-    },
-    {
-      id: "R04",
-      nombre: "Propiedades obligatorias de muros",
-      responde_a: "PIR-04",
-      clase: "DIDACTICO",
-      fuente: "Ejemplo del laboratorio",
-      aplica_a: "IFCWALL, IFCWALLSTANDARDCASE",
-      min_ocurrencias: 0,
-      descripcion: "Todo muro declara LoadBearing en Pset_WallCommon.",
-      instrucciones: "Complete LoadBearing en Pset_WallCommon antes de exportar.",
-      exige_tipo: "propiedad",
-      exige_pset: "Pset_WallCommon",
-      exige_nombre: "LoadBearing",
-      exige_patron: "",
-      exige_tipo_dato: "IFCBOOLEAN",
-    },
-  ],
-};
-
-const clonar = (x) => JSON.parse(JSON.stringify(x));
-
-const plantilla = ref("CSTM");
-const proyecto = ref(PLANTILLA_CSTM.proyecto);
-const titulo = ref(PLANTILLA_CSTM.titulo);
-const hito = ref(PLANTILLA_CSTM.hito);
-const claseMeta = ref(PLANTILLA_CSTM.clase);
-const necesidades = ref(clonar(PLANTILLA_CSTM.necesidades));
-const requisitos = ref(clonar(PLANTILLA_CSTM.requisitos));
-
-const compilando = ref(false);
-const errorCompilacion = ref("");
-const resultadoIds = ref(null);
+const matriz = ref<Matriz>(plano(MATRICES.CSTM));
+const base = ref<CodigoProyecto | null>("CSTM");
+const compilado = ref<IdsGenerado | null>(null);
+const prueba = ref<Lote | null>(null);
+const ocupado = ref("");
+const error = ref("");
 const aviso = ref("");
-const hayPir51 = ref(false);
+const pir51 = ref<Necesidad[]>([]);
+const carga = ref(0); // Cambia al cargar otra matriz, para que las fichas abiertas de la anterior se cierren
+
+const toml = computed(() => aToml(plano(matriz.value) as any, "Matriz editada en bim-lab (Actividad 5.2)"));
+const porCapa = computed(() => {
+  const cuenta: Record<Capa, number> = { ids: 0, coherencia: 0, manual: 0 };
+  for (const r of matriz.value.requisito) cuenta[capaDe(r)]++;
+  return cuenta;
+});
+const sinRequisito = computed(() => {
+  const usadas = new Set(matriz.value.requisito.map((r) => r.responde_a));
+  return matriz.value.necesidad.filter((n) => !usadas.has(n.id));
+});
 
 onMounted(() => {
-  try {
-    const raw51 = localStorage.getItem(CLAVE_PIR_51);
-    if (raw51) {
-      const p51 = JSON.parse(raw51);
-      if (Array.isArray(p51?.necesidades) && p51.necesidades.length) hayPir51.value = true;
-    }
-    const raw52 = localStorage.getItem(CLAVE_EIR_52);
-    if (raw52) {
-      const saved = JSON.parse(raw52);
-      if (saved?.requisitos?.length) {
-        proyecto.value = saved.proyecto || proyecto.value;
-        titulo.value = saved.titulo || titulo.value;
-        hito.value = saved.hito || hito.value;
-        claseMeta.value = saved.claseMeta || claseMeta.value;
-        necesidades.value = saved.necesidades || necesidades.value;
-        requisitos.value = saved.requisitos;
-        if (saved.xml) {
-          resultadoIds.value = {
-            xml: saved.xml,
-            reglas: saved.requisitos.length,
-            necesidades: (saved.necesidades || []).length,
-            xsd_valido: true,
-            salida: saved.salida || `ids/${proyecto.value}-requisitos.ids`,
-          };
-        }
-      }
-    }
-  } catch {
-    // localStorage no disponible
+  pir51.value = leer<{ necesidades: Necesidad[] }>(CLAVES.pir)?.necesidades ?? [];
+  const guardada = leer<{ matriz: Matriz; base: CodigoProyecto | null }>(CLAVES.eir);
+  if (guardada?.matriz?.requisito?.length) {
+    matriz.value = guardada.matriz;
+    base.value = guardada.base;
   }
+  // Un cambio en la matriz deja viejo al .ids: se conserva la matriz y se pide compilar otra vez
+  watch(matriz, () => {
+    compilado.value = null;
+    prueba.value = null;
+    guardar(CLAVES.eir, { matriz: matriz.value, base: base.value });
+  }, { deep: true });
 });
 
-onBeforeUnmount(() => apagar());
-
-function cargarPlantilla(cual) {
-  const src = cual === "LAB01" ? PLANTILLA_LAB01 : PLANTILLA_CSTM;
-  plantilla.value = cual;
-  proyecto.value = src.proyecto;
-  titulo.value = src.titulo;
-  hito.value = src.hito;
-  claseMeta.value = src.clase;
-  necesidades.value = clonar(src.necesidades);
-  requisitos.value = clonar(src.requisitos);
-  resultadoIds.value = null;
-  errorCompilacion.value = "";
-  aviso.value = "";
+function cargar(cual: CodigoProyecto) {
+  base.value = cual;
+  matriz.value = plano(MATRICES[cual]);
+  carga.value++;
+  aviso.value = error.value = "";
 }
 
-function importarPirDe51() {
+function siguienteId(prefijo: string, usados: string[]) {
+  const mayor = Math.max(0, ...usados.map((id) => Number(/\d+$/.exec(id)?.[0] ?? 0)));
+  return `${prefijo}${String(mayor + 1).padStart(2, "0")}`;
+}
+
+function requisitoVacio(necesidad: string): Requisito {
+  return {
+    id: siguienteId("R", matriz.value.requisito.map((r) => r.id)),
+    nombre: "Requisito nuevo",
+    responde_a: necesidad,
+    clase: matriz.value.meta.clase,
+    fuente: "Por definir: documento y cláusula",
+    capa: "manual",
+    descripcion: "Describe qué debe cumplir la entrega.",
+  };
+}
+
+const agregarRequisito = () => matriz.value.requisito.push(requisitoVacio(matriz.value.necesidad[0].id));
+const quitarRequisito = (i: number) => matriz.value.requisito.splice(i, 1);
+
+function usarPirDe51() {
+  matriz.value.necesidad = plano(pir51.value);
+  const ids = new Set(pir51.value.map((n) => n.id));
+  matriz.value.requisito = matriz.value.requisito.filter((r) => ids.has(r.responde_a));
+  for (const n of sinRequisito.value) matriz.value.requisito.push({ ...requisitoVacio(n.id), nombre: `Requisito para ${n.id}` });
+  aviso.value = `Se cargaron ${pir51.value.length} necesidades de 5.1. Las que no tenían requisito entraron como revisión manual.`;
+}
+
+// Los formularios editan texto; la matriz guarda listas
+const textoClases = (r: Requisito) => [r.aplica_a ?? []].flat().join(", ");
+function ponerClases(r: Requisito, texto: string) {
+  const lista = texto.split(/[\s,]+/).filter(Boolean).map((c) => c.toUpperCase());
+  r.aplica_a = lista.length > 1 ? lista : (lista[0] ?? "");
+}
+
+function cambiarCapa(r: Requisito, capa: Capa) {
+  r.capa = capa === "ids" ? undefined : capa;
+  if (capa === "ids") r.exige ??= [{ tipo: "atributo", nombre: "Name" }];
+  else delete r.exige;
+  if (capa === "coherencia") Object.assign(r, { control: r.control ?? "valor_unico", atributo: r.atributo ?? "Name" });
+  else for (const campo of ["control", "atributo", "minimo", "area", "ambiente"] as const) delete r[campo];
+  if (capa === "manual") delete r.aplica_a;
+  else r.aplica_a ??= "IFCSPACE";
+}
+
+function cambiarControl(r: Requisito, control: NonNullable<Requisito["control"]>) {
+  r.control = control;
+  if (control === "medida_minima") Object.assign(r, { atributo: "OverallWidth", minimo: r.minimo ?? 1 });
+  if (control === "programa") Object.assign(r, { atributo: "LongName", area: "Qto_SpaceBaseQuantities.NetFloorArea", ambiente: r.ambiente ?? [{ nombre: "Consultorio", cantidad: 1, area_min: 12 }] });
+}
+
+const CONDICIONES = { nada: "Que tenga algún valor", valor: "Valor exacto", valores: "Uno de la lista", patron: "Patrón", minimo: "Valor mínimo" } as const;
+type Condicion = keyof typeof CONDICIONES;
+const condicionDe = (e: Exigencia): Condicion => (["valor", "valores", "patron", "minimo"] as const).find((c) => e[c] !== undefined) ?? "nada";
+const textoCondicion = (e: Exigencia) => {
+  const c = condicionDe(e);
+  return c === "nada" ? "" : [e[c] ?? ""].flat().join("; ");
+};
+function ponerCondicion(e: Exigencia, c: Condicion, texto: string) {
+  for (const k of ["valor", "valores", "patron", "minimo"] as const) delete e[k];
+  if (c === "valores") e.valores = texto.split(";").map((v) => v.trim()).filter(Boolean);
+  else if (c === "minimo") e.minimo = Number(texto.replace(",", ".")) || 0;
+  else if (c !== "nada") e[c] = texto;
+}
+function cambiarTipo(e: Exigencia, tipo: Exigencia["tipo"]) {
+  for (const k of Object.keys(e)) delete (e as any)[k];
+  Object.assign(e, {
+    atributo: { tipo, nombre: "Name" },
+    propiedad: { tipo, pset: "Pset_WallCommon", nombre: "IsExternal", tipo_dato: "IFCBOOLEAN" },
+    pertenece_a: { tipo, entidad: "IFCBUILDINGSTOREY", relacion: "IFCRELCONTAINEDINSPATIALSTRUCTURE" },
+  }[tipo]);
+}
+
+async function hacer(texto: string, tarea: () => Promise<void>) {
+  ocupado.value = texto;
+  error.value = aviso.value = "";
   try {
-    const raw = localStorage.getItem(CLAVE_PIR_51);
-    if (!raw) return;
-    const p51 = JSON.parse(raw);
-    if (!Array.isArray(p51?.necesidades) || !p51.necesidades.length) return;
-    proyecto.value = p51.proyecto || "CSTM";
-    necesidades.value = p51.necesidades.map((n) => ({
-      id: n.id,
-      pregunta: n.pregunta,
-      decision: n.decision || "Tomar decisión de hito",
-    }));
-    // Asegurar al menos un requisito por cada necesidad importada
-    const cubiertas = new Set(requisitos.value.map((r) => r.responde_a));
-    necesidades.value.forEach((n, idx) => {
-      if (!cubiertas.has(n.id)) {
-        requisitos.value.push({
-          id: `R${String(requisitos.value.length + 1).padStart(2, "0")}`,
-          nombre: `Regla para ${n.id}`,
-          responde_a: n.id,
-          clase: "PROPUESTA",
-          fuente: "Derivado de matriz PIR 5.1",
-          aplica_a: idx === 0 ? "IFCPROJECT" : "IFCSPACE",
-          min_ocurrencias: 1,
-          descripcion: `Verifica en el modelo IFC la necesidad ${n.id}.`,
-          instrucciones: "Complete los atributos exigidos antes de exportar.",
-          exige_tipo: "atributo",
-          exige_pset: "",
-          exige_nombre: "Name",
-          exige_patron: "",
-          exige_tipo_dato: "",
-        });
-      }
-    });
-    aviso.value = `Se importaron ${necesidades.value.length} necesidades PIR desde tu borrador de 5.1.`;
-  } catch {
-    // ignorar
-  }
-}
-
-function agregarRequisito() {
-  const sig = `R${String(requisitos.value.length + 1).padStart(2, "0")}`;
-  requisitos.value.push({
-    id: sig,
-    nombre: "Nuevo requisito EIR",
-    responde_a: necesidades.value[0]?.id || "PIR-01",
-    clase: claseMeta.value,
-    fuente: "Borrador del laboratorio 5.2",
-    aplica_a: "IFCSPACE",
-    min_ocurrencias: 1,
-    descripcion: "Describe qué debe cumplir el elemento IFC.",
-    instrucciones: "Indica al autor cómo corregir si falla.",
-    exige_tipo: "atributo",
-    exige_pset: "",
-    exige_nombre: "Name",
-    exige_patron: "",
-    exige_tipo_dato: "",
-  });
-}
-
-function eliminarRequisito(idx) {
-  if (requisitos.value.length <= 1) return;
-  requisitos.value.splice(idx, 1);
-}
-
-const esc = (s) =>
-  String(s ?? "")
-    .replace(/\\/g, "\\\\")
-    .replace(/"/g, '\\"')
-    .replace(/\r?\n/g, " ")
-    .trim();
-
-const tomlMaestro = computed(() => {
-  const proy = (proyecto.value || "CSTM").trim().toUpperCase();
-  const lineas = [
-    `[meta]`,
-    `proyecto    = "${esc(proy)}"`,
-    `titulo      = "${esc(titulo.value)}"`,
-    `version     = "1.0.0"`,
-    `fecha       = "2026-12-10"`,
-    `hito        = "${esc(hito.value)}"`,
-    `proposito   = "EIR verificable generado en bim-lab (Actividad 5.2)"`,
-    `ifc_version = ["IFC2X3", "IFC4"]`,
-    `clase       = "${esc(claseMeta.value)}"`,
-    `salida      = "ids/${esc(proy)}-requisitos.ids"`,
-    ``,
-  ];
-
-  for (const n of necesidades.value) {
-    lineas.push(`[[necesidad]]`);
-    lineas.push(`id       = "${esc(n.id)}"`);
-    lineas.push(`pregunta = "${esc(n.pregunta)}"`);
-    lineas.push(`decision = "${esc(n.decision)}"`);
-    lineas.push(``);
-  }
-
-  for (const r of requisitos.value) {
-    const clases = String(r.aplica_a || "")
-      .split(",")
-      .map((s) => s.trim().toUpperCase())
-      .filter(Boolean);
-    const aplicaToml = clases.length > 1 ? `[${clases.map((c) => `"${esc(c)}"`).join(", ")}]` : `"${esc(clases[0] || "IFCPROJECT")}"`;
-
-    lineas.push(`[[requisito]]`);
-    lineas.push(`id              = "${esc(r.id)}"`);
-    lineas.push(`nombre          = "${esc(r.nombre)}"`);
-    lineas.push(`responde_a      = "${esc(r.responde_a)}"`);
-    lineas.push(`clase           = "${esc(r.clase)}"`);
-    lineas.push(`fuente          = "${esc(r.fuente)}"`);
-    lineas.push(`aplica_a        = ${aplicaToml}`);
-    lineas.push(`min_ocurrencias = ${Number(r.min_ocurrencias) || 0}`);
-    lineas.push(`descripcion     = "${esc(r.descripcion)}"`);
-    lineas.push(`instrucciones   = "${esc(r.instrucciones)}"`);
-    lineas.push(``);
-    lineas.push(`  [[requisito.exige]]`);
-    lineas.push(`  tipo   = "${esc(r.exige_tipo)}"`);
-    if (r.exige_tipo === "propiedad") {
-      lineas.push(`  pset   = "${esc(r.exige_pset)}"`);
-      if (r.exige_tipo_dato) lineas.push(`  tipo_dato = "${esc(r.exige_tipo_dato)}"`);
-    }
-    lineas.push(`  nombre = "${esc(r.exige_nombre)}"`);
-    if (r.exige_patron) lineas.push(`  patron = "${esc(r.exige_patron)}"`);
-    lineas.push(``);
-  }
-  return lineas.join("\n");
-});
-
-async function compilarIds() {
-  compilando.value = true;
-  errorCompilacion.value = "";
-  aviso.value = "";
-  try {
-    const res = await pedir({ tipo: "generar_ids", toml: tomlMaestro.value });
-    resultadoIds.value = res;
-    try {
-      localStorage.setItem(
-        CLAVE_EIR_52,
-        JSON.stringify({
-          proyecto: proyecto.value,
-          titulo: titulo.value,
-          hito: hito.value,
-          claseMeta: claseMeta.value,
-          necesidades: necesidades.value,
-          requisitos: requisitos.value,
-          salida: res.salida,
-          xml: res.xml,
-          actualizado: new Date().toISOString(),
-        }),
-      );
-    } catch {
-      // ignorar si storage está bloqueado
-    }
-    aviso.value = `IDS 1.0 compilado y validado contra ids.xsd (${res.reglas} reglas). Guardado localmente para usar en 5.3, 5.5, 5.6 y 5.7.`;
+    await tarea();
   } catch (e) {
-    errorCompilacion.value = e.message;
+    error.value = e instanceof Error ? e.message : String(e);
   } finally {
-    compilando.value = false;
+    ocupado.value = "";
   }
 }
 
-function descargarIds() {
-  if (!resultadoIds.value?.xml) return;
-  const nombre = (resultadoIds.value.salida || "requisitos.ids").split("/").pop();
-  const blob = new Blob([resultadoIds.value.xml], { type: "application/xml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"), { href: url, download: nombre });
-  a.click();
-  URL.revokeObjectURL(url);
+const compilar = () =>
+  hacer("Compilando…", async () => {
+    compilado.value = await pedir<IdsGenerado>("generar_ids", { toml: toml.value });
+    guardar(CLAVES.eir, { matriz: matriz.value, base: base.value, ids: { nombre: compilado.value.salida.split("/").pop(), texto: compilado.value.xml } });
+    aviso.value = "Listo: el .ids cumple el esquema oficial IDS 1.0 y quedó guardado en este navegador para 5.5, 5.6 y 5.7.";
+  });
+
+const muestras = computed(() => info.value?.proyectos.find((p) => p.config === (base.value ? CONFIG[base.value] : CONFIG.CSTM))?.muestras ?? []);
+const probar = () => hacer("Auditando…", async () => void (prueba.value = await auditar({ muestras: muestras.value, matriz: toml.value })));
+const obtenerDatos = (archivo: string) => pedir<Uint8Array>("leer", { ruta: muestras.value.find((m) => m.endsWith(archivo)) });
+
+function importarFormato(e: Event) {
+  const entrada = e.target as HTMLInputElement;
+  const f = entrada.files?.[0];
+  entrada.value = "";
+  if (!f) return;
+  hacer("Leyendo el Excel…", async () => {
+    const { datos } = await pedir<{ datos: Matriz }>("importar_mef", { formato: "matriz", archivo: { nombre: f.name, datos: await f.arrayBuffer() } });
+    base.value = null;
+    matriz.value = { meta: datos.meta, necesidad: datos.necesidad, requisito: datos.requisito };
+    carga.value++;
+    aviso.value = `Se importaron ${datos.requisito.length} requisitos de ${f.name}, todos como revisión manual. Cambia a IDS o a coherencia los que el modelo pueda responder.`;
+  });
 }
 </script>
 
 <template>
-  <section class="lab-eir" aria-label="Compilador de PIR a EIR e IDS en Pyodide">
-    <div class="panel barra-sup">
-      <div>
-        <h2>Compilador en vivo: PIR → EIR → IDS 1.0 (Pyodide)</h2>
-        <p class="nota">
-          Ejecuta el <strong>mismo código Python</strong> que la CLI (<code>validator/ids_builder.py</code> + <code>ifctester</code>) dentro de tu navegador para compilar el <code>.ids</code> y validarlo contra el esquema oficial <code>ids.xsd</code>.
-        </p>
-      </div>
-      <div class="botones-plantilla">
-        <button type="button" class="boton chico" :class="{ primario: plantilla === 'CSTM' }" @click="cargarPlantilla('CSTM')">
-          Caso CS I-4 (CSTM)
-        </button>
-        <button type="button" class="boton chico" :class="{ primario: plantilla === 'LAB01' }" @click="cargarPlantilla('LAB01')">
-          Ejemplo LAB01
-        </button>
-        <button v-if="hayPir51" type="button" class="boton chico" @click="importarPirDe51">
-          Importar PIR de 5.1
-        </button>
-      </div>
-    </div>
-
-    <!-- Motor Pyodide -->
-    <div v-if="estado !== 'listo'" class="panel motor-box">
-      <div>
-        <h3>Motor Python en el navegador</h3>
-        <p class="nota">
-          Enciende Pyodide para compilar tu matriz TOML con <code>validator.ids_builder</code> y validar el XML resultante contra el XSD oficial de buildingSMART IDS 1.0.
-        </p>
-        <button v-if="estado === 'apagado' || estado === 'error'" type="button" class="boton primario" @click="encender">
-          {{ estado === "error" ? "Reintentar motor" : "Encender motor IDS (Pyodide)" }}
-        </button>
-        <p v-if="estado === 'error'" class="error">{{ errorMotor }}</p>
-      </div>
-      <ol v-if="estado === 'cargando'" class="pasos" aria-live="polite">
-        <li v-for="p in PASOS_MOTOR" :key="p.id" :class="estadoPaso(p.id)">
-          <span class="punto" aria-hidden="true"></span>{{ p.texto }}
-        </li>
-        <li class="mono tiempo">{{ segundos }} s</li>
-      </ol>
-    </div>
-
-    <!-- Editor de requisitos EIR -->
+  <section class="lab" aria-label="De PIR a EIR y a un IDS verificable">
     <div class="panel">
-      <div class="cab-sec">
-        <div>
-          <h3>1. Requisitos de Intercambio (<code>[[requisito]]</code> · {{ requisitos.length }})</h3>
-          <p class="nota">Cada regla EIR responde obligatoriamente a una PIR de 5.1 y define qué clase IFC y atributo/propiedad se exige.</p>
-        </div>
-        <button type="button" class="boton chico" @click="agregarRequisito">+ Agregar regla EIR</button>
+      <h2>De la necesidad a una regla que se puede verificar</h2>
+      <p class="nota">
+        Cada requisito responde a una PIR y declara quién lo verifica: el <code>.ids</code>, una regla que mira el modelo completo o una persona.
+        Es la misma matriz que usa la línea de comandos.
+      </p>
+      <div class="fila">
+        <button type="button" class="boton chico" :class="{ primario: base === 'CSTM' }" @click="cargar('CSTM')">Centro de Salud (CSTM)</button>
+        <button type="button" class="boton chico" :class="{ primario: base === 'LAB01' }" @click="cargar('LAB01')">Ejemplo LAB01</button>
+        <button v-if="pir51.length" type="button" class="boton chico" @click="usarPirDe51">Usar mis PIR de 5.1</button>
+        <label v-if="estado === 'listo'" class="boton chico">
+          <input type="file" accept=".xlsx" class="archivo" @change="importarFormato" />Importar formato oficial PIR o EIR (.xlsx)
+        </label>
       </div>
+      <p v-if="estado === 'listo'" class="nota">
+        Acepta los formatos N° 03 y N° 04 del Plan BIM Perú, que se descargan de
+        <a href="https://mef.gob.pe/planbimperu/recursosbim.html" rel="noopener noreferrer">la web del MEF</a>. El archivo no sale de tu equipo.
+      </p>
+    </div>
 
-      <ol class="req-lista">
-        <li v-for="(r, idx) in requisitos" :key="idx" class="req-card">
-          <div class="req-top">
-            <input v-model="r.id" class="mono id-in" aria-label="Código de regla" />
-            <input v-model="r.nombre" class="nom-in" aria-label="Nombre de regla" />
-            <select v-model="r.responde_a" aria-label="PIR a la que responde" class="pir-sel">
-              <option v-for="n in necesidades" :key="n.id" :value="n.id">{{ n.id }}</option>
+    <EncenderMotor boton="Encender el compilador">
+      Enciéndelo para generar el <code>.ids</code>, comprobarlo contra el esquema oficial, probarlo con modelos o importar los formatos del MEF.
+    </EncenderMotor>
+
+    <p v-if="aviso" class="aviso-ok" role="status">{{ aviso }}</p>
+    <p v-if="error" class="error" role="alert">{{ error }}</p>
+
+    <div class="panel">
+      <div class="cab">
+        <div>
+          <h3>1. Requisitos de {{ matriz.meta.proyecto }}</h3>
+          <p class="nota">{{ porCapa.ids }} en el .ids · {{ porCapa.coherencia }} de coherencia · {{ porCapa.manual }} de revisión manual</p>
+        </div>
+        <button type="button" class="boton chico" @click="agregarRequisito">Agregar requisito</button>
+      </div>
+      <p v-if="sinRequisito.length" class="aviso-mal">Sin requisito que las responda: {{ sinRequisito.map((n) => n.id).join(", ") }}</p>
+
+      <details v-for="(r, i) in matriz.requisito" :key="`${carga}-${i}`" class="req">
+        <summary>
+          <span class="mono id">{{ r.id }}</span>
+          <span class="nombre">{{ r.nombre }}</span>
+          <span class="capa" :class="capaDe(r)">{{ CAPA_INFO[capaDe(r)].etiqueta }}</span>
+          <span class="mono pir">{{ r.responde_a }}</span>
+        </summary>
+        <div class="campos">
+          <label><span>Código</span><input v-model="r.id" class="mono" /></label>
+          <label><span>Nombre</span><input v-model="r.nombre" /></label>
+          <label class="ancho">
+            <span>Responde a</span>
+            <select v-model="r.responde_a"><option v-for="n in matriz.necesidad" :key="n.id" :value="n.id">{{ n.id }} · {{ n.pregunta }}</option></select>
+          </label>
+          <label class="ancho">
+            <span>Quién lo verifica</span>
+            <select :value="capaDe(r)" @change="cambiarCapa(r, ($event.target as HTMLSelectElement).value as Capa)">
+              <option v-for="(c, clave) in CAPA_INFO" :key="clave" :value="clave">{{ c.etiqueta }} · {{ c.quien }}</option>
             </select>
-            <button
-              type="button"
-              class="boton chico peligro"
-              :disabled="requisitos.length <= 1"
-              @click="eliminarRequisito(idx)"
-            >
-              Quitar
-            </button>
-          </div>
+          </label>
 
-          <div class="req-grid">
-            <label>
-              <span>Clase(s) IFC (<code>aplica_a</code>, separadas por coma)</span>
-              <input v-model="r.aplica_a" class="mono" placeholder="IFCSPACE" />
+          <template v-if="capaDe(r) !== 'manual'">
+            <label class="ancho">
+              <span>Se aplica a (clases IFC, separadas por comas)</span>
+              <input :value="textoClases(r)" class="mono" @change="ponerClases(r, ($event.target as HTMLInputElement).value)" />
             </label>
+          </template>
+
+          <template v-if="capaDe(r) === 'ids'">
+            <label class="marca ancho">
+              <input type="checkbox" :checked="r.min_ocurrencias === 1" @change="r.min_ocurrencias = ($event.target as HTMLInputElement).checked ? 1 : 0" />
+              El modelo debe traer al menos uno
+            </label>
+            <fieldset class="ancho">
+              <legend>Cada elemento debe cumplir</legend>
+              <div v-for="(e, j) in r.exige" :key="j" class="exige">
+                <label>
+                  <span>Tipo</span>
+                  <select :value="e.tipo" @change="cambiarTipo(e, ($event.target as HTMLSelectElement).value as Exigencia['tipo'])">
+                    <option value="atributo">Atributo</option>
+                    <option value="propiedad">Propiedad</option>
+                    <option value="pertenece_a">Pertenece a</option>
+                  </select>
+                </label>
+                <template v-if="e.tipo === 'pertenece_a'">
+                  <label><span>Contenedor</span><input v-model="e.entidad" class="mono" /></label>
+                  <label class="doble">
+                    <span>Relación</span>
+                    <select v-model="e.relacion">
+                      <option value="IFCRELCONTAINEDINSPATIALSTRUCTURE">Contenido en (muros, puertas, equipos)</option>
+                      <option value="IFCRELAGGREGATES">Parte de (ambientes, niveles)</option>
+                    </select>
+                  </label>
+                </template>
+                <template v-else>
+                  <label v-if="e.tipo === 'propiedad'"><span>Conjunto</span><input v-model="e.pset" class="mono" /></label>
+                  <label><span>Nombre</span><input v-model="e.nombre" class="mono" /></label>
+                  <label v-if="e.tipo === 'propiedad'"><span>Tipo de dato</span><input v-model="e.tipo_dato" class="mono" placeholder="IFCLABEL" /></label>
+                  <label>
+                    <span>Condición</span>
+                    <select :value="condicionDe(e)" @change="ponerCondicion(e, ($event.target as HTMLSelectElement).value as Condicion, textoCondicion(e))">
+                      <option v-for="(t, c) in CONDICIONES" :key="c" :value="c">{{ t }}</option>
+                    </select>
+                  </label>
+                  <label v-if="condicionDe(e) !== 'nada'">
+                    <span>{{ condicionDe(e) === "valores" ? "Valores, separados por ;" : CONDICIONES[condicionDe(e)] }}</span>
+                    <input :value="textoCondicion(e)" class="mono" @change="ponerCondicion(e, condicionDe(e), ($event.target as HTMLInputElement).value)" />
+                  </label>
+                </template>
+                <button v-if="r.exige!.length > 1" type="button" class="boton chico" :aria-label="`Quitar exigencia ${j + 1} de ${r.id}`" @click="r.exige!.splice(j, 1)">Quitar</button>
+              </div>
+              <button type="button" class="boton chico" @click="r.exige!.push({ tipo: 'atributo', nombre: 'Name' })">Agregar exigencia</button>
+            </fieldset>
+          </template>
+
+          <template v-if="capaDe(r) === 'coherencia'">
             <label>
-              <span>Tipo de exigencia</span>
-              <select v-model="r.exige_tipo">
-                <option value="atributo">Atributo IFC (Name, Elevation...)</option>
-                <option value="propiedad">Propiedad en PropertySet (Pset_*)</option>
+              <span>Control</span>
+              <select :value="r.control" @change="cambiarControl(r, ($event.target as HTMLSelectElement).value as any)">
+                <option value="valor_unico">Valor sin repetir</option>
+                <option value="medida_minima">Medida mínima en metros</option>
+                <option value="programa">Programa arquitectónico</option>
               </select>
             </label>
-            <label v-if="r.exige_tipo === 'propiedad'">
-              <span>PropertySet (<code>pset</code>)</span>
-              <input v-model="r.exige_pset" class="mono" placeholder="Pset_WallCommon" />
-            </label>
-            <label>
-              <span>Nombre del atributo o propiedad</span>
-              <input v-model="r.exige_nombre" class="mono" placeholder="Name" />
-            </label>
-            <label v-if="r.exige_tipo === 'propiedad'">
-              <span>Tipo de dato IFC (opcional)</span>
-              <input v-model="r.exige_tipo_dato" class="mono" placeholder="IFCBOOLEAN" />
-            </label>
-            <label>
-              <span>Patrón regex opcional (<code>xs:pattern</code>)</span>
-              <input v-model="r.exige_patron" class="mono" placeholder="Ej. CSTM o MUR-[0-9]{3}" />
-            </label>
-            <label class="span-2">
-              <span>Descripción e instrucciones para el proveedor</span>
-              <input v-model="r.descripcion" />
-            </label>
-          </div>
-        </li>
-      </ol>
+            <label><span>Atributo</span><input v-model="r.atributo" class="mono" /></label>
+            <label v-if="r.control === 'medida_minima'"><span>Mínimo (m)</span><input v-model.number="r.minimo" type="number" step="0.05" min="0" /></label>
+            <fieldset v-if="r.control === 'programa'" class="ancho">
+              <legend>Ambientes que el modelo debe traer</legend>
+              <div v-for="(a, j) in r.ambiente" :key="j" class="ambiente">
+                <label><span>Ambiente</span><input v-model="a.nombre" /></label>
+                <label><span>Cantidad</span><input v-model.number="a.cantidad" type="number" min="1" placeholder="1" /></label>
+                <label><span>Área mínima (m²)</span><input v-model.number="a.area_min" type="number" min="0" step="0.5" /></label>
+                <button type="button" class="boton chico" :aria-label="`Quitar ${a.nombre}`" :disabled="r.ambiente!.length === 1" @click="r.ambiente!.splice(j, 1)">Quitar</button>
+              </div>
+              <button type="button" class="boton chico" @click="r.ambiente!.push({ nombre: 'Ambiente nuevo', cantidad: 1 })">Agregar ambiente</button>
+            </fieldset>
+          </template>
 
-      <div class="compilar-barra">
-        <button
-          type="button"
-          class="boton primario"
-          :disabled="estado !== 'listo' || compilando"
-          @click="compilarIds"
-        >
-          {{ compilando ? "Compilando y validando XSD…" : "Compilar .ids en vivo (Python)" }}
-        </button>
-        <span v-if="estado !== 'listo'" class="nota">Enciende el motor Pyodide arriba para compilar el XML IDS 1.0.</span>
-        <span v-else-if="info" class="mono ver">ifctester {{ info.ifctester }}</span>
+          <label class="ancho"><span>{{ capaDe(r) === "manual" ? "Criterio de aceptación" : "Descripción" }}</span><input v-model="r.descripcion" /></label>
+          <label v-if="capaDe(r) !== 'manual'" class="ancho"><span>Cómo se corrige</span><input v-model="r.instrucciones" /></label>
+          <label class="ancho"><span>Fuente ({{ r.clase.toLowerCase() }})</span><input v-model="r.fuente" /></label>
+          <button type="button" class="boton chico peligro" :disabled="matriz.requisito.length === 1" @click="quitarRequisito(i)">Eliminar {{ r.id }}</button>
+        </div>
+      </details>
+
+      <div class="fila compilar">
+        <button type="button" class="boton primario" :disabled="estado !== 'listo' || !!ocupado" @click="compilar">{{ ocupado || "Generar el .ids" }}</button>
+        <button type="button" class="boton" :disabled="estado !== 'listo' || !!ocupado" @click="probar">Probar esta matriz con modelos</button>
+        <span v-if="estado !== 'listo'" class="nota">Enciende el compilador para usar estos botones.</span>
       </div>
-
-      <p v-if="errorCompilacion" class="error pre-err" role="alert">{{ errorCompilacion }}</p>
-      <p v-if="aviso" class="ok-msg" role="status" aria-live="polite">{{ aviso }}</p>
     </div>
 
-    <!-- Salidas: TOML maestro + XML IDS compilado -->
-    <div class="doble-salida">
-      <section class="panel">
-        <h3>2. Matriz maestra (TOML)</h3>
-        <p class="nota">Fuente de verdad enviada a <code>validator.ids_builder.generar_ids_desde_toml()</code>.</p>
-        <pre class="bloque-cod"><code>{{ tomlMaestro }}</code></pre>
-      </section>
+    <section v-if="prueba" class="prueba">
+      <h3>Qué encontró tu matriz en los modelos de ejemplo</h3>
+      <ReporteModelo v-for="r in prueba.reports" :key="r.file + prueba.generated_at" :reporte="r" :obtener-datos="obtenerDatos" />
+    </section>
 
+    <div class="salidas">
       <section class="panel">
-        <div class="cab-sec">
-          <div>
-            <h3>3. Archivo <code>.ids</code> generado (IDS 1.0 XML)</h3>
-            <p v-if="resultadoIds" class="nota">
-              <span class="insignia clase-didactico">[VÁLIDO IDS 1.0 XSD]</span>
-              {{ resultadoIds.reglas }} reglas · {{ resultadoIds.necesidades }} PIR trazadas
-            </p>
-            <p v-else class="nota">Pulsa "Compilar .ids en vivo" para generar y validar el XML contra <code>ids.xsd</code>.</p>
-          </div>
-          <button type="button" class="boton primario chico" :disabled="!resultadoIds" @click="descargarIds">
-            Descargar .ids
-          </button>
+        <div class="cab">
+          <h3>2. Matriz (TOML)</h3>
+          <button type="button" class="boton chico" @click="descargar(`${matriz.meta.proyecto}-requisitos.toml`, toml, 'text/plain;charset=utf-8')">Descargar .toml</button>
         </div>
-        <pre v-if="resultadoIds" class="bloque-cod"><code>{{ resultadoIds.xml }}</code></pre>
-        <div v-else class="vacio-xml">Aún no se ha compilado el archivo <code>.ids</code> en esta sesión.</div>
+        <pre tabindex="0" aria-label="Matriz en TOML"><code>{{ toml }}</code></pre>
+      </section>
+      <section class="panel">
+        <div class="cab">
+          <h3>3. Archivo .ids</h3>
+          <button type="button" class="boton chico" :disabled="!compilado" @click="descargar(compilado!.salida.split('/').pop()!, compilado!.xml, 'application/xml')">Descargar .ids</button>
+        </div>
+        <pre v-if="compilado" tabindex="0" aria-label="Archivo IDS generado"><code>{{ compilado.xml }}</code></pre>
+        <p v-else class="vacio">Pulsa «Generar el .ids» para verlo. Solo incluye los requisitos marcados como IDS.</p>
       </section>
     </div>
   </section>
 </template>
 
 <style scoped>
-.lab-eir { display: grid; gap: 1.25rem; }
-.barra-sup {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  flex-wrap: wrap;
-  gap: 1rem;
-  border-left: 5px solid var(--azul);
-}
+.lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
-h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
-.nota { margin: 0; font-size: 0.88rem; color: var(--tinta-2); max-width: 72ch; }
-.botones-plantilla { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.nota { margin: 0; font-size: 0.88rem; color: var(--tinta-2); max-width: 74ch; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.8rem 0 0.5rem; }
+.compilar { margin-top: 1.1rem; }
+.cab { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.75rem; }
+.aviso-ok, .aviso-mal { margin: 0; padding: 0.55rem 0.85rem; border-radius: 4px; font-size: 0.9rem; font-weight: 600; }
+.aviso-ok { background: var(--ok-fondo); color: var(--ok); }
+.aviso-mal { background: var(--aviso-fondo); color: var(--aviso); margin-bottom: 0.75rem; }
+.error { margin: 0; padding: 0.65rem 0.85rem; border-radius: 4px; background: var(--mal-fondo); color: var(--mal); font-weight: 600; white-space: pre-wrap; }
 
-.motor-box { display: grid; grid-template-columns: 1fr auto; gap: 1.25rem; align-items: start; }
-.motor-box .boton { margin-top: 0.7rem; }
-.pasos { list-style: none; margin: 0; padding: 0; min-width: 14rem; font-size: 0.88rem; }
-.pasos li { display: flex; align-items: center; gap: 0.55rem; padding: 0.25rem 0; color: var(--tinta-2); }
-.pasos li.activo { color: var(--tinta); font-weight: 700; }
-.pasos li.hecho { color: var(--ok); }
-.punto { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid currentColor; flex: none; }
-.pasos li.hecho .punto { background: currentColor; }
-.tiempo { font-size: 0.78rem; padding-left: 1.3rem; }
+.req { border-top: 1px solid var(--linea); }
+.req[open] { background: var(--papel-claro); }
+summary::before { content: "▸"; color: var(--tinta-2); transition: transform 0.15s; }
+.req[open] > summary::before { transform: rotate(90deg); }
+summary { display: grid; grid-template-columns: 0.8rem 2.6rem 1fr auto 4rem; gap: 0.6rem; align-items: center; padding: 0.55rem 0.5rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: var(--papel-2); }
+.id { font-weight: 700; color: var(--azul); }
+.nombre { font-weight: 600; min-width: 0; }
+.pir { color: var(--tinta-2); font-size: 0.82rem; text-align: right; }
+.capa { padding: 0.05rem 0.5rem; border-radius: 3px; font-size: 0.76rem; font-weight: 700; background: var(--papel-2); color: var(--tinta-2); }
+.capa.ids { background: var(--azul-suave); color: var(--azul); }
+.capa.coherencia { background: var(--ok-fondo); color: var(--ok); }
+.capa.manual { background: var(--aviso-fondo); color: var(--aviso); }
 
-.cab-sec { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.85rem; }
-.req-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
-.req-card { border: 1px solid var(--linea); border-radius: 5px; padding: 0.85rem; background: var(--papel-claro); min-width: 0; }
-.req-top { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.65rem; }
-.id-in { width: 5.5rem; font-weight: 700; color: var(--azul); }
-.nom-in { flex: 1 1 10rem; min-width: 0; font-weight: 600; }
-.pir-sel { width: 6.5rem; }
-.peligro { border-color: var(--mal); color: var(--mal); }
+.campos { display: grid; grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1fr); gap: 0.7rem; padding: 0.4rem 0.75rem 1rem; }
+.ancho { grid-column: 1 / -1; }
+label:not(.marca, .boton) { display: grid; gap: 0.2rem; font-size: 0.8rem; font-weight: 600; color: var(--tinta-2); min-width: 0; align-content: start; }
+input:not([type="checkbox"], .archivo), select { font: inherit; font-weight: 400; color: var(--tinta); background: white; border: 1px solid var(--linea); border-radius: 4px; padding: 0.38rem 0.5rem; width: 100%; min-width: 0; height: 2.2rem; }
+input.mono { font-family: var(--mono); font-size: 0.86rem; }
+.marca { display: flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; cursor: pointer; }
+.marca input { accent-color: var(--azul); }
+fieldset { margin: 0; padding: 0.5rem 0.8rem 0.8rem; border: 1px solid var(--linea); border-radius: 4px; min-width: 0; }
+legend { padding: 0 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--azul); }
+.exige { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.55rem; align-items: end; padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 1px solid var(--linea); }
+.exige .boton { justify-self: start; }
+.doble { grid-column: span 2; }
+.ambiente { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 8rem auto; gap: 0.55rem; align-items: end; margin-bottom: 0.55rem; }
+.peligro { justify-self: start; grid-column: 1 / -1; border-color: var(--mal); color: var(--mal); }
 
-.req-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
-.span-2 { grid-column: 1 / -1; }
-label { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.8rem; font-weight: 600; color: var(--tinta-2); }
-input, select {
-  font: inherit;
-  font-weight: 400;
-  color: var(--tinta);
-  background: white;
-  border: 1px solid var(--linea);
-  border-radius: 4px;
-  padding: 0.38rem 0.5rem;
-  width: 100%;
-}
+.prueba { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.salidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+pre { margin: 0; padding: 0.85rem; background: var(--papel-2); border: 1px solid var(--linea); border-radius: 4px; overflow: auto; max-height: 24rem; font-size: 0.78rem; line-height: 1.45; }
+.vacio { margin: 0; padding: 1.5rem 1rem; border: 1px dashed var(--linea); border-radius: 4px; text-align: center; color: var(--tinta-2); font-size: 0.9rem; }
 
-.compilar-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
-.ver { font-size: 0.78rem; color: var(--tinta-2); }
-.error { color: var(--mal); font-weight: 600; font-size: 0.9rem; margin: 0.65rem 0 0; }
-.pre-err { white-space: pre-wrap; background: var(--mal-fondo); padding: 0.65rem 0.8rem; border-radius: 4px; }
-.ok-msg { color: var(--ok); font-weight: 600; font-size: 0.9rem; margin: 0.65rem 0 0; }
-
-.doble-salida { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-.bloque-cod {
-  margin: 0.6rem 0 0;
-  padding: 0.85rem;
-  background: var(--papel-2);
-  border: 1px solid var(--linea);
-  border-radius: 4px;
-  overflow-x: auto;
-  max-height: 24rem;
-  font-size: 0.78rem;
-  line-height: 1.45;
-}
-.vacio-xml {
-  margin-top: 0.75rem;
-  padding: 1.5rem 1rem;
-  border: 1px dashed var(--linea);
-  border-radius: 4px;
-  text-align: center;
-  color: var(--tinta-2);
-  font-size: 0.88rem;
-}
-
-@media (max-width: 820px) {
-  .motor-box, .doble-salida { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .req-grid { grid-template-columns: 1fr; }
+@media (max-width: 820px) { .salidas { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  summary { grid-template-columns: 0.8rem 2.6rem 1fr auto; }
+  .pir { display: none; }
+  .campos { grid-template-columns: minmax(0, 1fr); padding-inline: 0.4rem; }
+  .ambiente { grid-template-columns: 1fr 1fr; }
+  .ambiente label:first-child { grid-column: 1 / -1; }
+  .doble { grid-column: auto; }
 }
 </style>

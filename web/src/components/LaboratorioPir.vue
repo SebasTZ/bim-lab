@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, ref, watch } from "vue";
-
-const CLAVE_LS = "bim-lab:pir:5-1:v1";
+import { MATRICES } from "../data/proyectos";
+import { CLAVES, descargar, guardar, leer } from "../lib/navegador";
+import { aToml } from "../lib/toml";
 
 const HITOS = [
   "H-02 · Estudios básicos",
@@ -23,113 +24,22 @@ const UPSS_LISTA = [
   "Servicios Generales y Salud Ambiental",
 ];
 
-const PLANTILLA_CSTM = {
-  proyecto: "CSTM",
-  titulo: "CS I-4 Tingo María - Matriz de necesidades de información (PIR)",
-  cui: "2550234 (ficticio)",
-  clase: "PROPUESTA",
-  necesidades: [
-    {
-      id: "PIR-01",
-      pregunta: "¿La entrega pertenece al expediente técnico del Centro de Salud I-4 Tingo María?",
-      decision: "Registrar el contenedor en el expediente correcto dentro del EDC y habilitar revisión.",
-      hito: "H-03 · Anteproyecto arquitectónico",
-      upss: "General / Todo el establecimiento",
-      clase: "PROPUESTA",
-      fuente: "Estándar de información del proyecto (caso ficticio CSTM)",
-    },
-    {
-      id: "PIR-02",
-      pregunta: "¿Cada ambiente asistencial declara su código, nombre de UPSS y área útil conforme al programa médico arquitectónico?",
-      decision: "Validar la cobertura de la cartera de servicios y el cumplimiento de áreas mínimas antes de ingeniería de detalle.",
-      hito: "H-03 · Anteproyecto arquitectónico",
-      upss: "UPSS Consulta Externa",
-      clase: "PROPUESTA",
-      fuente: "Pendiente de amarre a cláusula específica de NTS N° 113-MINSA/DGIEM-V.01 y RNE A.050",
-    },
-    {
-      id: "PIR-03",
-      pregunta: "¿Qué niveles y elevaciones conforman el bloque asistencial y el bloque de servicios?",
-      decision: "Compatibilizar alturas libres entre arquitectura, estructuras e instalaciones y metrar por piso.",
-      hito: "H-04 · Ingeniería de detalle",
-      upss: "General / Todo el establecimiento",
-      clase: "PROPUESTA",
-      fuente: "Pendiente de amarre a NTS N° 113-MINSA/DGIEM-V.01 (alturas libres mínimas)",
-    },
-    {
-      id: "PIR-04",
-      pregunta: "¿Qué ambientes de urgencias, internamiento y partos requieren puntos de gases medicinales y climatización?",
-      decision: "Coordinar recorridos críticos sin interferencias con la estructura antes del presupuesto.",
-      hito: "H-05 · Coordinación federada",
-      upss: "UPSS Urgencias y Emergencias",
-      clase: "PROPUESTA",
-      fuente: "Pendiente de amarre a NTS N° 113-MINSA/DGIEM-V.01 (instalaciones mecánicas)",
-    },
-    {
-      id: "PIR-05",
-      pregunta: "¿Qué equipamiento biomédico y mobiliario corresponde a cada ambiente y qué acometida técnica requiere?",
-      decision: "Vincular el listado de equipamiento con las partidas presupuestales y preparar datos para operación (AIR).",
-      hito: "H-06 · Metrados y presupuesto",
-      upss: "UPSS Internamiento",
-      clase: "PROPUESTA",
-      fuente: "Pendiente de amarre a anexos de equipamiento I-4 de NTS N° 113-MINSA/DGIEM-V.01",
-    },
-  ],
-};
-
-const PLANTILLA_LAB01 = {
-  proyecto: "LAB01",
-  titulo: "LAB01 - Requisitos mínimos de entrega (arquitectura)",
-  cui: "No aplica (ejemplo base)",
-  clase: "DIDACTICO",
-  necesidades: [
-    {
-      id: "PIR-01",
-      pregunta: "¿La entrega pertenece a este proyecto?",
-      decision: "Registrar la entrega en el expediente correcto",
-      hito: "H-03 · Anteproyecto arquitectónico",
-      upss: "General / Todo el establecimiento",
-      clase: "DIDACTICO",
-      fuente: "requisitos/LAB01-requisitos.toml",
-    },
-    {
-      id: "PIR-02",
-      pregunta: "¿En qué nivel del edificio está cada elemento?",
-      decision: "Coordinar especialidades y metrar por piso",
-      hito: "H-04 · Ingeniería de detalle",
-      upss: "General / Todo el establecimiento",
-      clase: "DIDACTICO",
-      fuente: "requisitos/LAB01-requisitos.toml",
-    },
-    {
-      id: "PIR-03",
-      pregunta: "¿Se puede identificar cada muro en planos y metrados?",
-      decision: "Vincular el modelo con el presupuesto y las observaciones",
-      hito: "H-06 · Metrados y presupuesto",
-      upss: "General / Todo el establecimiento",
-      clase: "DIDACTICO",
-      fuente: "requisitos/LAB01-requisitos.toml",
-    },
-    {
-      id: "PIR-04",
-      pregunta: "¿Qué muros son exteriores y cuáles son portantes?",
-      decision: "Revisar la envolvente y la estructura",
-      hito: "H-05 · Coordinación federada",
-      upss: "General / Todo el establecimiento",
-      clase: "DIDACTICO",
-      fuente: "requisitos/LAB01-requisitos.toml",
-    },
-    {
-      id: "PIR-05",
-      pregunta: "¿A qué altura está cada nivel?",
-      decision: "Compatibilizar arquitectura con estructuras",
-      hito: "H-04 · Ingeniería de detalle",
-      upss: "General / Todo el establecimiento",
-      clase: "DIDACTICO",
-      fuente: "requisitos/LAB01-requisitos.toml",
-    },
-  ],
-};
+// Las necesidades salen de requisitos/*.toml. LAB01 no declara hito ni UPSS: es un ejemplo sin proyecto detrás
+const plantilla = (codigo, cui) => ({
+  proyecto: codigo,
+  titulo: `${MATRICES[codigo].meta.titulo.split(" - ")[0]} - Matriz de necesidades de información (PIR)`,
+  cui,
+  clase: MATRICES[codigo].meta.clase,
+  necesidades: MATRICES[codigo].necesidad.map((n) => ({
+    hito: "",
+    upss: UPSS_LISTA[0],
+    clase: MATRICES[codigo].meta.clase,
+    fuente: `requisitos/${codigo}-requisitos.toml`,
+    ...n,
+  })),
+});
+const PLANTILLA_CSTM = plantilla("CSTM", "2550234 (ficticio)");
+const PLANTILLA_LAB01 = plantilla("LAB01", "No aplica (ejemplo base)");
 
 const clonar = (x) => JSON.parse(JSON.stringify(x));
 
@@ -153,43 +63,27 @@ function cargarPlantilla(nombre) {
 }
 
 onMounted(() => {
-  try {
-    const raw = localStorage.getItem(CLAVE_LS);
-    if (!raw) return;
-    const saved = JSON.parse(raw);
-    if (saved && Array.isArray(saved.necesidades) && saved.necesidades.length) {
-      casoActivo.value = saved.casoActivo || "CSTM";
-      proyecto.value = saved.proyecto || PLANTILLA_CSTM.proyecto;
-      titulo.value = saved.titulo || PLANTILLA_CSTM.titulo;
-      cui.value = saved.cui || PLANTILLA_CSTM.cui;
-      claseGeneral.value = saved.claseGeneral || "PROPUESTA";
-      necesidades.value = saved.necesidades;
-    }
-  } catch {
-    // localStorage no disponible
-  }
+  const saved = leer(CLAVES.pir);
+  if (!saved?.necesidades?.length) return;
+  casoActivo.value = saved.casoActivo || "CSTM";
+  proyecto.value = saved.proyecto || PLANTILLA_CSTM.proyecto;
+  titulo.value = saved.titulo || PLANTILLA_CSTM.titulo;
+  cui.value = saved.cui || PLANTILLA_CSTM.cui;
+  claseGeneral.value = saved.claseGeneral || "PROPUESTA";
+  necesidades.value = saved.necesidades;
 });
 
 watch(
   [casoActivo, proyecto, titulo, cui, claseGeneral, necesidades],
-  () => {
-    try {
-      localStorage.setItem(
-        CLAVE_LS,
-        JSON.stringify({
-          casoActivo: casoActivo.value,
-          proyecto: proyecto.value,
-          titulo: titulo.value,
-          cui: cui.value,
-          claseGeneral: claseGeneral.value,
-          necesidades: necesidades.value,
-          actualizado: new Date().toISOString(),
-        }),
-      );
-    } catch {
-      // ignorar si el navegador bloquea storage
-    }
-  },
+  () =>
+    guardar(CLAVES.pir, {
+      casoActivo: casoActivo.value,
+      proyecto: proyecto.value,
+      titulo: titulo.value,
+      cui: cui.value,
+      claseGeneral: claseGeneral.value,
+      necesidades: necesidades.value,
+    }),
   { deep: true },
 );
 
@@ -272,49 +166,29 @@ const diagnostico = computed(() => {
   return { errores, avisos, valido: errores.length === 0 };
 });
 
-function escToml(texto) {
-  return String(texto ?? "")
-    .replace(/\\/g, "\\\\")
-    .replace(/"/g, '\\"')
-    .replace(/\r?\n/g, " ")
-    .trim();
-}
-
-const tomlGenerado = computed(() => {
-  const codigo = (proyecto.value || "CSTM").trim().toUpperCase();
-  const hoy = new Date().toISOString().slice(0, 10);
-  const lineas = [
-    `# Matriz de necesidades de información (PIR) · ${codigo}`,
-    `# Generada en bim-lab (Actividad 5.1 Evaluación y necesidad).`,
-    `# CUI: ${cui.value || "ficticio"} · Clase general: ${claseGeneral.value}`,
-    `# Nota: en la Actividad 5.2 cada [[necesidad]] se vincula con [[requisito]] (EIR) para compilar el .ids.`,
-    ``,
-    `[meta]`,
-    `proyecto    = "${escToml(codigo)}"`,
-    `titulo      = "${escToml(titulo.value)}"`,
-    `version     = "0.1.0"`,
-    `fecha       = "${hoy}"`,
-    `ifc_version = ["IFC2X3", "IFC4"]`,
-    `clase       = "${escToml(claseGeneral.value)}"`,
-    `salida      = "ids/${escToml(codigo)}-requisitos-minimos.ids"`,
-    ``,
-    `# 1. Necesidades de información de la entidad (PIR)`,
-  ];
-
-  for (const n of necesidades.value) {
-    lineas.push(``);
-    lineas.push(`[[necesidad]]`);
-    lineas.push(`id       = "${escToml(n.id)}"`);
-    lineas.push(`pregunta = "${escToml(n.pregunta)}"`);
-    lineas.push(`decision = "${escToml(n.decision)}"`);
-    if (n.hito) lineas.push(`hito     = "${escToml(n.hito)}"`);
-    if (n.upss) lineas.push(`upss     = "${escToml(n.upss)}"`);
-    if (n.clase) lineas.push(`clase    = "${escToml(n.clase)}"`);
-    if (n.fuente) lineas.push(`fuente   = "${escToml(n.fuente)}"`);
-  }
-
-  return lineas.join("\n") + "\n";
-});
+const codigoProyecto = computed(() => proyecto.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "CSTM");
+const tomlGenerado = computed(() =>
+  aToml(
+    {
+      meta: {
+        proyecto: codigoProyecto.value,
+        titulo: titulo.value,
+        version: "0.1.0",
+        fecha: new Date().toISOString().slice(0, 10),
+        ifc_version: MATRICES[casoActivo.value]?.meta.ifc_version ?? ["IFC4"],
+        clase: claseGeneral.value,
+        salida: `ids/${codigoProyecto.value}-requisitos-minimos.ids`,
+      },
+      necesidad: necesidades.value,
+    },
+    [
+      `Matriz de necesidades de información (PIR) · ${codigoProyecto.value}`,
+      "Generada en bim-lab (Actividad 5.1 Evaluación y necesidad).",
+      `CUI: ${cui.value || "ficticio"} · Clase general: ${claseGeneral.value}`,
+      "En la Actividad 5.2 cada [[necesidad]] se vincula con un [[requisito]] (EIR) para generar el .ids.",
+    ].join("\n"),
+  ),
+);
 
 async function copiarToml() {
   try {
@@ -326,13 +200,9 @@ async function copiarToml() {
 }
 
 function descargarToml() {
-  const codigo = (proyecto.value || "CSTM").trim().replace(/[^A-Za-z0-9_-]/g, "") || "CSTM";
-  const blob = new Blob([tomlGenerado.value], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"), { href: url, download: `${codigo}-pir.toml` });
-  a.click();
-  URL.revokeObjectURL(url);
-  avisoCopia.value = `Archivo ${codigo}-pir.toml descargado.`;
+  const nombre = `${codigoProyecto.value}-pir.toml`;
+  descargar(nombre, tomlGenerado.value, "text/plain;charset=utf-8");
+  avisoCopia.value = `Archivo ${nombre} descargado.`;
 }
 </script>
 
@@ -456,6 +326,7 @@ function descargarToml() {
             <label>
               <span>Hito de entrega</span>
               <select v-model="n.hito">
+                <option value="">Sin definir</option>
                 <option v-for="h in HITOS" :key="h" :value="h">{{ h }}</option>
               </select>
             </label>

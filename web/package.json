@@ -6,13 +6,20 @@
     "motor": "node scripts/preparar-motor.mjs",
     "dev": "pnpm motor && astro dev",
     "build": "pnpm motor && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "prueba": "node pruebas/navegador.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/vue": "^7.1.6",
     "astro": "^7.4.14",
     "fflate": "^0.8.4",
-    "vue": "^3.5.47"
+    "smol-toml": "^1.9.1",
+    "three": "^0.188.0",
+    "vue": "^3.5.47",
+    "web-ifc": "^0.0.81"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

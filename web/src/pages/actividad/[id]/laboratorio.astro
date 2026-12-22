@@ -48,8 +48,9 @@ const clase = CLASES_LAB[actividad.id] ?? "DIDACTICO";
     <>
       <section class="intro-val">
         <p>
-          Sube un archivo <code>.ifc</code> y el laboratorio lo audita en dos capas: el <strong>nombre del archivo</strong> contra la convención del proyecto (<code>lab.toml</code>) y el <strong>contenido</strong> contra un IDS (Information Delivery Specification).
-          El motor corre íntegramente en tu navegador con Pyodide e IfcOpenShell: tus archivos no salen de tu computadora.
+          Sube un archivo <code>.ifc</code> y el laboratorio lo revisa en tres capas: el <strong>contenedor</strong> (nombre, plan de entregas y lectura del archivo),
+          el <strong>contenido</strong> de cada elemento con un IDS y la <strong>coherencia</strong> del modelo completo, que un IDS no puede evaluar.
+          Todo corre en tu navegador: tus archivos no salen de tu computadora.
         </p>
         <ul class="lados">
           <li><strong>Control de calidad del proveedor (5.6):</strong> autoverifica tu modelo antes de promoverlo de Trabajo en progreso a Compartido.</li>

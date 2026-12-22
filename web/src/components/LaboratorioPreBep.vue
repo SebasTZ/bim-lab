@@ -1,51 +1,36 @@
 <script setup>
 import { computed, onMounted, ref, watch } from "vue";
+import { capaDe, MATRICES } from "../data/proyectos";
+import { CLAVES, descargar, guardar, leer } from "../lib/navegador";
 
-const CLAVE_EIR_52 = "bim-lab:eir-ids:5-2:v1";
-const CLAVE_PREBEP_53 = "bim-lab:prebep:5-3:v1";
-
-const RESPUESTAS_INICIALES = [
-  {
-    reqId: "R01",
-    reqNombre: "Código de proyecto CSTM",
-    respondeA: "PIR-01",
-    herramienta: "Plantilla openBIM / software de autoría configurado",
-    esquemaIfc: "IFC4",
-    responsable: "Gestor BIM",
-    metodoQa: "Validación automática en bim-lab (capa 1 + IDS) en cada hito",
-    cumplimiento: "Cumple",
-  },
-  {
-    reqId: "R02",
-    reqNombre: "Ambientes asistenciales identificados (IfcSpace)",
-    respondeA: "PIR-02",
-    herramienta: "Autoría arquitectónica + tabla de programación UPSS",
-    esquemaIfc: "IFC4",
-    responsable: "Arquitecto proyectista",
-    metodoQa: "Revisión de código, UPSS y área útil antes de H-03",
-    cumplimiento: "Cumple",
-  },
-  {
-    reqId: "R03",
-    reqNombre: "Niveles con elevación definida",
-    respondeA: "PIR-03",
-    herramienta: "Archivo maestro de niveles y ejes compartidos",
-    esquemaIfc: "IFC4",
-    responsable: "Coordinador BIM",
-    metodoQa: "Control de elevaciones federadas previo a H-04",
-    cumplimiento: "Cumple",
-  },
-  {
-    reqId: "R04",
-    reqNombre: "Muros portantes y exteriores (Pset_WallCommon)",
-    respondeA: "PIR-04",
-    herramienta: "Perfil de exportación IFC con mapeo explícito de PropertySets",
-    esquemaIfc: "IFC4",
-    responsable: "Arquitecto proyectista / Ing. estructural",
-    metodoQa: "Prueba piloto en Movilización (5.5) + auditoría IDS antes de compartir",
-    cumplimiento: "Requiere ajuste en 5.5",
-  },
+// Punto de partida de la respuesta, según quién verifica cada requisito y a qué se aplica
+const METODO_QA = {
+  ids: "Auditoría con el .ids antes de compartir cada revisión",
+  coherencia: "Auditoría del modelo completo (capa 3) antes de compartir",
+  manual: "Revisión del especialista, con acta",
+};
+const ENFOQUES = [
+  { si: /IFCSPACE/, herramienta: "Tabla de ambientes y programa arquitectónico", responsable: "Arquitecto proyectista" },
+  { si: /IFCFURNITURE|IFCMEDICALDEVICE/, herramienta: "Biblioteca de equipos con código y ambiente", responsable: "Especialista en equipamiento" },
+  { si: /IFCBUILDINGSTOREY/, herramienta: "Archivo maestro de niveles y ejes compartidos", responsable: "Coordinador BIM" },
+  { si: /IFCWALL/, herramienta: "Perfil de exportación IFC con los conjuntos de propiedades mapeados", responsable: "Arquitecto e ing. estructural" },
+  { si: /IFCDOOR/, herramienta: "Familias de puertas con el ancho de vano parametrizado", responsable: "Arquitecto proyectista" },
 ];
+const responder = (r) => {
+  const enfoque = ENFOQUES.find((e) => e.si.test([r.aplica_a ?? ""].flat().join(" ")));
+  return {
+    reqId: r.id,
+    reqNombre: r.nombre,
+    respondeA: r.responde_a,
+    herramienta: enfoque?.herramienta ?? "Plantilla del proyecto en el software de autoría",
+    esquemaIfc: "IFC4",
+    responsable: enfoque?.responsable ?? "Gestor BIM",
+    metodoQa: METODO_QA[capaDe(r)],
+    // El conjunto propio de ambientes se debe probar antes de comprometerse
+    cumplimiento: (r.exige ?? []).some((e) => e.pset?.startsWith("CSTM_")) ? "Requiere ajuste en 5.5" : "Cumple",
+  };
+};
+const RESPUESTAS_INICIALES = MATRICES.CSTM.requisito.map(responder);
 
 const CCA_INICIAL = [
   { rol: "Gestor BIM", disciplina: "Gestión de información", nivel: "Avanzado", experienciaAnios: 5, disponibilidad: "100 %" },
@@ -56,7 +41,7 @@ const CCA_INICIAL = [
 ];
 
 const RIESGOS_INICIALES = [
-  { id: "RB-01", riesgo: "Pérdida de Pset_WallCommon al exportar IFC", mitigacion: "Ejecutar prueba piloto de exportación e IDS en semana 1 (Movilización 5.5)." },
+  { id: "RB-01", riesgo: "Pérdida de Pset_WallCommon o de CSTM_Ambiente al exportar IFC", mitigacion: "Ejecutar prueba piloto de exportación e IDS en semana 1 (Movilización 5.5)." },
   { id: "RB-02", riesgo: "Cruces entre gases medicinales, ductos y vigas estructurales", mitigacion: "Sesiones semanales de federación y seguimiento BCF desde H-04." },
   { id: "RB-03", riesgo: "Curva de aprendizaje del EDC en especialistas con nivel básico", mitigacion: "Inducción práctica y guía rápida en movilización (H-01)." },
 ];
@@ -72,65 +57,32 @@ const aviso = ref("");
 const hayEir52 = ref(false);
 
 onMounted(() => {
-  try {
-    const raw52 = localStorage.getItem(CLAVE_EIR_52);
-    if (raw52 && JSON.parse(raw52)?.requisitos?.length) hayEir52.value = true;
-    const raw53 = localStorage.getItem(CLAVE_PREBEP_53);
-    if (raw53) {
-      const s = JSON.parse(raw53);
-      if (s.ofertante) ofertante.value = s.ofertante;
-      if (s.estrategiaFederacion) estrategiaFederacion.value = s.estrategiaFederacion;
-      if (Array.isArray(s.respuestas) && s.respuestas.length) respuestas.value = s.respuestas;
-      if (Array.isArray(s.cca) && s.cca.length) cca.value = s.cca;
-      if (Array.isArray(s.riesgos) && s.riesgos.length) riesgos.value = s.riesgos;
-    }
-  } catch {
-    // ignorar
-  }
+  hayEir52.value = !!leer(CLAVES.eir)?.matriz?.requisito?.length;
+  const s = leer(CLAVES.prebep);
+  if (!s?.respuestas?.length) return;
+  ofertante.value = s.ofertante;
+  estrategiaFederacion.value = s.estrategiaFederacion;
+  respuestas.value = s.respuestas;
+  cca.value = s.cca;
+  riesgos.value = s.riesgos;
 });
 
 watch(
   [ofertante, estrategiaFederacion, respuestas, cca, riesgos],
-  () => {
-    try {
-      localStorage.setItem(
-        CLAVE_PREBEP_53,
-        JSON.stringify({
-          ofertante: ofertante.value,
-          estrategiaFederacion: estrategiaFederacion.value,
-          respuestas: respuestas.value,
-          cca: cca.value,
-          riesgos: riesgos.value,
-          actualizado: new Date().toISOString(),
-        }),
-      );
-    } catch {
-      // ignorar
-    }
-  },
+  () =>
+    guardar(CLAVES.prebep, {
+      ofertante: ofertante.value,
+      estrategiaFederacion: estrategiaFederacion.value,
+      respuestas: respuestas.value,
+      cca: cca.value,
+      riesgos: riesgos.value,
+    }),
   { deep: true },
 );
 
 function importarEirDe52() {
-  try {
-    const raw = localStorage.getItem(CLAVE_EIR_52);
-    if (!raw) return;
-    const data = JSON.parse(raw);
-    if (!Array.isArray(data?.requisitos)) return;
-    respuestas.value = data.requisitos.map((r) => ({
-      reqId: r.id,
-      reqNombre: r.nombre,
-      respondeA: r.responde_a,
-      herramienta: "Autoría openBIM + perfil de exportación IFC configurado",
-      esquemaIfc: "IFC4",
-      responsable: "Especialista responsable / Gestor BIM",
-      metodoQa: "Validación automática con IDS compilado en 5.2 antes de compartir",
-      cumplimiento: "Cumple",
-    }));
-    aviso.value = `Se cargaron ${respuestas.value.length} requisitos desde tu EIR de 5.2.`;
-  } catch {
-    // ignorar
-  }
+  respuestas.value = leer(CLAVES.eir).matriz.requisito.map(responder);
+  aviso.value = `Se cargaron ${respuestas.value.length} requisitos desde tu EIR de 5.2.`;
 }
 
 function restaurar() {
@@ -161,11 +113,7 @@ function descargarJson() {
     evaluacionCca: cca.value,
     riesgosEntrega: riesgos.value,
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"), { href: url, download: "CSTM-Pre-BEP.json" });
-  a.click();
-  URL.revokeObjectURL(url);
+  descargar("CSTM-Pre-BEP.json", JSON.stringify(payload, null, 2), "application/json");
   aviso.value = "CSTM-Pre-BEP.json descargado y guardado localmente para confirmar en 5.4.";
 }
 </script>
@@ -176,7 +124,7 @@ function descargarJson() {
       <div>
         <h2>Constructor de Pre-BEP y Evaluación de Capacidades (CCA)</h2>
         <p class="nota">
-          Como postor (Parte designada principal), declara punto por punto cómo responderás al EIR del caso <strong>CS I-4 Tingo María</strong>. Tu respuesta se guarda en <code>localStorage</code> para confirmarla como BEP contractual en <strong>5.4</strong>.
+          Como postor (Parte designada principal), declara punto por punto cómo responderás al EIR del caso <strong>CS I-4 Tingo María</strong>. Tu respuesta se guarda en este navegador para confirmarla como BEP contractual en <strong>5.4</strong>.
         </p>
       </div>
       <div class="acciones-sup">

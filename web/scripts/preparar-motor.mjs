@@ -1,8 +1,9 @@
 // Prepara el "motor" que corre en el navegador del usuario:
 //   1. Descarga las ruedas fijadas en motor.lock.json y verifica su sha256.
-//   2. Empaqueta en public/motor/lab.zip el mismo código de la CLI (validator/, lab.toml,
-//      ids/, samples/) más el núcleo de ifctester y el puente motor_web.py.
-//   3. Escribe public/motor/manifest.json, que el worker lee al arrancar.
+//   2. Empaqueta en public/motor/lab.zip el mismo código de la CLI (validator/, lab.toml, proyectos/,
+//      requisitos/, ids/, samples/) más el núcleo de ifctester y el puente motor_web.py.
+//   3. Descarga los modelos reales marcados con `web = true` en referencias/modelos-externos.toml.
+//   4. Escribe public/motor/manifest.json, que el worker lee al arrancar.
 //
 // Así la web y la terminal auditan con exactamente el mismo código Python.
 import { createHash } from "node:crypto";
@@ -10,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { unzipSync, zipSync } from "fflate";
+import { parse } from "smol-toml";
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = join(WEB, "..");
@@ -58,6 +60,8 @@ const agregar = (rutaRepo) => {
 archivos(join(REPO, "validator"), (n) => n.endsWith(".py")).forEach(agregar);
 archivos(join(REPO, "ids"), (n) => n.endsWith(".ids")).forEach(agregar);
 archivos(join(REPO, "samples"), (n) => n.toLowerCase().endsWith(".ifc")).forEach(agregar);
+archivos(join(REPO, "requisitos"), (n) => n.endsWith(".toml")).forEach(agregar);
+archivos(join(REPO, "proyectos"), (n) => n.endsWith(".toml")).forEach(agregar);
 agregar(join(REPO, "lab.toml"));
 zip["motor_web.py"] = new Uint8Array(readFileSync(join(WEB, "motor", "motor_web.py")));
 
@@ -70,12 +74,22 @@ const labZip = zipSync(zip, { level: 9, mtime: new Date("2026-01-01T00:00:00Z") 
 writeFileSync(join(OUT, "lab.zip"), labZip);
 console.log(`  lab.zip ${Object.keys(zip).length} archivos (${(labZip.length / 1e3).toFixed(0)} KB)`);
 
-// 3. Manifiesto
+// 3. Modelos reales para los casos guiados. Van aparte de lab.zip: solo se bajan si el usuario abre el caso
+const registro = parse(readFileSync(join(REPO, "referencias", "modelos-externos.toml"), "utf8"));
+const modelos = registro.modelo.filter((m) => m.web);
+mkdirSync(join(OUT, "modelos"), { recursive: true });
+for (const m of modelos) {
+  writeFileSync(join(OUT, "modelos", m.archivo), await descargar(m.url, m.sha256));
+  console.log(`  modelo ${m.archivo} (${(m.bytes / 1e6).toFixed(1)} MB) · ${m.licencia}`);
+}
+
+// 4. Manifiesto
 const manifest = {
   pyodide: lock.pyodide,
   paquetes_pyodide: lock.paquetes_pyodide,
   ruedas: lock.ruedas.map((r) => `ruedas/${r.archivo}`),
   lab: { archivo: "lab.zip", sha256: sha256(labZip) },
+  modelos: modelos.map((m) => ({ archivo: `modelos/${m.archivo}`, software: m.software, licencia: m.licencia, atribucion: m.atribucion, pagina: m.pagina })),
   generado: new Date().toISOString(),
 };
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2));

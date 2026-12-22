@@ -157,6 +157,11 @@ const pestanas = [
     border-radius: 3px;
   }
 
+  @media (max-width: 480px) {
+    .pestanas { gap: 0; flex-wrap: nowrap; }
+    .pestana { padding-inline: 0.7rem; }
+  }
+
   .contenido-pestana { min-width: 0; }
 
   .pie-actividades {

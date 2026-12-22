@@ -1,8 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from "vue";
 
-const CLAVE_ACEP_57 = "bim-lab:aceptacion:5-7:v1";
-const CLAVE_CIERRE_58 = "bim-lab:cierre:5-8:v1";
+import { CLAVES, descargar, guardar, leer } from "../lib/navegador";
 
 const CONTENEDORES_BASE = [
   { codigo: "CSTM-CONS-ZZ-ZZ-RP-G-0001", descripcion: "Estudios básicos: topografía y suelos", estado: "Publicado", pasaAim: false },
@@ -15,8 +14,9 @@ const CONTENEDORES_BASE = [
 
 const KPIS_BASE = [
   { cod: "KPI-01", nombre: "Cumplimiento del MIDP en fecha", formula: "(Entregas en fecha / programadas) × 100", meta: 90, alerta: 75, actual: 93, unidad: "%" },
+  // KPI-02 y KPI-03 se recalculan con las revisiones de 5.7, si las hay
   { cod: "KPI-02", nombre: "Contenedores aceptados en primera revisión", formula: "(Aceptados sin observación / revisados) × 100", meta: 80, alerta: 60, actual: 83, unidad: "%" },
-  { cod: "KPI-03", nombre: "Cumplimiento de reglas IDS / LOIN", formula: "(Reglas PASS / total de reglas verificadas) × 100", meta: 100, alerta: 90, actual: 100, unidad: "%" },
+  { cod: "KPI-03", nombre: "Cumplimiento de reglas del validador", formula: "(Reglas cumplidas / reglas verificadas) × 100", meta: 100, alerta: 90, actual: 100, unidad: "%" },
   { cod: "KPI-04", nombre: "Interferencias críticas cerradas (BCF)", formula: "(Interferencias críticas cerradas / detectadas) × 100", meta: 95, alerta: 80, actual: 100, unidad: "%" },
 ];
 
@@ -51,46 +51,37 @@ const nuevoHallazgo = ref("");
 const nuevaAccion = ref("");
 const aviso = ref("");
 
+const porcentaje = (parte, total) => Math.round((parte / total) * 100);
+
 onMounted(() => {
-  try {
-    const raw58 = localStorage.getItem(CLAVE_CIERRE_58);
-    if (raw58) {
-      const s = JSON.parse(raw58);
-      if (Array.isArray(s.contenedores) && s.contenedores.length) contenedores.value = s.contenedores;
-      if (Array.isArray(s.kpis) && s.kpis.length) kpis.value = s.kpis;
-      if (Array.isArray(s.lecciones) && s.lecciones.length) lecciones.value = s.lecciones;
+  const guardado = leer(CLAVES.cierre);
+  if (guardado?.contenedores?.length) {
+    contenedores.value = guardado.contenedores;
+    kpis.value = guardado.kpis;
+    lecciones.value = guardado.lecciones;
+  }
+
+  const revisiones = Object.values(leer(CLAVES.aceptacion)?.revisiones ?? {});
+  if (!revisiones.length) return;
+  for (const r of revisiones) {
+    const codigo = r.file.replace(/\.ifc$/i, "");
+    if (r.estado === "Publicado" && !contenedores.value.some((c) => c.codigo === codigo)) {
+      contenedores.value.unshift({ codigo, descripcion: `Autorizado en 5.7 con ${r.ids}`, estado: "Publicado", pasaAim: true });
     }
-    const raw57 = localStorage.getItem(CLAVE_ACEP_57);
-    if (raw57) {
-      const d57 = JSON.parse(raw57);
-      for (const ent of d57.entregas || []) {
-        if (ent.estadoCde === "Publicado" && !contenedores.value.some((c) => c.codigo === ent.file)) {
-          contenedores.value.unshift({
-            codigo: ent.file,
-            descripcion: `Autorizado en 5.7 (${ent.idsUsado})`,
-            estado: "Publicado",
-            pasaAim: true,
-          });
-        }
-      }
-    }
-  } catch {
-    // ignorar
+  }
+  const suma = (campo) => revisiones.reduce((n, r) => n + r[campo], 0);
+  const calculados = {
+    "KPI-02": porcentaje(revisiones.filter((r) => r.primera === "PASS").length, revisiones.length),
+    "KPI-03": porcentaje(suma("cumplidas"), suma("total")),
+  };
+  for (const k of kpis.value) {
+    if (k.cod in calculados) Object.assign(k, { actual: calculados[k.cod], calculado: revisiones.length });
   }
 });
 
 watch(
   [contenedores, kpis, lecciones],
-  () => {
-    try {
-      localStorage.setItem(
-        CLAVE_CIERRE_58,
-        JSON.stringify({ contenedores: contenedores.value, kpis: kpis.value, lecciones: lecciones.value, actualizado: new Date().toISOString() }),
-      );
-    } catch {
-      // ignorar
-    }
-  },
+  () => guardar(CLAVES.cierre, { contenedores: contenedores.value, kpis: kpis.value, lecciones: lecciones.value }),
   { deep: true },
 );
 
@@ -141,11 +132,7 @@ function exportarCierre() {
     kpisCalidad: kpis.value,
     leccionesAprendidas: lecciones.value,
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"), { href: url, download: "CSTM-Cierre-5-8.json" });
-  a.click();
-  URL.revokeObjectURL(url);
+  descargar("CSTM-Cierre-5-8.json", JSON.stringify(payload, null, 2), "application/json");
   aviso.value = "CSTM-Cierre-5-8.json descargado.";
 }
 </script>
@@ -240,6 +227,7 @@ function exportarCierre() {
               <span>Obtenido ({{ k.unidad }})</span>
               <input v-model.number="k.actual" type="number" min="0" max="100" class="mono" />
             </label>
+            <span class="meta-txt">{{ k.calculado ? `Calculado con ${k.calculado} revisión(es) de 5.7` : "Valor de ejemplo, editable" }}</span>
             <span class="meta-txt mono">Meta ≥ {{ k.meta }}{{ k.unidad }} · Alerta &lt; {{ k.alerta }}{{ k.unidad }}</span>
           </div>
         </article>
@@ -281,7 +269,7 @@ function exportarCierre() {
 </template>
 
 <style scoped>
-.lab-cierre { display: grid; gap: 1.25rem; }
+.lab-cierre { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .barra-sup {
   display: flex;
   justify-content: space-between;

@@ -3,6 +3,7 @@ dist/
 .astro/
 # Generados por scripts/preparar-motor.mjs (binarios: se descargan, no se versionan)
 public/motor/ruedas/
+public/motor/modelos/
 public/motor/lab.zip
 public/motor/manifest.json
 .cache-motor/

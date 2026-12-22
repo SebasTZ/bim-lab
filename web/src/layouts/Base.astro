@@ -82,7 +82,7 @@ const {
         Basado en ISO 19650, Plan BIM Perú (MEF) e IDS 1.0 de buildingSMART.
       </p>
       <p>
-        <a href="https://github.com/SebasTZ/bim-lab" rel="noopener noreferrer">Código en GitHub</a>
+        <a href="https://github.com/SebasTZ/bim-lab" rel="noopener noreferrer">Código en GitHub</a>{" "}
         · Juan Sebastian Trujillo Zevallos
       </p>
     </footer>
@@ -206,6 +206,11 @@ const {
   .boton.primario:hover:not(:disabled) { background: var(--azul-2); }
   .boton:disabled { opacity: 0.55; cursor: not-allowed; }
   .boton.chico { padding: 0.35rem 0.75rem; font-size: 0.88rem; }
+
+  /* Botón de archivo: el input no se ve, pero recibe el foco del teclado y su etiqueta lo muestra */
+  label:has(> .archivo) { position: relative; }
+  .archivo { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  label:has(> .archivo:focus-visible) { outline: 3px solid var(--azul-2); outline-offset: 2px; }
 </style>
 
 <style>

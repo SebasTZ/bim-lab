@@ -1,12 +1,12 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { NAMING_CSTM } from "../data/edtCstm";
-import { PASOS_MOTOR, usarMotor } from "../lib/motorCliente";
+import { computed, onMounted, ref, watch } from "vue";
+import { CONFIG, CONVENCIONES } from "../data/proyectos";
+import { usarMotor } from "../lib/motorCliente";
+import { CLAVES, guardar, leer } from "../lib/navegador";
+import EncenderMotor from "./motor/EncenderMotor.vue";
+import ReporteModelo from "./motor/ReporteModelo.vue";
 
-const CLAVE_EIR_52 = "bim-lab:eir-ids:5-2:v1";
-const CLAVE_MOV_55 = "bim-lab:movilizacion:5-5:v1";
-
-const { estado, info, errorMotor, segundos, encender, pedir, estadoPaso, apagar } = usarMotor();
+const { estado, info, pedir, auditar } = usarMotor();
 
 const perfil = ref("CSTM"); // CSTM | LAB01
 const campos = ref({
@@ -36,35 +36,12 @@ const checklist = ref([
 ]);
 
 onMounted(() => {
-  try {
-    const raw52 = localStorage.getItem(CLAVE_EIR_52);
-    if (raw52) {
-      const d52 = JSON.parse(raw52);
-      if (d52?.xml) idsDe52.value = { nombre: (d52.salida || "CSTM-5-2.ids").split("/").pop(), texto: d52.xml };
-    }
-    const raw55 = localStorage.getItem(CLAVE_MOV_55);
-    if (raw55) {
-      const s = JSON.parse(raw55);
-      if (Array.isArray(s.checklist)) checklist.value = s.checklist;
-    }
-  } catch {
-    // ignorar
-  }
+  idsDe52.value = leer(CLAVES.eir)?.ids ?? null;
+  checklist.value = leer(CLAVES.movilizacion)?.checklist ?? checklist.value;
 });
+watch(checklist, () => guardar(CLAVES.movilizacion, { checklist: checklist.value }), { deep: true });
 
-watch(
-  checklist,
-  () => {
-    try {
-      localStorage.setItem(CLAVE_MOV_55, JSON.stringify({ checklist: checklist.value, actualizado: new Date().toISOString() }));
-    } catch {
-      // ignorar
-    }
-  },
-  { deep: true },
-);
-
-onBeforeUnmount(() => apagar());
+const proyecto = computed(() => info.value?.proyectos.find((p) => p.config === CONFIG[perfil.value]));
 
 function cambiarPerfil(p) {
   perfil.value = p;
@@ -84,8 +61,7 @@ function armarNombre() {
 async function probarNombrePython() {
   errorPrueba.value = "";
   try {
-    const cfg = perfil.value === "CSTM" ? NAMING_CSTM : null;
-    resultadoNombre.value = await pedir({ tipo: "verificar_nombre", nombre: nombrePrueba.value, naming: cfg });
+    resultadoNombre.value = await pedir("verificar_nombre", { nombre: nombrePrueba.value, naming: CONVENCIONES[perfil.value] });
     if (resultadoNombre.value?.passed) {
       const item = checklist.value.find((x) => x.id === "c3");
       if (item) item.hecho = true;
@@ -103,26 +79,25 @@ async function correrPruebaPiloto(conMuestra = true) {
   probandoPiloto.value = true;
   errorPrueba.value = "";
   try {
-    const archivos = !conMuestra && archivoPiloto.value
-      ? [{ nombre: archivoPiloto.value.name, datos: await archivoPiloto.value.arrayBuffer() }]
-      : [];
-    const muestras = conMuestra ? [info.value.muestras[0]] : [];
-    const ids = usarIdsDe52.value && idsDe52.value
-      ? { nombre: idsDe52.value.nombre, texto: idsDe52.value.texto }
-      : { repo: info.value.ids_default };
-    const transferir = archivos.map((a) => a.datos);
-    const res = await pedir({ tipo: "auditar", archivos, muestras, ids }, transferir);
-    resultadoPiloto.value = res;
-    if (res.reports?.some((r) => r.verdict === "PASS")) {
-      const item = checklist.value.find((x) => x.id === "c4");
-      if (item) item.hecho = true;
-    }
+    const f = archivoPiloto.value;
+    const muestra = proyecto.value.muestras[0];
+    const lote = await auditar({
+      archivos: conMuestra ? [] : [{ nombre: f.name, datos: await f.arrayBuffer() }],
+      muestras: conMuestra ? [muestra] : [],
+      ids: usarIdsDe52.value ? idsDe52.value : undefined,
+      config: proyecto.value.config,
+    });
+    datosPiloto = conMuestra ? () => pedir("leer", { ruta: muestra }) : async () => new Uint8Array(await f.arrayBuffer());
+    resultadoPiloto.value = lote;
+    if (lote.reports.some((r) => r.verdict === "PASS")) checklist.value.find((x) => x.id === "c4").hecho = true;
   } catch (e) {
     errorPrueba.value = e.message;
   } finally {
     probandoPiloto.value = false;
   }
 }
+let datosPiloto;
+const obtenerDatos = () => datosPiloto();
 
 const avanceChecklist = computed(() => {
   const ok = checklist.value.filter((c) => c.hecho).length;
@@ -136,29 +111,15 @@ const avanceChecklist = computed(() => {
       <div>
         <h2>Laboratorio de Movilización: prueba de nombres e interoperabilidad</h2>
         <p class="nota">
-          Antes de producir modelos a escala, valida la <strong>convención de nombres</strong> y corre una <strong>prueba piloto IFC + IDS</strong> usando exactamente el código Python compartido (<code>validator.naming</code> y <code>validator.audit</code>) en Pyodide.
+          Antes de producir modelos a escala, valida la <strong>convención de nombres</strong> y corre una <strong>prueba piloto IFC + IDS</strong> usando exactamente el código Python compartido (<code>validator/naming.py</code> y <code>validator/audit.py</code>).
         </p>
       </div>
       <span class="insignia clase-didactico">Checklist 5.5: {{ avanceChecklist }}</span>
     </div>
 
-    <!-- Motor Pyodide -->
-    <div v-if="estado !== 'listo'" class="panel motor-box">
-      <div>
-        <h3>Motor Python compartido (Pyodide)</h3>
-        <p class="nota">Enciende el motor para ejecutar las validaciones reales de <code>validator/naming.py</code> y <code>validator/audit.py</code> en tu navegador.</p>
-        <button v-if="estado === 'apagado' || estado === 'error'" type="button" class="boton primario" @click="encender">
-          {{ estado === "error" ? "Reintentar motor" : "Encender motor de pruebas (Pyodide)" }}
-        </button>
-        <p v-if="estado === 'error'" class="error">{{ errorMotor }}</p>
-      </div>
-      <ol v-if="estado === 'cargando'" class="pasos" aria-live="polite">
-        <li v-for="p in PASOS_MOTOR" :key="p.id" :class="estadoPaso(p.id)">
-          <span class="punto" aria-hidden="true"></span>{{ p.texto }}
-        </li>
-        <li class="mono tiempo">{{ segundos }} s</li>
-      </ol>
-    </div>
+    <EncenderMotor titulo="Motor de pruebas" boton="Encender el motor de pruebas">
+      Ejecuta <code>validator/naming.py</code> y <code>validator/audit.py</code>, los mismos archivos que usa la línea de comandos.
+    </EncenderMotor>
 
     <!-- Panel A: Probador de nomenclatura -->
     <div class="panel">
@@ -199,8 +160,8 @@ const avanceChecklist = computed(() => {
 
       <div v-if="resultadoNombre" class="res-box" :class="resultadoNombre.passed ? 'ok' : 'mal'" role="status" aria-live="polite">
         <p class="res-tit">
-          <strong>{{ resultadoNombre.passed ? "[PASS] N01 — Nombre conforme" : "[FAIL] N01 — Nombre rechazado" }}</strong>
-          ({{ perfil }})
+          <strong>{{ resultadoNombre.passed ? "N01 pasa: el nombre cumple la convención" : "N01 falla: el nombre no cumple la convención" }}</strong>
+          de {{ perfil }}
         </p>
         <ul v-if="resultadoNombre.details?.length">
           <li v-for="(d, i) in resultadoNombre.details" :key="i">{{ d }}</li>
@@ -226,7 +187,7 @@ const avanceChecklist = computed(() => {
             {{ probandoPiloto ? "Ejecutando piloto…" : "Correr prueba con modelo piloto válido" }}
           </button>
           <label class="boton">
-            <input type="file" accept=".ifc" hidden @change="elegirArchivoPiloto" />
+            <input type="file" accept=".ifc" class="archivo" @change="elegirArchivoPiloto" />
             {{ archivoPiloto ? archivoPiloto.name : "Elegir mi .ifc de prueba" }}
           </label>
           <button
@@ -244,17 +205,7 @@ const avanceChecklist = computed(() => {
       <p v-if="errorPrueba" class="error">{{ errorPrueba }}</p>
 
       <div v-if="resultadoPiloto" class="piloto-res" aria-live="polite">
-        <article v-for="rep in resultadoPiloto.reports" :key="rep.file" class="res-box" :class="rep.verdict === 'PASS' ? 'ok' : 'mal'">
-          <p class="res-tit">
-            <strong>{{ rep.verdict === "PASS" ? "[APROBADO]" : "[RECHAZADO]" }}</strong>
-            <code class="mono">{{ rep.file }}</code> · Esquema {{ rep.schema || "desconocido" }} · IDS {{ resultadoPiloto.ids }}
-          </p>
-          <ul class="mini-checks">
-            <li v-for="c in rep.checks" :key="c.code">
-              <span class="mono"><strong>{{ c.passed ? "[PASS]" : "[FAIL]" }}</strong> {{ c.code }}</span> — {{ c.name }}
-            </li>
-          </ul>
-        </article>
+        <ReporteModelo v-for="r in resultadoPiloto.reports" :key="r.file + resultadoPiloto.generated_at" :reporte="r" :obtener-datos="obtenerDatos" />
       </div>
     </div>
 
@@ -274,7 +225,7 @@ const avanceChecklist = computed(() => {
 </template>
 
 <style scoped>
-.lab-mov { display: grid; gap: 1.25rem; }
+.lab-mov { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .barra-sup {
   display: flex;
   justify-content: space-between;
@@ -287,22 +238,12 @@ h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
 h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
 .nota { margin: 0; font-size: 0.88rem; color: var(--tinta-2); max-width: 72ch; }
 
-.motor-box { display: grid; grid-template-columns: 1fr auto; gap: 1.25rem; align-items: start; }
-.motor-box .boton { margin-top: 0.7rem; }
-.pasos { list-style: none; margin: 0; padding: 0; min-width: 14rem; font-size: 0.88rem; }
-.pasos li { display: flex; align-items: center; gap: 0.55rem; padding: 0.25rem 0; color: var(--tinta-2); }
-.pasos li.activo { color: var(--tinta); font-weight: 700; }
-.pasos li.hecho { color: var(--ok); }
-.punto { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid currentColor; flex: none; }
-.pasos li.hecho .punto { background: currentColor; }
-.tiempo { font-size: 0.78rem; padding-left: 1.3rem; }
-
 .cab-sec { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.9rem; }
 .btn-grp { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 
 .campos-nombre { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.9rem; }
-label { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.78rem; font-weight: 600; color: var(--tinta-2); }
-input {
+label:where(:not(.boton)) { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.78rem; font-weight: 600; color: var(--tinta-2); }
+input:where(:not(.archivo)) {
   font: inherit;
   font-weight: 400;
   color: var(--tinta);
@@ -325,13 +266,12 @@ input {
 .res-tit { margin: 0 0 0.35rem; }
 .res-box.ok .res-tit strong { color: var(--ok); }
 .res-box.mal .res-tit strong { color: var(--mal); }
-.mini-checks { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; }
+.piloto-res { margin-top: 1rem; }
 .error { color: var(--mal); font-weight: 600; margin: 0.65rem 0 0; }
 
 .lista-chk { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
 
 @media (max-width: 820px) {
-  .motor-box { grid-template-columns: 1fr; }
   .campos-nombre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>

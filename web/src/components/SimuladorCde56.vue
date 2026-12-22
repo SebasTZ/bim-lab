@@ -1,8 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
-
-const CLAVE_AUD = "bim-lab:auditoria:5-6:v1";
-const CLAVE_CDE = "bim-lab:cde:5-6:v1";
+import { CLAVES, guardar as guardarEn, leer } from "../lib/navegador";
 
 const CONTENEDORES_BASE = [
   {
@@ -52,13 +50,7 @@ function aplicarAuditoria(datos) {
   guardar();
 }
 
-function guardar() {
-  try {
-    localStorage.setItem(CLAVE_CDE, JSON.stringify(contenedores.value));
-  } catch {
-    // ignorar
-  }
-}
+const guardar = () => guardarEn(CLAVES.cde, contenedores.value);
 
 function alEventoAuditoria(e) {
   aplicarAuditoria(e.detail);
@@ -66,17 +58,8 @@ function alEventoAuditoria(e) {
 }
 
 onMounted(() => {
-  try {
-    const rawCde = localStorage.getItem(CLAVE_CDE);
-    if (rawCde) {
-      const arr = JSON.parse(rawCde);
-      if (Array.isArray(arr) && arr.length) contenedores.value = arr;
-    }
-    const rawAud = localStorage.getItem(CLAVE_AUD);
-    if (rawAud) aplicarAuditoria(JSON.parse(rawAud));
-  } catch {
-    // ignorar
-  }
+  contenedores.value = leer(CLAVES.cde) ?? contenedores.value;
+  aplicarAuditoria(leer(CLAVES.auditoria));
   window.addEventListener("bim-lab:auditoria-5-6", alEventoAuditoria);
 });
 
@@ -101,11 +84,7 @@ function devolverAWip(c) {
 
 function reiniciarSimulador() {
   contenedores.value = JSON.parse(JSON.stringify(CONTENEDORES_BASE));
-  try {
-    localStorage.removeItem(CLAVE_CDE);
-  } catch {
-    // ignorar
-  }
+  guardar();
   mensaje.value = "Simulador reiniciado. Corre el validador arriba para habilitar la compuerta WIP → Compartido.";
 }
 </script>
