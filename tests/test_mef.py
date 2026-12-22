@@ -1,15 +1,13 @@
 """Importación de los formatos del Plan BIM Perú."""
 from __future__ import annotations
 
-import subprocess
-import sys
 import tomllib
 
 import pytest
 from openpyxl import Workbook
 
 import formatos_mef
-from conftest import RAIZ
+from conftest import ejecutar
 from validator.ids_builder import pendientes_manuales, validar_matriz
 from validator.mef import FormatoNoReconocido, a_toml, leer_matriz, leer_midp
 from validator.midp import cobertura, esquema_previsto
@@ -91,8 +89,6 @@ def test_un_excel_cualquiera_se_rechaza(leer):
 def test_la_cli_escribe_un_toml_que_el_validador_acepta(tmp_path):
     excel, salida = tmp_path / "formato-08.xlsx", tmp_path / "midp.toml"
     excel.write_bytes(formatos_mef.midp(FILAS))
-    fin = subprocess.run(
-        [sys.executable, "scripts/importar_mef.py", "midp", str(excel), "--salida", str(salida)], cwd=RAIZ, capture_output=True, text=True
-    )
+    fin = ejecutar("scripts/importar_mef.py", "midp", str(excel), "--salida", str(salida))
     assert fin.returncode == 0, fin.stderr
     assert len(tomllib.loads(salida.read_text(encoding="utf-8"))["entregable"]) == 2

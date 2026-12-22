@@ -7,13 +7,16 @@ permissions:
 
 jobs:
   motor:
-    name: Motor con IfcOpenShell ${{ matrix.ifcopenshell }}
-    runs-on: ubuntu-latest
+    name: Motor · ${{ matrix.sistema }} · IfcOpenShell ${{ matrix.ifcopenshell }}
+    runs-on: ${{ matrix.sistema }}
     strategy:
       fail-fast: false
       matrix:
-        # La versión de requirements.txt (CLI) y la que corre en el navegador (web/motor.lock.json)
-        ifcopenshell: [fijada, "0.8.5"]
+        include:
+          # "fijada" es la versión de requirements.txt. La 0.8.5 es la que corre en el navegador
+          - { sistema: ubuntu-latest, ifcopenshell: fijada }
+          - { sistema: windows-latest, ifcopenshell: fijada }
+          - { sistema: ubuntu-latest, ifcopenshell: "0.8.5" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -1,6 +1,9 @@
 """Piezas compartidas por las pruebas: reglas de cada proyecto y modelos con un cambio puntual."""
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import ifcopenshell
@@ -14,6 +17,14 @@ LAB01 = RAIZ / "samples/LAB01-STZ-ZZ-01-M3-A-0001.ifc"
 LAB01_CON_ERRORES = RAIZ / "samples/modelo_final_v2.ifc"
 CSTM = RAIZ / "samples/cstm/CSTM-CONS-B01-ZZ-M3-A-0001.ifc"
 CSTM_CON_ERRORES = RAIZ / "samples/cstm/CSTM-CONS-B01-ZZ-M3-A-0002.ifc"
+
+
+def ejecutar(*args: str, **entorno: str) -> subprocess.CompletedProcess:
+    """Corre un comando del repositorio y captura lo que imprime."""
+    return subprocess.run(
+        [sys.executable, *args],
+        cwd=RAIZ, capture_output=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8", **entorno},
+    )
 
 
 @pytest.fixture(scope="session")

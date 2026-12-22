@@ -3,15 +3,13 @@ from __future__ import annotations
 
 import copy
 import shutil
-import subprocess
-import sys
 import tomllib
 
 import ifcopenshell
 import pytest
 from ifctester import ids
 
-from conftest import RAIZ
+from conftest import RAIZ, ejecutar
 from validator.ids_builder import MatrizInvalida, construir_ids, generar_ids_desde_toml, pendientes_manuales, validar_matriz
 from validator.proyecto import ConfiguracionInvalida, cargar_reglas
 
@@ -21,15 +19,13 @@ CSTM = tomllib.loads((RAIZ / "requisitos/CSTM-requisitos.toml").read_text(encodi
 
 @pytest.mark.parametrize("ruta", MATRICES, ids=lambda r: r.stem)
 def test_el_ids_versionado_esta_al_dia(ruta):
-    fin = subprocess.run(
-        [sys.executable, "scripts/generar_ids.py", str(ruta.relative_to(RAIZ)), "--check"], cwd=RAIZ, capture_output=True, text=True
-    )
+    fin = ejecutar("scripts/generar_ids.py", str(ruta.relative_to(RAIZ)), "--check")
     assert fin.returncode == 0, fin.stdout + fin.stderr
 
 
 @pytest.mark.skipif(not ifcopenshell.version.startswith("0.9"), reason="Los modelos se generan con la versión de requirements.txt")
 def test_los_modelos_de_muestra_estan_al_dia():
-    fin = subprocess.run([sys.executable, "scripts/make_samples.py", "--check"], cwd=RAIZ, capture_output=True, text=True)
+    fin = ejecutar("scripts/make_samples.py", "--check")
     assert fin.returncode == 0, fin.stdout + fin.stderr
 
 

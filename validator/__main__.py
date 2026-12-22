@@ -85,6 +85,9 @@ def _argumentos() -> argparse.ArgumentParser:
 
 
 def main() -> int:
+    # En Windows, al redirigir la salida a un archivo no se usa UTF-8 y los símbolos del informe la harían fallar
+    for flujo in (sys.stdout, sys.stderr):
+        flujo.reconfigure(encoding="utf-8")
     args = _argumentos().parse_args()
 
     try:

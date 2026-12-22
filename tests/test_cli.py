@@ -2,16 +2,15 @@
 from __future__ import annotations
 
 import json
-import subprocess
-import sys
 
 import pytest
 
-from conftest import RAIZ
+from conftest import ejecutar
 
 
-def validador(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, "-m", "validator", *args], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+def validador(*args: str):
+    # cp1252 es lo que usa Windows al redirigir la salida: el informe trae símbolos que no existen ahí
+    return ejecutar("-m", "validator", *args, PYTHONIOENCODING="cp1252")
 
 
 CSTM = ("--config", "proyectos/CSTM.toml")

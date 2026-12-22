@@ -273,7 +273,7 @@ pytest
 
 GitHub Actions las ejecuta en cada `push` y en cada pull request:
 
-- **Motor**, con la versión de IfcOpenShell de la CLI y con la del navegador: casos que deben rechazarse, comparación entre revisiones, MIDP, informes, importación de formatos del MEF y BCF contra sus esquemas oficiales.
+- **Motor**, en Linux y Windows, con la versión de IfcOpenShell de la CLI y con la del navegador: casos que deben rechazarse, comparación entre revisiones, MIDP, informes, importación de formatos del MEF y BCF contra sus esquemas oficiales.
 - **Web**, en un Chrome real: los veredictos deben ser los mismos que los de la CLI (`tests/esperado.json` es la referencia de ambas), el visor debe abrir el elemento observado y el caso guiado debe terminar aprobado.
 
 ## Estructura del proyecto
