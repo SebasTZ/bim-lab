@@ -1,0 +1,49 @@
+name: Pruebas
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  motor:
+    name: Motor con IfcOpenShell ${{ matrix.ifcopenshell }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # La versión de requirements.txt (CLI) y la que corre en el navegador (web/motor.lock.json)
+        ifcopenshell: [fijada, "0.8.5"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - if: matrix.ifcopenshell != 'fijada'
+        run: pip install ifcopenshell==${{ matrix.ifcopenshell }} ifctester==${{ matrix.ifcopenshell }}
+      # Modelos reales y esquemas oficiales de BCF, verificados con su SHA-256
+      - run: python scripts/descargar_modelos.py
+      - run: pytest
+
+  web:
+    name: Web en un navegador real
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm prueba
