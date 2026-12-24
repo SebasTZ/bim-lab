@@ -7,6 +7,8 @@ interface Props {
   activo?: "inicio" | "iso" | "validador" | "pmo-gorehco";
   actividadActual?: string;
   ancho?: "normal" | "amplio";
+  imagen?: string;
+  imagenAlt?: string;
 }
 const {
   titulo,
@@ -14,15 +16,44 @@ const {
   activo,
   actividadActual,
   ancho = "normal",
+  imagen = "/og-image.png",
+  imagenAlt = "bim-lab · Laboratorio openBIM gratuito de ISO 19650-2, Plan BIM Perú y validación IFC + IDS en el navegador",
 } = Astro.props;
+
+const tituloCompleto = `${titulo} · bim-lab`;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const imagenOgUrl = Astro.site ? new URL(imagen, Astro.site).toString() : imagen;
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo} · bim-lab</title>
+    <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#173a5e" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="bim-lab" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={imagenOgUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imagenAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloCompleto} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenOgUrl} />
+    <meta name="twitter:image:alt" content={imagenAlt} />
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23173a5e'/><path d='M8 22V10h6l4 6 4-6h2v12' fill='none' stroke='%23f4efe6' stroke-width='2.4'/></svg>" />
   </head>
   <body>
